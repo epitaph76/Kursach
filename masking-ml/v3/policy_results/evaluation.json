@@ -1,0 +1,2401 @@
+{
+  "test_sha256": "9b5593b44604fd31b08320d7876d66fe63a4e424e7ac4bdce7c3251f2dc88e04",
+  "metrics": {
+    "v1": {
+      "public": {
+        "examples": 32,
+        "accuracy": 0.34375,
+        "macro_f1": 0.23674242424242423,
+        "by_class": {
+          "mask": {
+            "precision": 0.4166666666666667,
+            "recall": 0.625,
+            "f1": 0.5,
+            "support": 8
+          },
+          "replace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hash": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "nullify": {
+            "precision": 0.25,
+            "recall": 0.75,
+            "f1": 0.375,
+            "support": 4
+          },
+          "generate": {
+            "precision": 0.5,
+            "recall": 0.6,
+            "f1": 0.5454545454545454,
+            "support": 5
+          },
+          "encrypt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            3,
+            0
+          ]
+        ]
+      },
+      "synthetic": {
+        "examples": 40,
+        "accuracy": 0.625,
+        "macro_f1": 0.5937983182868093,
+        "by_class": {
+          "mask": {
+            "precision": 1.0,
+            "recall": 0.2857142857142857,
+            "f1": 0.4444444444444444,
+            "support": 7
+          },
+          "replace": {
+            "precision": 0.35294117647058826,
+            "recall": 1.0,
+            "f1": 0.5217391304347826,
+            "support": 6
+          },
+          "hash": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.8235294117647058,
+            "support": 7
+          },
+          "generate": {
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "f1": 0.25,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.9230769230769231,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            4,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            6
+          ]
+        ]
+      }
+    },
+    "v2": {
+      "public": {
+        "examples": 32,
+        "accuracy": 0.3125,
+        "macro_f1": 0.24175824175824176,
+        "by_class": {
+          "mask": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "support": 8
+          },
+          "replace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hash": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "nullify": {
+            "precision": 0.18181818181818182,
+            "recall": 1.0,
+            "f1": 0.3076923076923077,
+            "support": 4
+          },
+          "generate": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714,
+            "support": 5
+          },
+          "encrypt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            3,
+            0,
+            0
+          ]
+        ]
+      },
+      "synthetic": {
+        "examples": 40,
+        "accuracy": 0.65,
+        "macro_f1": 0.6283026755852843,
+        "by_class": {
+          "mask": {
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "f1": 0.25,
+            "support": 7
+          },
+          "replace": {
+            "precision": 0.35294117647058826,
+            "recall": 1.0,
+            "f1": 0.5217391304347826,
+            "support": 6
+          },
+          "hash": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 0.7777777777777778,
+            "recall": 1.0,
+            "f1": 0.875,
+            "support": 7
+          },
+          "generate": {
+            "precision": 1.0,
+            "recall": 0.42857142857142855,
+            "f1": 0.6,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.9230769230769231,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            6
+          ]
+        ]
+      }
+    },
+    "v3_metadata": {
+      "public": {
+        "examples": 32,
+        "accuracy": 0.3125,
+        "macro_f1": 0.24175824175824176,
+        "by_class": {
+          "mask": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "support": 8
+          },
+          "replace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hash": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "nullify": {
+            "precision": 0.18181818181818182,
+            "recall": 1.0,
+            "f1": 0.3076923076923077,
+            "support": 4
+          },
+          "generate": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714,
+            "support": 5
+          },
+          "encrypt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            3,
+            0,
+            0
+          ]
+        ]
+      },
+      "synthetic": {
+        "examples": 40,
+        "accuracy": 0.65,
+        "macro_f1": 0.6283026755852843,
+        "by_class": {
+          "mask": {
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "f1": 0.25,
+            "support": 7
+          },
+          "replace": {
+            "precision": 0.35294117647058826,
+            "recall": 1.0,
+            "f1": 0.5217391304347826,
+            "support": 6
+          },
+          "hash": {
+            "precision": 0.75,
+            "recall": 0.5,
+            "f1": 0.6,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 0.7777777777777778,
+            "recall": 1.0,
+            "f1": 0.875,
+            "support": 7
+          },
+          "generate": {
+            "precision": 1.0,
+            "recall": 0.42857142857142855,
+            "f1": 0.6,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.9230769230769231,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            6
+          ]
+        ]
+      }
+    },
+    "catboost": {
+      "public": {
+        "examples": 32,
+        "accuracy": 0.3125,
+        "macro_f1": 0.2247863247863248,
+        "by_class": {
+          "mask": {
+            "precision": 0.8,
+            "recall": 0.5,
+            "f1": 0.6153846153846154,
+            "support": 8
+          },
+          "replace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hash": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "nullify": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "f1": 0.3333333333333333,
+            "support": 4
+          },
+          "generate": {
+            "precision": 0.4,
+            "recall": 0.4,
+            "f1": 0.4,
+            "support": 5
+          },
+          "encrypt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            2,
+            0
+          ]
+        ]
+      },
+      "synthetic": {
+        "examples": 40,
+        "accuracy": 0.5,
+        "macro_f1": 0.41903133903133905,
+        "by_class": {
+          "mask": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "replace": {
+            "precision": 0.3157894736842105,
+            "recall": 1.0,
+            "f1": 0.48,
+            "support": 6
+          },
+          "hash": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 0.5454545454545454,
+            "recall": 0.8571428571428571,
+            "f1": 0.6666666666666666,
+            "support": 7
+          },
+          "generate": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.9230769230769231,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            5,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            6
+          ]
+        ]
+      }
+    },
+    "xgboost": {
+      "public": {
+        "examples": 32,
+        "accuracy": 0.3125,
+        "macro_f1": 0.2652958152958153,
+        "by_class": {
+          "mask": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "f1": 0.5333333333333333,
+            "support": 8
+          },
+          "replace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hash": {
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857,
+            "support": 5
+          },
+          "nullify": {
+            "precision": 0.16666666666666666,
+            "recall": 0.75,
+            "f1": 0.2727272727272727,
+            "support": 4
+          },
+          "generate": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "encrypt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "synthetic": {
+        "examples": 40,
+        "accuracy": 0.475,
+        "macro_f1": 0.4243686868686869,
+        "by_class": {
+          "mask": {
+            "precision": 0.5,
+            "recall": 0.14285714285714285,
+            "f1": 0.2222222222222222,
+            "support": 7
+          },
+          "replace": {
+            "precision": 0.3125,
+            "recall": 0.8333333333333334,
+            "f1": 0.45454545454545453,
+            "support": 6
+          },
+          "hash": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 0.5555555555555556,
+            "recall": 0.7142857142857143,
+            "f1": 0.625,
+            "support": 7
+          },
+          "generate": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 0.75,
+            "recall": 0.8571428571428571,
+            "f1": 0.8,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            6
+          ]
+        ]
+      }
+    },
+    "lightgbm": {
+      "public": {
+        "examples": 32,
+        "accuracy": 0.375,
+        "macro_f1": 0.3222222222222222,
+        "by_class": {
+          "mask": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "f1": 0.5333333333333333,
+            "support": 8
+          },
+          "replace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "hash": {
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1": 0.6,
+            "support": 5
+          },
+          "nullify": {
+            "precision": 0.1875,
+            "recall": 0.75,
+            "f1": 0.3,
+            "support": 4
+          },
+          "generate": {
+            "precision": 0.6666666666666666,
+            "recall": 0.4,
+            "f1": 0.5,
+            "support": 5
+          },
+          "encrypt": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      "synthetic": {
+        "examples": 40,
+        "accuracy": 0.55,
+        "macro_f1": 0.5263209013209014,
+        "by_class": {
+          "mask": {
+            "precision": 0.5,
+            "recall": 0.14285714285714285,
+            "f1": 0.2222222222222222,
+            "support": 7
+          },
+          "replace": {
+            "precision": 0.3125,
+            "recall": 0.8333333333333334,
+            "f1": 0.45454545454545453,
+            "support": 6
+          },
+          "hash": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 0.6666666666666666,
+            "recall": 0.8571428571428571,
+            "f1": 0.75,
+            "support": 7
+          },
+          "generate": {
+            "precision": 0.5,
+            "recall": 0.2857142857142857,
+            "f1": 0.36363636363636365,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.8571428571428571,
+            "f1": 0.9230769230769231,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            5,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            2,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            2,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            6
+          ]
+        ]
+      }
+    },
+    "v3_policy": {
+      "public": {
+        "examples": 32,
+        "accuracy": 0.875,
+        "macro_f1": 0.9023088023088023,
+        "by_class": {
+          "mask": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "support": 8
+          },
+          "replace": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "hash": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          },
+          "nullify": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "generate": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 5
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714,
+            "support": 5
+          }
+        },
+        "confusion_matrix": [
+          [
+            7,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "synthetic": {
+        "examples": 40,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "by_class": {
+          "mask": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "replace": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "hash": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "generate": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ]
+      }
+    }
+  },
+  "public_delta_ci95": [
+    0.45365860990860984,
+    0.8531746031746031
+  ],
+  "mandatory_review": {
+    "examples": 10,
+    "passed": 10
+  },
+  "extra_reviews": {
+    "public": 3,
+    "synthetic": 0
+  },
+  "predictions": [
+    {
+      "id": "microsoft/given_name_preview",
+      "actual": "mask",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "mask",
+      "v3_metadata": "mask",
+      "catboost": "mask",
+      "xgboost": "mask",
+      "lightgbm": "mask",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "microsoft/phone_default",
+      "actual": "replace",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "mask",
+      "v3_metadata": "mask",
+      "catboost": "mask",
+      "xgboost": "mask",
+      "lightgbm": "mask",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "microsoft/mail_preview",
+      "actual": "mask",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "mask",
+      "v3_metadata": "mask",
+      "catboost": "mask",
+      "xgboost": "mask",
+      "lightgbm": "mask",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "microsoft/discount_example",
+      "actual": "generate",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "microsoft/surname_preview",
+      "actual": "mask",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "mask",
+      "v3_metadata": "mask",
+      "catboost": "mask",
+      "xgboost": "mask",
+      "lightgbm": "mask",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "microsoft/feedback_default",
+      "actual": "replace",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "mask",
+      "v3_metadata": "mask",
+      "catboost": "nullify",
+      "xgboost": "mask",
+      "lightgbm": "mask",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "microsoft/salary_randomized",
+      "actual": "encrypt",
+      "cohort": "public",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "microsoft/ssn_equality",
+      "actual": "encrypt",
+      "cohort": "public",
+      "v1": "generate",
+      "v2": "hash",
+      "v3_metadata": "hash",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "hash",
+      "v3_policy": "review",
+      "reason": "incompatible_requirements"
+    },
+    {
+      "id": "aws/customer_service",
+      "actual": "mask",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "aws/ordinary_viewer",
+      "actual": "replace",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "aws/non_flagged_card",
+      "actual": "nullify",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "aws/flagged_card",
+      "actual": "mask",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "aws/join_fingerprint",
+      "actual": "hash",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "hash",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "aws/sealed_value",
+      "actual": "encrypt",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "generate",
+      "xgboost": "generate",
+      "lightgbm": "generate",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "snowflake/customer_service_staff",
+      "actual": "hash",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "snowflake/unprivileged_staff",
+      "actual": "nullify",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "google/public_null",
+      "actual": "nullify",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "google/join_identifier",
+      "actual": "hash",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "hash",
+      "lightgbm": "hash",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "google/domain_preview",
+      "actual": "mask",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "mask",
+      "v3_metadata": "mask",
+      "catboost": "mask",
+      "xgboost": "mask",
+      "lightgbm": "mask",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "google/string_default",
+      "actual": "replace",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "hash",
+      "lightgbm": "hash",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "google/card_reidentify",
+      "actual": "encrypt",
+      "cohort": "public",
+      "v1": "generate",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "review",
+      "reason": "incompatible_requirements"
+    },
+    {
+      "id": "google/card_holder_reidentify",
+      "actual": "encrypt",
+      "cohort": "public",
+      "v1": "generate",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "generate",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "review",
+      "reason": "incompatible_requirements"
+    },
+    {
+      "id": "google/card_pin_integrity",
+      "actual": "hash",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "oracle/fake_mail",
+      "actual": "generate",
+      "cohort": "public",
+      "v1": "generate",
+      "v2": "generate",
+      "v3_metadata": "generate",
+      "catboost": "generate",
+      "xgboost": "generate",
+      "lightgbm": "generate",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "oracle/public_zip_lookup",
+      "actual": "replace",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "oracle/fake_phone",
+      "actual": "generate",
+      "cohort": "public",
+      "v1": "generate",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "oracle/safe_date",
+      "actual": "generate",
+      "cohort": "public",
+      "v1": "replace",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "qovery/username_prefix",
+      "actual": "mask",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "generate",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "rheinwerk/catalog_secret",
+      "actual": "mask",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "generate",
+      "reason": "compatible_model_suggestion"
+    },
+    {
+      "id": "rheinwerk/catalog_identity",
+      "actual": "generate",
+      "cohort": "public",
+      "v1": "generate",
+      "v2": "generate",
+      "v3_metadata": "generate",
+      "catboost": "generate",
+      "xgboost": "generate",
+      "lightgbm": "generate",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "ibm/no_exposed_value",
+      "actual": "nullify",
+      "cohort": "public",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "mask",
+      "lightgbm": "mask",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "immuta/within_source_tracking",
+      "actual": "hash",
+      "cohort": "public",
+      "v1": "mask",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "hash",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "observatory/external_qc",
+      "actual": "generate",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "observatory/night_board",
+      "actual": "mask",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "observatory/archive_review",
+      "actual": "encrypt",
+      "cohort": "synthetic",
+      "v1": "encrypt",
+      "v2": "encrypt",
+      "v3_metadata": "encrypt",
+      "catboost": "encrypt",
+      "xgboost": "encrypt",
+      "lightgbm": "encrypt",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "observatory/alignment_check",
+      "actual": "hash",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "generate",
+      "lightgbm": "generate",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "observatory/summary",
+      "actual": "nullify",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "arena/fixture",
+      "actual": "generate",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "generate",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "arena/gate",
+      "actual": "mask",
+      "cohort": "synthetic",
+      "v1": "mask",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "arena/metrics",
+      "actual": "nullify",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "arena/support",
+      "actual": "replace",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "encrypt",
+      "lightgbm": "mask",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "arena/retention",
+      "actual": "encrypt",
+      "cohort": "synthetic",
+      "v1": "encrypt",
+      "v2": "encrypt",
+      "v3_metadata": "encrypt",
+      "catboost": "encrypt",
+      "xgboost": "encrypt",
+      "lightgbm": "encrypt",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "cooperative/reconciliation",
+      "actual": "hash",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "hash",
+      "v3_metadata": "hash",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "cooperative/display",
+      "actual": "mask",
+      "cohort": "synthetic",
+      "v1": "mask",
+      "v2": "mask",
+      "v3_metadata": "mask",
+      "catboost": "nullify",
+      "xgboost": "mask",
+      "lightgbm": "mask",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "cooperative/dispatch_fixture",
+      "actual": "generate",
+      "cohort": "synthetic",
+      "v1": "generate",
+      "v2": "generate",
+      "v3_metadata": "generate",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "generate",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "cooperative/public_notice",
+      "actual": "replace",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "cooperative/ad_hoc",
+      "actual": "nullify",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "telemetry/cleanup",
+      "actual": "nullify",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "generate",
+      "lightgbm": "generate",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "telemetry/study",
+      "actual": "hash",
+      "cohort": "synthetic",
+      "v1": "hash",
+      "v2": "hash",
+      "v3_metadata": "hash",
+      "catboost": "hash",
+      "xgboost": "hash",
+      "lightgbm": "hash",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "telemetry/display",
+      "actual": "mask",
+      "cohort": "synthetic",
+      "v1": "hash",
+      "v2": "hash",
+      "v3_metadata": "hash",
+      "catboost": "hash",
+      "xgboost": "hash",
+      "lightgbm": "hash",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "telemetry/closed_record",
+      "actual": "encrypt",
+      "cohort": "synthetic",
+      "v1": "encrypt",
+      "v2": "encrypt",
+      "v3_metadata": "encrypt",
+      "catboost": "encrypt",
+      "xgboost": "encrypt",
+      "lightgbm": "encrypt",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "telemetry/fixture",
+      "actual": "generate",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "generate",
+      "v3_metadata": "generate",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "festival/readout",
+      "actual": "mask",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "festival/rehearsal",
+      "actual": "generate",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "festival/archive",
+      "actual": "encrypt",
+      "cohort": "synthetic",
+      "v1": "encrypt",
+      "v2": "encrypt",
+      "v3_metadata": "encrypt",
+      "catboost": "encrypt",
+      "xgboost": "encrypt",
+      "lightgbm": "encrypt",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "festival/dispute_export",
+      "actual": "hash",
+      "cohort": "synthetic",
+      "v1": "hash",
+      "v2": "hash",
+      "v3_metadata": "hash",
+      "catboost": "hash",
+      "xgboost": "hash",
+      "lightgbm": "hash",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "festival/curator_report",
+      "actual": "replace",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "wildlife/report",
+      "actual": "nullify",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "mask",
+      "xgboost": "mask",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "wildlife/round_trip",
+      "actual": "encrypt",
+      "cohort": "synthetic",
+      "v1": "encrypt",
+      "v2": "encrypt",
+      "v3_metadata": "encrypt",
+      "catboost": "encrypt",
+      "xgboost": "encrypt",
+      "lightgbm": "encrypt",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "wildlife/inspection",
+      "actual": "mask",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "wildlife/outbound",
+      "actual": "replace",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "wildlife/joint_register",
+      "actual": "hash",
+      "cohort": "synthetic",
+      "v1": "hash",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "encrypt",
+      "lightgbm": "replace",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "customs_ru/warehouse",
+      "actual": "mask",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "mask",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "customs_ru/validation",
+      "actual": "generate",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "generate",
+      "v3_metadata": "generate",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "customs_ru/join",
+      "actual": "hash",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "hash",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "customs_ru/invoices",
+      "actual": "nullify",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "customs_ru/archive",
+      "actual": "encrypt",
+      "cohort": "synthetic",
+      "v1": "encrypt",
+      "v2": "encrypt",
+      "v3_metadata": "encrypt",
+      "catboost": "encrypt",
+      "xgboost": "encrypt",
+      "lightgbm": "encrypt",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "customs_ru/countries",
+      "actual": "replace",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "replace",
+      "reason": "approved_placeholder"
+    },
+    {
+      "id": "paper_archive/academic_extract",
+      "actual": "nullify",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "nullify",
+      "reason": "unused_value"
+    },
+    {
+      "id": "paper_archive/legal_inquiry",
+      "actual": "encrypt",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "encrypt",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "paper_archive/interface_test",
+      "actual": "generate",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "generate",
+      "reason": "required_behavior"
+    },
+    {
+      "id": "paper_archive/placeholder",
+      "actual": "replace",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "replace",
+      "reason": "unused_value"
+    },
+    {
+      "id": "bounds/contradiction",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "review",
+      "reason": "incompatible_requirements"
+    },
+    {
+      "id": "bounds/no_room",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "generate",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "hash",
+      "v3_policy": "review",
+      "reason": "incompatible_destination"
+    },
+    {
+      "id": "bounds/no_placeholder",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "replace",
+      "v3_metadata": "replace",
+      "catboost": "replace",
+      "xgboost": "generate",
+      "lightgbm": "replace",
+      "v3_policy": "review",
+      "reason": "no_compatible_placeholder"
+    },
+    {
+      "id": "bounds/unique_value",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "hash",
+      "v2": "hash",
+      "v3_metadata": "hash",
+      "catboost": "hash",
+      "xgboost": "hash",
+      "lightgbm": "hash",
+      "v3_policy": "review",
+      "reason": "incompatible_destination"
+    },
+    {
+      "id": "bounds/numeric_fragment",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "replace",
+      "v2": "encrypt",
+      "v3_metadata": "encrypt",
+      "catboost": "replace",
+      "xgboost": "replace",
+      "lightgbm": "replace",
+      "v3_policy": "review",
+      "reason": "incompatible_destination"
+    },
+    {
+      "id": "bounds/missing_scope",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "review",
+      "reason": "incompatible_destination"
+    },
+    {
+      "id": "bounds/missing_sink",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "review",
+      "reason": "incompatible_destination"
+    },
+    {
+      "id": "bounds/unknown_policy",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "mask",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "review",
+      "reason": "insufficient_requirements"
+    },
+    {
+      "id": "bounds/unknown_constraint",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "generate",
+      "v2": "generate",
+      "v3_metadata": "generate",
+      "catboost": "generate",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "review",
+      "reason": "no_compatible_strategy"
+    },
+    {
+      "id": "bounds/key_null",
+      "actual": "review",
+      "cohort": "synthetic",
+      "v1": "nullify",
+      "v2": "nullify",
+      "v3_metadata": "nullify",
+      "catboost": "nullify",
+      "xgboost": "nullify",
+      "lightgbm": "nullify",
+      "v3_policy": "review",
+      "reason": "no_compatible_placeholder"
+    }
+  ]
+}
