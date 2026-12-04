@@ -1,0 +1,35 @@
+{
+  "test_sha256": "9b5593b44604fd31b08320d7876d66fe63a4e424e7ac4bdce7c3251f2dc88e04",
+  "model_sha256": {
+    "v1": "64272b0955cd7fa935a268c2fbd09caea225e55dbf33c10b4462997e043e71b0",
+    "v2": "79b2c73151f6012500344d0fbadd55e489848fab83658ff2606214d7aceb6f3e",
+    "v3_metadata": "87fd786ff393494d99ffc6a8c135c748e7e0e09b68f5711d2ee1f25f3119e8f4",
+    "catboost": "1e68c029661a4c5d2729016a36c0d88bd99d2d326f15d487d4df6361d3d5257d",
+    "xgboost": "ba06e3d19c7988729f2265ca2cd0a79241fbf1283385f1eae564bf713a3c6057",
+    "lightgbm": "2bac39400978de97d2a0dcf46b53ee2d5850614695dd5e8ef5369e3939ba51a6"
+  },
+  "policy_and_evaluator_sha256": {
+    "masking_policy.py": "9e9744ab0fa3882a223ffb999d5222b58fe8a38867f145d3e7a9116b5ea8c213",
+    "policy_benchmark.py": "849dcb81bd8d38cffe5cc050d0881118882ef8b97acbf87950d4ac60c7ae6d46"
+  },
+  "excluded_archived_matches": [
+    "qovery/fake_birth_date",
+    "qovery/fake_last_name"
+  ],
+  "examples": {
+    "public": 32,
+    "synthetic": 50
+  },
+  "groups": {
+    "public": 9,
+    "synthetic": 9
+  },
+  "public_class_counts": {
+    "mask": 8,
+    "replace": 5,
+    "generate": 5,
+    "encrypt": 5,
+    "nullify": 4,
+    "hash": 5
+  }
+}

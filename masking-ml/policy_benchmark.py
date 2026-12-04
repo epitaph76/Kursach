@@ -26,6 +26,8 @@ MODELS = {
     "v1": ROOT / "results" / "model.joblib",
     "v2": ROOT / "v2" / "results" / "model.joblib",
     "v3_metadata": V3 / "metadata_model.joblib",
+    **{family: V3 / "diagnostic_models" / f"{family}.joblib"
+       for family in ("catboost", "xgboost", "lightgbm")},
 }
 REVIEW = "review"
 
@@ -94,9 +96,13 @@ def freeze(run):
     run.mkdir(parents=True, exist_ok=False)
     holdout = run / "sealed_test.json"
     write_json(holdout, included)
+    diagnostics = read_json(V3 / "diagnostic_models" / "manifest.json")
+    model_digests = {name: file_hash(path) for name, path in MODELS.items()}
+    if any(selected["sha256"] != model_digests[family] for family, selected in diagnostics.items()):
+        raise ValueError("A diagnostic booster's saved model does not match the grouped-validation selection")
     write_json(run / "audit.json", {
         "test_sha256": file_hash(holdout),
-        "model_sha256": {name: file_hash(path) for name, path in MODELS.items()},
+        "model_sha256": model_digests,
         "policy_and_evaluator_sha256": {
             filename: file_hash(ROOT / filename) for filename in ("masking_policy.py", "policy_benchmark.py")
         },
@@ -163,6 +169,8 @@ def evaluate(run):
         "v2": joblib.load(MODELS["v2"]).predict(enhanced).reshape(-1).tolist(),
         "v3_metadata": predictions(metadata, enhanced),
     }
+    for family in ("catboost", "xgboost", "lightgbm"):
+        predicted[family] = predictions(joblib.load(MODELS[family]), enhanced)
     decisions = [
         recommend(row, UsageRequirements(**row["requirements"]), ranking)
         for row, ranking in zip(rows, rankings, strict=True)

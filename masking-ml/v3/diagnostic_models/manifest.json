@@ -1,0 +1,26 @@
+{
+  "catboost": {
+    "configuration": [
+      "CatBoost depth 5",
+      "catboost",
+      5
+    ],
+    "sha256": "1e68c029661a4c5d2729016a36c0d88bd99d2d326f15d487d4df6361d3d5257d"
+  },
+  "xgboost": {
+    "configuration": [
+      "XGBoost depth 5",
+      "xgboost",
+      5
+    ],
+    "sha256": "ba06e3d19c7988729f2265ca2cd0a79241fbf1283385f1eae564bf713a3c6057"
+  },
+  "lightgbm": {
+    "configuration": [
+      "LightGBM depth 3",
+      "lightgbm",
+      3
+    ],
+    "sha256": "2bac39400978de97d2a0dcf46b53ee2d5850614695dd5e8ef5369e3939ba51a6"
+  }
+}

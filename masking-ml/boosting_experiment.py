@@ -123,12 +123,36 @@ def benchmark(source, output):
     })
 
 
+def freeze_booster_diagnostics(source, output):
+    results = read_json(output / "boosting_validation.json")
+    if results["development_sha256"] != file_hash(source):
+        raise ValueError("Development changed since the grouped validation")
+    rows = read_json(source)
+    frame = expanded_frame(rows)
+    labels = pd.Series([row["strategy"] for row in rows])
+    authored = pd.Series([row["cohort"] == "authored_development" for row in rows])
+    diagnostics = output / "diagnostic_models"
+    diagnostics.mkdir(exist_ok=False)
+    selected = {}
+    for family in ("catboost", "xgboost", "lightgbm"):
+        candidate = max(
+            (row for row in results["candidates"] if row["configuration"][1] == family),
+            key=lambda row: row["selection_score"],
+        )
+        path = diagnostics / f"{family}.joblib"
+        joblib.dump(fit(candidate["configuration"], frame, labels, authored), path, compress=3)
+        selected[family] = {"configuration": candidate["configuration"], "sha256": file_hash(path)}
+    write_json(diagnostics / "manifest.json", selected)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Compare boosting models using grouped development folds.")
     parser.add_argument("--development", type=Path, default=SOURCE)
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--freeze-diagnostics", action="store_true")
     args = parser.parse_args()
-    benchmark(args.development, args.output)
+    action = freeze_booster_diagnostics if args.freeze_diagnostics else benchmark
+    action(args.development, args.output)
 
 
 if __name__ == "__main__":

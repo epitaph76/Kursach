@@ -1,0 +1,51 @@
+family,case,table,column,sql_type,nullable,unique,key,mode,value_used,cross_row_matching,recover_original,show_original_fragment,realistic_samples,approved_placeholder,shared_key_domain,ciphertext_destination,expected,business_requirement,source
+observatory,external_qc,observation_requests,observer_alias,text,0,0,none,static,1,0,0,0,1,0,0,0,generate,Acceptance tests exercise naming validation on varied fictional observations,authored observatory scenario
+observatory,night_board,observation_requests,observer_alias,text,0,0,none,dynamic,1,0,0,1,0,0,0,0,mask,The night board may retain a recognizable prefix for the observing team,authored observatory scenario
+observatory,archive_review,raw_exposures,operator_attachment,bytea,0,0,none,static,1,0,1,0,0,0,0,1,encrypt,Only archive reviewers can recover the submitted attachment,authored observatory scenario
+observatory,alignment_check,telescope_schedule,observer_binding,text,0,0,fk,static,1,1,0,0,0,0,1,0,hash,Replicated schedules must still match with references in submissions,authored observatory scenario
+observatory,summary,raw_exposures,observation_context,text,1,0,none,dynamic,0,0,0,0,0,0,0,0,nullify,The recipient counts observations and has no use for the annotation,authored observatory scenario
+arena,fixture,box_office,seat_contact,text,0,0,none,static,1,0,0,0,1,0,0,0,generate,The ticket workflow needs varied contact data with working format validation,authored arena scenario
+arena,gate,box_office,seat_contact,text,0,0,none,dynamic,1,0,0,1,0,0,0,0,mask,Gate staff may see the approved ending to confirm a request,authored arena scenario
+arena,metrics,box_office,seating_notes,text,1,0,none,static,0,0,0,0,0,0,0,0,nullify,The statistics copy has no consumer for informal seating notes,authored arena scenario
+arena,support,venue_passes,contingency_type,text,0,0,none,dynamic,1,0,0,0,0,1,0,0,replace,The support console displays one value from an approved reason list,authored arena scenario
+arena,retention,venue_claims,injury_report,bytea,0,0,none,static,1,0,1,0,0,0,0,1,encrypt,Authorized legal staff need to recover the original saved report,authored arena scenario
+cooperative,reconciliation,milk_shipments,member_registration,text,0,0,fk,static,1,1,0,0,0,0,1,0,hash,Independent billing and shipping copies must still match member references,authored cooperative scenario
+cooperative,display,milk_shipments,pickup_contact,varchar(32),1,0,none,dynamic,1,0,0,1,0,0,0,0,mask,The warehouse display uses just an approved original suffix,authored cooperative scenario
+cooperative,dispatch_fixture,milk_shipments,pickup_contact,varchar(32),1,0,none,static,1,0,0,0,1,0,0,0,generate,The dispatch sandbox needs varied phone shapes without original contact numbers,authored cooperative scenario
+cooperative,public_notice,collection_points,service_band,text,0,0,none,dynamic,1,0,0,0,0,1,0,0,replace,The public notice uses the approved service label instead of internal classification,authored cooperative scenario
+cooperative,ad_hoc,collection_points,operator_comment,text,1,0,none,dynamic,0,0,0,0,0,0,0,0,nullify,Ad hoc reporting does not consume this text,authored cooperative scenario
+telemetry,cleanup,device_returns,internal_detail,text,1,0,none,static,0,0,0,0,0,0,0,0,nullify,The testing job exercises device states and ignores private details,authored telemetry scenario
+telemetry,study,device_returns,manufacturer_trace,text,0,1,none,static,1,1,0,0,0,0,1,0,hash,The two separate extracts must still group the same trace together,authored telemetry scenario
+telemetry,display,device_returns,manufacturer_trace,text,0,1,none,dynamic,1,0,0,1,0,0,0,0,mask,The dashboard may retain the agreed source prefix for technician review,authored telemetry scenario
+telemetry,closed_record,device_diagnostics,operator_snapshot,bytea,0,0,none,static,1,0,1,0,0,0,0,1,encrypt,Support access must recover the saved snapshot for authorized remediation,authored telemetry scenario
+telemetry,fixture,device_diagnostics,contact_route,varchar(64),0,0,none,static,1,0,0,0,1,0,0,0,generate,Workflow tests require distinct syntactically valid contact routes,authored telemetry scenario
+festival,readout,performer_bookings,roster_handle,text,0,0,none,dynamic,1,0,0,1,0,0,0,0,mask,The scheduling roster may reveal a small portion of the original identifier,authored festival scenario
+festival,rehearsal,performer_bookings,roster_handle,text,0,0,none,static,1,0,0,0,1,0,0,0,generate,Rehearsal sign-up tests need diverse plausible handles,authored festival scenario
+festival,archive,appearance_agreements,source_bundle,bytea,0,0,none,static,1,0,1,0,0,0,0,1,encrypt,The archive must make the signed original available only on authorized retrieval,authored festival scenario
+festival,dispute_export,appearance_agreements,ledger_reference,text,0,0,fk,static,1,1,0,0,0,0,1,0,hash,Disputes must match the payment ledger without using the original reference,authored festival scenario
+festival,curator_report,appearance_agreements,note_kind,text,0,0,none,dynamic,1,0,0,0,0,1,0,0,replace,External readers receive a contractually approved category code,authored festival scenario
+wildlife,report,animal_transfers,reporter_detail,text,1,0,none,dynamic,0,0,0,0,0,0,0,0,nullify,Counts and dates are sufficient and the personal note has no consumer,authored wildlife scenario
+wildlife,round_trip,animal_transfers,signed_consent_blob,bytea,0,0,none,static,1,0,1,0,0,0,0,1,encrypt,An authorized auditor must be able to recover the signed consent,authored wildlife scenario
+wildlife,inspection,permit_issuance,owner_descriptor,text,0,0,none,dynamic,1,0,0,1,0,0,0,0,mask,The inspector may compare a small part of the original owner value,authored wildlife scenario
+wildlife,outbound,permit_issuance,region_descriptor,text,0,0,none,dynamic,1,0,0,0,0,1,0,0,replace,Outbound reports use a prescribed region vocabulary,authored wildlife scenario
+wildlife,joint_register,permit_issuance,operator_record,text,0,0,fk,static,1,1,0,0,0,0,1,0,hash,Records must still match a second protected registry,authored wildlife scenario
+customs_ru,warehouse,пропуска,номер_заявителя,text,0,0,none,dynamic,1,0,0,1,0,0,0,0,mask,Склад сверяет разрешённое окончание номера,authored customs fixture
+customs_ru,validation,пропуска,адрес_уведомления,varchar(150),1,0,none,static,1,0,0,0,1,0,0,0,generate,Тест проходит проверку на разных адресах правильного формата,authored customs fixture
+customs_ru,join,накладные,связь_с_реестром,text,0,0,fk,static,1,1,0,0,0,0,1,0,hash,Выгрузки должны совпадать по защищённым идентификаторам,authored customs fixture
+customs_ru,invoices,накладные,выдержка_оператора,text,1,0,none,static,0,0,0,0,0,0,0,0,nullify,В тестовой копии текстовая выдержка не используется,authored customs fixture
+customs_ru,archive,декларации,запись_оформления,bytea,0,0,none,static,1,0,1,0,0,0,0,1,encrypt,Уполномоченные сотрудники смогут сверить восстановленный документ,authored customs fixture
+customs_ru,countries,декларации,код_назначения,text,0,0,none,dynamic,1,0,0,0,0,1,0,0,replace,Для отчёта используется только утверждённый код,authored customs fixture
+paper_archive,academic_extract,reading_room,call_note,text,1,0,none,static,0,0,0,0,0,0,0,0,nullify,Analysts exclude a field that may identify a reader,authored archive scenario
+paper_archive,legal_inquiry,reading_room,call_note,text,1,0,none,static,1,0,1,0,0,0,0,1,encrypt,Authorized retention requires recovery of the original note,authored archive scenario
+paper_archive,interface_test,reading_room,call_note,text,1,0,none,static,1,0,0,0,1,0,0,0,generate,Interface tests exercise plausible human text instead of real reader notes,authored archive scenario
+paper_archive,placeholder,reading_room,deposit_label,text,0,0,none,static,0,0,0,0,0,1,0,0,replace,An unused nonnullable field must receive the approved placeholder,authored archive scenario
+bounds,contradiction,permit_review,private_document_id,text,1,0,none,static,1,0,1,1,0,0,0,1,review,Recovery private to auditors conflicts with delivering an original fragment to the same recipient,authored compatibility case
+bounds,no_room,permit_review,brief_ref,varchar(12),0,0,none,static,1,1,0,0,0,0,1,0,review,Protected references need reliable matching but the agreed output has only twelve characters,authored compatibility case
+bounds,no_placeholder,permit_review,comment_required,text,0,0,none,static,0,0,0,0,0,0,0,0,review,Field is unused but nonnullable and there is no approved fallback,authored compatibility case
+bounds,unique_value,permit_review,external_ticket_no,text,0,1,none,static,1,0,0,0,1,0,0,0,review,A fictitious ticket value must also preserve database uniqueness,authored compatibility case
+bounds,numeric_fragment,permit_review,numeric_code,integer,0,0,none,dynamic,1,0,0,1,0,0,0,0,review,Only a textual representation could disclose the approved fragment but the output must remain integer,authored compatibility case
+bounds,missing_scope,permit_review,scope_alias,text,1,0,none,static,1,1,0,0,0,0,0,0,review,Protected equality is required and the owner has not chosen a shared domain,authored compatibility case
+bounds,missing_sink,permit_review,untyped_claim,text,1,0,none,static,1,0,1,0,0,0,0,0,review,The consumer must recover the original and there is no declared ciphertext destination,authored compatibility case
+bounds,unknown_policy,permit_review,request_body,text,1,0,none,dynamic,?,0,0,0,0,0,0,0,review,The owner has not specified the purpose or visibility requirements,authored compatibility case
+bounds,unknown_constraint,permit_review,destination_name,text,1,?,none,static,1,0,0,0,0,1,0,0,review,A constant is requested but output uniqueness has not been established,authored compatibility case
+bounds,key_null,permit_review,retention_link,text,1,0,fk,static,0,0,0,0,0,0,0,0,review,The recipient does not use this column but clearing it could break retained relationships,authored compatibility case
