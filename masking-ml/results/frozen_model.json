@@ -1,0 +1,276 @@
+{
+  "winner": {
+    "name": "catboost",
+    "params": {
+      "depth": 6,
+      "iterations": 300
+    },
+    "fold_scores": [
+      0.8771412984178942,
+      0.8246799983642089,
+      0.8664982342387061,
+      0.9192427721839488,
+      0.9451596625216651
+    ],
+    "mean": 0.8865443931452847,
+    "std": 0.042005722978686266
+  },
+  "baseline": {
+    "name": "majority",
+    "params": {},
+    "fold_scores": [
+      0.07645259938837921,
+      0.06382978723404255,
+      0.08064516129032258,
+      0.07116104868913857,
+      0.0693069306930693
+    ],
+    "mean": 0.07227910545899044,
+    "std": 0.0058117775937803744
+  },
+  "candidates": [
+    {
+      "name": "majority",
+      "params": {},
+      "fold_scores": [
+        0.07645259938837921,
+        0.06382978723404255,
+        0.08064516129032258,
+        0.07116104868913857,
+        0.0693069306930693
+      ],
+      "mean": 0.07227910545899044,
+      "std": 0.0058117775937803744
+    },
+    {
+      "name": "logistic",
+      "params": {
+        "C": 0.3,
+        "class_weight": null
+      },
+      "fold_scores": [
+        0.8737535612535612,
+        0.7641114819133396,
+        0.8398112216023931,
+        0.8882376882376883,
+        0.8631963277627112
+      ],
+      "mean": 0.8458220561539387,
+      "std": 0.043803808535021624
+    },
+    {
+      "name": "logistic",
+      "params": {
+        "C": 0.3,
+        "class_weight": "balanced"
+      },
+      "fold_scores": [
+        0.8937666135034555,
+        0.7894929631771737,
+        0.8078422152560084,
+        0.8560445494930665,
+        0.836097346165996
+      ],
+      "mean": 0.83664873751914,
+      "std": 0.036585341573364134
+    },
+    {
+      "name": "logistic",
+      "params": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "fold_scores": [
+        0.8884660589381951,
+        0.7970760233918127,
+        0.8670620778603673,
+        0.9390961062787687,
+        0.8800437232865773
+      ],
+      "mean": 0.8743487979511442,
+      "std": 0.045712407825017794
+    },
+    {
+      "name": "logistic",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "fold_scores": [
+        0.9301999587713873,
+        0.8120382477933964,
+        0.8355937921727395,
+        0.9415849673202614,
+        0.8490957512696643
+      ],
+      "mean": 0.8737025434654898,
+      "std": 0.05226899255321938
+    },
+    {
+      "name": "logistic",
+      "params": {
+        "C": 3.0,
+        "class_weight": null
+      },
+      "fold_scores": [
+        0.8884660589381951,
+        0.7851259658705101,
+        0.8670620778603673,
+        0.9390961062787687,
+        0.8955499022674486
+      ],
+      "mean": 0.8750600222430579,
+      "std": 0.05069966207359399
+    },
+    {
+      "name": "logistic",
+      "params": {
+        "C": 3.0,
+        "class_weight": "balanced"
+      },
+      "fold_scores": [
+        0.9413504795857737,
+        0.7975298093719146,
+        0.8753098491799056,
+        0.9390961062787687,
+        0.8490957512696643
+      ],
+      "mean": 0.8804763991372054,
+      "std": 0.054833381782561495
+    },
+    {
+      "name": "catboost",
+      "params": {
+        "depth": 4,
+        "iterations": 300
+      },
+      "fold_scores": [
+        0.8277162072558492,
+        0.8097702167877606,
+        0.8664982342387061,
+        0.877970177970178,
+        0.9298001174138362
+      ],
+      "mean": 0.862350990733266,
+      "std": 0.04189236050604601
+    },
+    {
+      "name": "catboost",
+      "params": {
+        "depth": 4,
+        "iterations": 600
+      },
+      "fold_scores": [
+        0.807170868347339,
+        0.8381219514346449,
+        0.8040108756053028,
+        0.8234101546601545,
+        0.9101087485233826
+      ],
+      "mean": 0.8365645197141648,
+      "std": 0.03875033674723784
+    },
+    {
+      "name": "catboost",
+      "params": {
+        "depth": 6,
+        "iterations": 300
+      },
+      "fold_scores": [
+        0.8771412984178942,
+        0.8246799983642089,
+        0.8664982342387061,
+        0.9192427721839488,
+        0.9451596625216651
+      ],
+      "mean": 0.8865443931452847,
+      "std": 0.042005722978686266
+    },
+    {
+      "name": "catboost",
+      "params": {
+        "depth": 6,
+        "iterations": 600
+      },
+      "fold_scores": [
+        0.7777289377289378,
+        0.8381219514346449,
+        0.8595339845339846,
+        0.8086749851455733,
+        0.8940831074977417
+      ],
+      "mean": 0.8356285932681764,
+      "std": 0.0401832848401458
+    }
+  ],
+  "folds": [
+    {
+      "training_rows": 320,
+      "validation_rows": 84,
+      "validation_groups": [
+        "banking",
+        "fitness",
+        "pharmacy",
+        "recruiting",
+        "spider/behavior_monitoring",
+        "spider/hospital_1"
+      ]
+    },
+    {
+      "training_rows": 328,
+      "validation_rows": 76,
+      "validation_groups": [
+        "clinic",
+        "insurance",
+        "logistics",
+        "pg_anon/demo",
+        "spider/dog_kennels",
+        "support"
+      ]
+    },
+    {
+      "training_rows": 310,
+      "validation_rows": 94,
+      "validation_groups": [
+        "counsel",
+        "housing",
+        "law",
+        "payroll",
+        "spider/customer_complaints"
+      ]
+    },
+    {
+      "training_rows": 334,
+      "validation_rows": 70,
+      "validation_groups": [
+        "education",
+        "finance",
+        "nonprofit",
+        "retail",
+        "spider/apartment_rentals",
+        "spider/e_government",
+        "spider/insurance_fnol"
+      ]
+    },
+    {
+      "training_rows": 324,
+      "validation_rows": 80,
+      "validation_groups": [
+        "construction",
+        "municipal",
+        "research",
+        "spider/assets_maintenance",
+        "spider/college_1",
+        "spider/hr_1",
+        "spider/inn_1",
+        "spider/student_assessment",
+        "spider/tracking_software_problems",
+        "spider/twitter_1",
+        "telecom"
+      ]
+    }
+  ],
+  "development_sha256": "03c5770726de030b67e2dae8e3bc6acf3662a918a6754c4b8c5b313382384caa",
+  "model_sha256": "64272b0955cd7fa935a268c2fbd09caea225e55dbf33c10b4462997e043e71b0",
+  "baseline_sha256": "fcf46bfeea99e8db5309ff27c21b9753eca65433c36daf508383100b3e078f7a"
+}

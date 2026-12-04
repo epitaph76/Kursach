@@ -1,0 +1,126 @@
+{
+  "known_derivatives_excluded": [
+    "chinook_1",
+    "sakila_1",
+    "store_1"
+  ],
+  "development_before_dedup": 424,
+  "development_cross_split_duplicates_removed": 20,
+  "removed_development_ids": [
+    "spider/driving_school/Staff/first_name/dynamic",
+    "spider/driving_school/Staff/first_name/static",
+    "spider/driving_school/Staff/last_name/dynamic",
+    "spider/driving_school/Staff/last_name/static",
+    "spider/driving_school/Customers/first_name/dynamic",
+    "spider/driving_school/Customers/first_name/static",
+    "spider/driving_school/Customers/last_name/dynamic",
+    "spider/driving_school/Customers/last_name/static",
+    "spider/hr_1/employees/FIRST_NAME/dynamic",
+    "spider/hr_1/employees/FIRST_NAME/static",
+    "spider/hr_1/employees/LAST_NAME/dynamic",
+    "spider/hr_1/employees/LAST_NAME/static",
+    "spider/hr_1/employees/EMAIL/dynamic",
+    "spider/hr_1/employees/EMAIL/static",
+    "spider/customer_complaints/Staff/first_name/dynamic",
+    "spider/customer_complaints/Staff/first_name/static",
+    "spider/customer_complaints/Staff/last_name/dynamic",
+    "spider/customer_complaints/Staff/last_name/static",
+    "pg_anon/demo/hr.employee/email/static",
+    "pg_anon/demo/hr.employee/phone/static"
+  ],
+  "development_train_validation_groups": [
+    "banking",
+    "clinic",
+    "construction",
+    "counsel",
+    "education",
+    "finance",
+    "fitness",
+    "housing",
+    "insurance",
+    "law",
+    "logistics",
+    "municipal",
+    "nonprofit",
+    "payroll",
+    "pg_anon/demo",
+    "pharmacy",
+    "recruiting",
+    "research",
+    "retail",
+    "spider/apartment_rentals",
+    "spider/assets_maintenance",
+    "spider/behavior_monitoring",
+    "spider/college_1",
+    "spider/customer_complaints",
+    "spider/dog_kennels",
+    "spider/e_government",
+    "spider/hospital_1",
+    "spider/hr_1",
+    "spider/inn_1",
+    "spider/insurance_fnol",
+    "spider/student_assessment",
+    "spider/tracking_software_problems",
+    "spider/twitter_1",
+    "support",
+    "telecom"
+  ],
+  "test_families": [
+    "airlines",
+    "archive",
+    "chinook",
+    "citizen_portal",
+    "pagila",
+    "payments",
+    "performing_arts",
+    "utility",
+    "veterinary"
+  ],
+  "development_counts": {
+    "examples": 404,
+    "families": 40,
+    "cohorts": {
+      "public": 132,
+      "synthetic": 272
+    },
+    "strategies": {
+      "mask": 105,
+      "replace": 53,
+      "hash": 42,
+      "nullify": 41,
+      "generate": 113,
+      "encrypt": 50
+    }
+  },
+  "test_counts": {
+    "examples": 132,
+    "families": 9,
+    "cohorts": {
+      "public": 48,
+      "synthetic": 84
+    },
+    "strategies": {
+      "mask": 28,
+      "replace": 17,
+      "hash": 14,
+      "nullify": 20,
+      "generate": 35,
+      "encrypt": 18
+    }
+  },
+  "excluded_at_annotation": {
+    "development_public": {
+      "out_of_scope": 6
+    },
+    "development_synthetic": {
+      "ambiguous": 2
+    },
+    "test_public": {
+      "ambiguous": 6
+    },
+    "test_synthetic": {
+      "ambiguous": 2
+    }
+  },
+  "test_sha256": "c086a6a442f04008ba5f3b41ada8ae03d8583c46feee753ada8c7e86f09db3e2"
+}

@@ -1,0 +1,106 @@
+{
+  "winner": {
+    "spec": [
+      "regularized_logistic",
+      1.0,
+      3.0
+    ],
+    "author_oof_f1": 0.3168853893263342,
+    "all_oof_f1": 0.8896325624996785,
+    "mean_fit_f1": 0.9814973807235683,
+    "objective": 0.4887095412783375
+  },
+  "candidates": [
+    {
+      "spec": [
+        "regularized_logistic",
+        0.3,
+        1.0
+      ],
+      "author_oof_f1": 0.1795112781954887,
+      "all_oof_f1": 0.8702960582533578,
+      "mean_fit_f1": 0.9599447596044588,
+      "objective": 0.3867467122128494
+    },
+    {
+      "spec": [
+        "regularized_logistic",
+        1.0,
+        1.0
+      ],
+      "author_oof_f1": 0.31216931216931215,
+      "all_oof_f1": 0.8866442632817145,
+      "mean_fit_f1": 0.9821347061254377,
+      "objective": 0.48451179750303286
+    },
+    {
+      "spec": [
+        "regularized_logistic",
+        0.3,
+        3.0
+      ],
+      "author_oof_f1": 0.3168853893263342,
+      "all_oof_f1": 0.8738426576008902,
+      "mean_fit_f1": 0.9622031475520046,
+      "objective": 0.48397256980870096
+    },
+    {
+      "spec": [
+        "regularized_logistic",
+        1.0,
+        3.0
+      ],
+      "author_oof_f1": 0.3168853893263342,
+      "all_oof_f1": 0.8896325624996785,
+      "mean_fit_f1": 0.9814973807235683,
+      "objective": 0.4887095412783375
+    },
+    {
+      "spec": [
+        "shallow_catboost",
+        3,
+        1.0
+      ],
+      "author_oof_f1": 0.13681592039800997,
+      "all_oof_f1": 0.8212321026743226,
+      "mean_fit_f1": 0.9101617959764873,
+      "objective": 0.34214077508090374
+    },
+    {
+      "spec": [
+        "shallow_catboost",
+        3,
+        3.0
+      ],
+      "author_oof_f1": 0.1534412955465587,
+      "all_oof_f1": 0.7603201481119102,
+      "mean_fit_f1": 0.858274126562794,
+      "objective": 0.3355049513161641
+    },
+    {
+      "spec": [
+        "shallow_catboost",
+        5,
+        1.0
+      ],
+      "author_oof_f1": 0.13681592039800997,
+      "all_oof_f1": 0.8218573837285758,
+      "mean_fit_f1": 0.9130458026237276,
+      "objective": 0.34232835939717965
+    },
+    {
+      "spec": [
+        "shallow_catboost",
+        5,
+        3.0
+      ],
+      "author_oof_f1": 0.13533834586466165,
+      "all_oof_f1": 0.7960987951346655,
+      "mean_fit_f1": 0.8863565174650615,
+      "objective": 0.3335664806456628
+    }
+  ],
+  "model_sha256": "79b2c73151f6012500344d0fbadd55e489848fab83658ff2606214d7aceb6f3e",
+  "development_sha256": "dc83724b70d55165aab70c27638da500939ebb72377aa70e374944fc3d80934f",
+  "original_model_sha256": "64272b0955cd7fa935a268c2fbd09caea225e55dbf33c10b4462997e043e71b0"
+}

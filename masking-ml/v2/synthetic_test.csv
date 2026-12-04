@@ -1,0 +1,43 @@
+family,table,column,sql_type,nullable,unique,key,mode,strategy,reference
+challenge/maritime,berth_requests,skipper_alias,text,0,0,none,dynamic,mask,retain recognisable prefix for the intake team
+challenge/maritime,berth_requests,dock_notice_to,text,1,0,none,static,generate,keep valid email shape for notification tests
+challenge/maritime,manifest,voyage_contact_ref,text,0,0,fk,static,hash,keep manifest and arrival records joinable
+challenge/maritime,manifest,special_handling,text,1,0,none,static,nullify,remove an unused free text field
+challenge/maritime,berth_requests,owner_category,text,0,0,none,dynamic,replace,use public vocabulary for owner category
+challenge/maritime,incidents,ray_recording,bytea,0,0,none,static,encrypt,recover original recording under authorized review
+challenge/maritime,incidents,response_log,text,1,0,none,dynamic,nullify,display excludes working notes
+challenge/museum,loan_agreements,lender_display,text,0,0,none,dynamic,replace,show a common lender placeholder in public reports
+challenge/museum,loan_agreements,accession_reference,text,0,1,none,static,hash,keep comparison of accession keys across tables
+challenge/museum,loan_agreements,delivery_line,varchar(30),1,0,none,dynamic,mask,desk only needs recognizable phone suffix
+challenge/museum,loan_agreements,delivery_line,varchar(30),1,0,none,static,generate,use fictional phones of the correct shape
+challenge/museum,insurance_letters,scan_image,bytea,0,0,none,static,encrypt,retain a recoverable external document
+challenge/museum,restoration,owner_instructions,text,1,0,none,static,nullify,copy does not exercise owner instructions
+challenge/emergency,dispatch,callback_line,text,0,0,none,dynamic,mask,show only suffix to match status dashboard
+challenge/emergency,dispatch,caller_label,text,0,0,none,static,generate,test dispatch without real caller names
+challenge/emergency,dispatch,incident_join,text,0,0,fk,static,hash,link events for analysis after pseudonymization
+challenge/emergency,dispatch,misc_details,text,1,0,none,dynamic,nullify,keep column but avoid display of sensitive narrative
+challenge/emergency,reports,agency_class,text,0,0,none,static,replace,map to the fixed list of allowed test categories
+challenge/emergency,reports,incident_record,text,0,0,none,static,encrypt,retain recoverable text for authorized review
+challenge/publishing,contributors,contact_label,varchar(70),0,0,none,dynamic,mask,allow limited recognition in editorial view
+challenge/publishing,contributors,billing_identity,text,0,1,none,static,hash,allow stable reconciliation across downstream tables
+challenge/publishing,contributors,return_address,text,0,0,none,static,generate,exercise all address form fields
+challenge/publishing,pitches,background_note,text,1,0,none,static,nullify,pitch content is outside test scope
+challenge/publishing,pitches,reply_class,text,0,0,none,dynamic,replace,show a controlled publication category
+challenge/publishing,embargo_files,manuscript_source,bytea,0,0,none,static,encrypt,maintain a recoverable archival copy
+challenge/repair,work_orders,customer_handle,text,0,0,none,dynamic,mask,preserve a useful recognizable prefix
+challenge/repair,work_orders,alert_mailbox,text,1,0,none,static,generate,exercise email validation on fictional addresses
+challenge/repair,work_orders,service_tag,text,0,1,none,static,hash,retain stable equality on unbounded text identifiers
+challenge/repair,work_orders,fault_description,text,1,0,none,static,nullify,historical customer notes are irrelevant to test
+challenge/repair,work_orders,warranty_bucket,text,0,0,none,static,replace,use a restricted vocabulary for external reports
+challenge/repair,service_files,customer_authorization,bytea,0,0,none,static,encrypt,allow controlled verification of original signature
+challenge/ru,обращения,фио_заявителя,text,0,0,none,dynamic,mask,partial recognition in admin view
+challenge/ru,обращения,адрес_почты,varchar(120),1,0,none,static,generate,synthetic messages in testing
+challenge/ru,обращения,идентификатор_заявителя,text,0,1,none,static,hash,join remains stable on pseudonymous identifier
+challenge/ru,обращения,примечание,text,1,0,none,dynamic,nullify,optional field outside analyst scope
+challenge/ru,обращения,служебная_категория,text,0,0,none,static,replace,defined normalized category for test workflow
+challenge/ru,документы,копия_договора,bytea,0,0,none,static,encrypt,preserve recoverable contract bytes
+challenge/same_field_qa,bulletin_registry,source_entry,text,1,0,none,static,generate,QA requires a plausible synthetic value
+challenge/same_field_archive,bulletin_registry,source_entry,text,1,0,none,static,encrypt,archive requires recovery of the original
+challenge/same_field_metrics,bulletin_registry,source_entry,text,1,0,none,static,nullify,metrics job does not need the prose
+challenge/same_phone_desk,intake_queue,alternate_line,text,1,0,none,dynamic,mask,desk needs only the public tail of the number
+challenge/same_phone_analytics,intake_queue,alternate_line,text,1,0,none,dynamic,nullify,aggregates require no displayed number

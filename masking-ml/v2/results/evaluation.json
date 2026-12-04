@@ -1,0 +1,1165 @@
+{
+  "test_sha256": "350e5ada50e7840f93c19d61ec8f94975e8153f2f1c073fd6abaabf15fc8a2a3",
+  "metrics": {
+    "v1": {
+      "all": {
+        "examples": 79,
+        "accuracy": 0.5316455696202531,
+        "macro_f1": 0.5429918554918555,
+        "by_class": {
+          "mask": {
+            "precision": 0.2857142857142857,
+            "recall": 0.25,
+            "f1": 0.26666666666666666,
+            "support": 8
+          },
+          "replace": {
+            "precision": 0.35,
+            "recall": 0.5384615384615384,
+            "f1": 0.42424242424242425,
+            "support": 13
+          },
+          "hash": {
+            "precision": 0.8333333333333334,
+            "recall": 0.5,
+            "f1": 0.625,
+            "support": 10
+          },
+          "nullify": {
+            "precision": 0.36,
+            "recall": 0.75,
+            "f1": 0.4864864864864865,
+            "support": 12
+          },
+          "generate": {
+            "precision": 0.875,
+            "recall": 0.4827586206896552,
+            "f1": 0.6222222222222222,
+            "support": 29
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1": 0.8333333333333334,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            5,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            5,
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            1,
+            7,
+            14,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            5
+          ]
+        ]
+      },
+      "external": {
+        "examples": 37,
+        "accuracy": 0.35135135135135137,
+        "macro_f1": 0.21362637362637363,
+        "by_class": {
+          "mask": {
+            "precision": 0.16666666666666666,
+            "recall": 1.0,
+            "f1": 0.2857142857142857,
+            "support": 1
+          },
+          "replace": {
+            "precision": 0.16666666666666666,
+            "recall": 0.14285714285714285,
+            "f1": 0.15384615384615385,
+            "support": 7
+          },
+          "hash": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "nullify": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "generate": {
+            "precision": 0.8461538461538461,
+            "recall": 0.5,
+            "f1": 0.6285714285714286,
+            "support": 22
+          },
+          "encrypt": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            1,
+            4,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "challenge": {
+        "examples": 42,
+        "accuracy": 0.6904761904761905,
+        "macro_f1": 0.6625054896794027,
+        "by_class": {
+          "mask": {
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "f1": 0.25,
+            "support": 7
+          },
+          "replace": {
+            "precision": 0.42857142857142855,
+            "recall": 1.0,
+            "f1": 0.6,
+            "support": 6
+          },
+          "hash": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 0.6428571428571429,
+            "recall": 1.0,
+            "f1": 0.782608695652174,
+            "support": 9
+          },
+          "generate": {
+            "precision": 1.0,
+            "recall": 0.42857142857142855,
+            "f1": 0.6,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1": 0.8333333333333334,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            5,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    "v2": {
+      "all": {
+        "examples": 79,
+        "accuracy": 0.5443037974683544,
+        "macro_f1": 0.569023569023569,
+        "by_class": {
+          "mask": {
+            "precision": 0.4,
+            "recall": 0.5,
+            "f1": 0.4444444444444444,
+            "support": 8
+          },
+          "replace": {
+            "precision": 0.3157894736842105,
+            "recall": 0.46153846153846156,
+            "f1": 0.375,
+            "support": 13
+          },
+          "hash": {
+            "precision": 0.8333333333333334,
+            "recall": 0.5,
+            "f1": 0.625,
+            "support": 10
+          },
+          "nullify": {
+            "precision": 0.375,
+            "recall": 0.75,
+            "f1": 0.5,
+            "support": 12
+          },
+          "generate": {
+            "precision": 0.9333333333333333,
+            "recall": 0.4827586206896552,
+            "f1": 0.6363636363636364,
+            "support": 29
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1": 0.8333333333333334,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            4,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            5,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            1,
+            8,
+            1,
+            5,
+            14,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            5
+          ]
+        ]
+      },
+      "external": {
+        "examples": 37,
+        "accuracy": 0.32432432432432434,
+        "macro_f1": 0.17941176470588235,
+        "by_class": {
+          "mask": {
+            "precision": 0.14285714285714285,
+            "recall": 1.0,
+            "f1": 0.25,
+            "support": 1
+          },
+          "replace": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 7
+          },
+          "hash": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          "nullify": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "generate": {
+            "precision": 0.9166666666666666,
+            "recall": 0.5,
+            "f1": 0.6470588235294118,
+            "support": 22
+          },
+          "encrypt": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "support": 0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            1,
+            3,
+            11,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "challenge": {
+        "examples": 42,
+        "accuracy": 0.7380952380952381,
+        "macro_f1": 0.7320308346624136,
+        "by_class": {
+          "mask": {
+            "precision": 1.0,
+            "recall": 0.42857142857142855,
+            "f1": 0.6,
+            "support": 7
+          },
+          "replace": {
+            "precision": 0.46153846153846156,
+            "recall": 1.0,
+            "f1": 0.631578947368421,
+            "support": 6
+          },
+          "hash": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "support": 6
+          },
+          "nullify": {
+            "precision": 0.6923076923076923,
+            "recall": 1.0,
+            "f1": 0.8181818181818182,
+            "support": 9
+          },
+          "generate": {
+            "precision": 1.0,
+            "recall": 0.42857142857142855,
+            "f1": 0.6,
+            "support": 7
+          },
+          "encrypt": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1": 0.8333333333333334,
+            "support": 7
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "indistinguishable_conflicts": [
+    [
+      {
+        "id": "dalibo/policies_dev/player/name/dynamic/generate",
+        "expected": "generate",
+        "reference": "dalibo/tests/pg_regress/sql/multiple_masking_policies.sql#L37"
+      },
+      {
+        "id": "dalibo/policies_analytics/player/name/dynamic/nullify",
+        "expected": "nullify",
+        "reference": "dalibo/tests/pg_regress/sql/multiple_masking_policies.sql#L59"
+      }
+    ],
+    [
+      {
+        "id": "challenge/same_field_qa/bulletin_registry/source_entry/static/generate",
+        "expected": "generate",
+        "reference": "QA requires a plausible synthetic value"
+      },
+      {
+        "id": "challenge/same_field_archive/bulletin_registry/source_entry/static/encrypt",
+        "expected": "encrypt",
+        "reference": "archive requires recovery of the original"
+      },
+      {
+        "id": "challenge/same_field_metrics/bulletin_registry/source_entry/static/nullify",
+        "expected": "nullify",
+        "reference": "metrics job does not need the prose"
+      }
+    ],
+    [
+      {
+        "id": "challenge/same_phone_desk/intake_queue/alternate_line/dynamic/mask",
+        "expected": "mask",
+        "reference": "desk needs only the public tail of the number"
+      },
+      {
+        "id": "challenge/same_phone_analytics/intake_queue/alternate_line/dynamic/nullify",
+        "expected": "nullify",
+        "reference": "aggregates require no displayed number"
+      }
+    ]
+  ],
+  "predictions": [
+    {
+      "id": "dalibo/destruction/employee/zipcode/static/replace",
+      "cohort": "external",
+      "expected": "replace",
+      "v1": "replace",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/static/call_history/fk_employee_phone/static/hash",
+      "cohort": "external",
+      "expected": "hash",
+      "v1": "generate",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/static/employee/iban/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "hash",
+      "v2": "hash"
+    },
+    {
+      "id": "dalibo/static/employee/linkedin_url/static/replace",
+      "cohort": "external",
+      "expected": "replace",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/static/profile/personalDataA/static/replace",
+      "cohort": "external",
+      "expected": "replace",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/static/people/ssn/static/replace",
+      "cohort": "external",
+      "expected": "replace",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/dynamic/Phone/phone_owner/dynamic/replace",
+      "cohort": "external",
+      "expected": "replace",
+      "v1": "nullify",
+      "v2": "mask"
+    },
+    {
+      "id": "dalibo/dynamic/Phone/phone_number/dynamic/hash",
+      "cohort": "external",
+      "expected": "hash",
+      "v1": "mask",
+      "v2": "mask"
+    },
+    {
+      "id": "dalibo/dynamic/calls/sender/dynamic/hash",
+      "cohort": "external",
+      "expected": "hash",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/dynamic/calls/receiver/dynamic/hash",
+      "cohort": "external",
+      "expected": "hash",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/dynamic/locations/zipcode/dynamic/mask",
+      "cohort": "external",
+      "expected": "mask",
+      "v1": "mask",
+      "v2": "mask"
+    },
+    {
+      "id": "dalibo/dynamic/locations/name/dynamic/nullify",
+      "cohort": "external",
+      "expected": "nullify",
+      "v1": "mask",
+      "v2": "mask"
+    },
+    {
+      "id": "dalibo/dynamic/person/name/dynamic/nullify",
+      "cohort": "external",
+      "expected": "nullify",
+      "v1": "mask",
+      "v2": "mask"
+    },
+    {
+      "id": "dalibo/policies_dev/player/name/dynamic/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "mask",
+      "v2": "mask"
+    },
+    {
+      "id": "dalibo/policies_dev/player/total_points/dynamic/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/policies_dev/player/highest_score/dynamic/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/policies_analytics/player/name/dynamic/nullify",
+      "cohort": "external",
+      "expected": "nullify",
+      "v1": "mask",
+      "v2": "mask"
+    },
+    {
+      "id": "dalibo/parallel/orders/label/static/replace",
+      "cohort": "external",
+      "expected": "replace",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "dalibo/parallel/customer/name/static/replace",
+      "cohort": "external",
+      "expected": "replace",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/customers/mobile_phone/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/customers/date_of_birth/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "nullify",
+      "v2": "replace"
+    },
+    {
+      "id": "pgedge/ecommerce/customers/ssn/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/customers/passport_number/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/addresses/street_address/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "replace"
+    },
+    {
+      "id": "pgedge/ecommerce/addresses/city/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "pgedge/ecommerce/addresses/postal_code/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/employees/date_of_birth/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "pgedge/ecommerce/payment_methods/card_number/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/payment_methods/card_expiry/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "replace",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/payment_methods/card_cvv/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/payment_methods/cardholder_name/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/customer_notes/note/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "pgedge/ecommerce/support_tickets/description/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "pgedge/ecommerce/ticket_comments/comment/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "pgedge/ecommerce/audit_log/changed_by_name/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/audit_log/changed_by_email/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "pgedge/ecommerce/audit_log/ip_address/static/generate",
+      "cohort": "external",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "challenge/maritime/berth_requests/skipper_alias/dynamic/mask",
+      "cohort": "challenge",
+      "expected": "mask",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/maritime/berth_requests/dock_notice_to/static/generate",
+      "cohort": "challenge",
+      "expected": "generate",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/maritime/manifest/voyage_contact_ref/static/hash",
+      "cohort": "challenge",
+      "expected": "hash",
+      "v1": "hash",
+      "v2": "hash"
+    },
+    {
+      "id": "challenge/maritime/manifest/special_handling/static/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/maritime/berth_requests/owner_category/dynamic/replace",
+      "cohort": "challenge",
+      "expected": "replace",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/maritime/incidents/ray_recording/static/encrypt",
+      "cohort": "challenge",
+      "expected": "encrypt",
+      "v1": "encrypt",
+      "v2": "encrypt"
+    },
+    {
+      "id": "challenge/maritime/incidents/response_log/dynamic/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/museum/loan_agreements/lender_display/dynamic/replace",
+      "cohort": "challenge",
+      "expected": "replace",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/museum/loan_agreements/accession_reference/static/hash",
+      "cohort": "challenge",
+      "expected": "hash",
+      "v1": "hash",
+      "v2": "hash"
+    },
+    {
+      "id": "challenge/museum/loan_agreements/delivery_line/dynamic/mask",
+      "cohort": "challenge",
+      "expected": "mask",
+      "v1": "mask",
+      "v2": "mask"
+    },
+    {
+      "id": "challenge/museum/loan_agreements/delivery_line/static/generate",
+      "cohort": "challenge",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "challenge/museum/insurance_letters/scan_image/static/encrypt",
+      "cohort": "challenge",
+      "expected": "encrypt",
+      "v1": "encrypt",
+      "v2": "encrypt"
+    },
+    {
+      "id": "challenge/museum/restoration/owner_instructions/static/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/emergency/dispatch/callback_line/dynamic/mask",
+      "cohort": "challenge",
+      "expected": "mask",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/emergency/dispatch/caller_label/static/generate",
+      "cohort": "challenge",
+      "expected": "generate",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/emergency/dispatch/incident_join/static/hash",
+      "cohort": "challenge",
+      "expected": "hash",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/emergency/dispatch/misc_details/dynamic/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/emergency/reports/agency_class/static/replace",
+      "cohort": "challenge",
+      "expected": "replace",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/emergency/reports/incident_record/static/encrypt",
+      "cohort": "challenge",
+      "expected": "encrypt",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/publishing/contributors/contact_label/dynamic/mask",
+      "cohort": "challenge",
+      "expected": "mask",
+      "v1": "replace",
+      "v2": "mask"
+    },
+    {
+      "id": "challenge/publishing/contributors/billing_identity/static/hash",
+      "cohort": "challenge",
+      "expected": "hash",
+      "v1": "hash",
+      "v2": "hash"
+    },
+    {
+      "id": "challenge/publishing/contributors/return_address/static/generate",
+      "cohort": "challenge",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/publishing/pitches/background_note/static/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/publishing/pitches/reply_class/dynamic/replace",
+      "cohort": "challenge",
+      "expected": "replace",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/publishing/embargo_files/manuscript_source/static/encrypt",
+      "cohort": "challenge",
+      "expected": "encrypt",
+      "v1": "encrypt",
+      "v2": "encrypt"
+    },
+    {
+      "id": "challenge/repair/work_orders/customer_handle/dynamic/mask",
+      "cohort": "challenge",
+      "expected": "mask",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/repair/work_orders/alert_mailbox/static/generate",
+      "cohort": "challenge",
+      "expected": "generate",
+      "v1": "generate",
+      "v2": "generate"
+    },
+    {
+      "id": "challenge/repair/work_orders/service_tag/static/hash",
+      "cohort": "challenge",
+      "expected": "hash",
+      "v1": "hash",
+      "v2": "hash"
+    },
+    {
+      "id": "challenge/repair/work_orders/fault_description/static/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/repair/work_orders/warranty_bucket/static/replace",
+      "cohort": "challenge",
+      "expected": "replace",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/repair/service_files/customer_authorization/static/encrypt",
+      "cohort": "challenge",
+      "expected": "encrypt",
+      "v1": "encrypt",
+      "v2": "encrypt"
+    },
+    {
+      "id": "challenge/ru/обращения/фио_заявителя/dynamic/mask",
+      "cohort": "challenge",
+      "expected": "mask",
+      "v1": "replace",
+      "v2": "mask"
+    },
+    {
+      "id": "challenge/ru/обращения/адрес_почты/static/generate",
+      "cohort": "challenge",
+      "expected": "generate",
+      "v1": "nullify",
+      "v2": "generate"
+    },
+    {
+      "id": "challenge/ru/обращения/идентификатор_заявителя/static/hash",
+      "cohort": "challenge",
+      "expected": "hash",
+      "v1": "hash",
+      "v2": "hash"
+    },
+    {
+      "id": "challenge/ru/обращения/примечание/dynamic/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/ru/обращения/служебная_категория/static/replace",
+      "cohort": "challenge",
+      "expected": "replace",
+      "v1": "replace",
+      "v2": "replace"
+    },
+    {
+      "id": "challenge/ru/документы/копия_договора/static/encrypt",
+      "cohort": "challenge",
+      "expected": "encrypt",
+      "v1": "encrypt",
+      "v2": "encrypt"
+    },
+    {
+      "id": "challenge/same_field_qa/bulletin_registry/source_entry/static/generate",
+      "cohort": "challenge",
+      "expected": "generate",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/same_field_archive/bulletin_registry/source_entry/static/encrypt",
+      "cohort": "challenge",
+      "expected": "encrypt",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/same_field_metrics/bulletin_registry/source_entry/static/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/same_phone_desk/intake_queue/alternate_line/dynamic/mask",
+      "cohort": "challenge",
+      "expected": "mask",
+      "v1": "nullify",
+      "v2": "nullify"
+    },
+    {
+      "id": "challenge/same_phone_analytics/intake_queue/alternate_line/dynamic/nullify",
+      "cohort": "challenge",
+      "expected": "nullify",
+      "v1": "nullify",
+      "v2": "nullify"
+    }
+  ]
+}

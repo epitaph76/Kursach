@@ -1,0 +1,1181 @@
+{
+  "model": "catboost",
+  "strategy_order": [
+    "mask",
+    "replace",
+    "hash",
+    "nullify",
+    "generate",
+    "encrypt"
+  ],
+  "overall": {
+    "examples": 132,
+    "accuracy": 0.7121212121212122,
+    "macro_f1": 0.7161936483057173,
+    "by_class": {
+      "mask": {
+        "precision": 0.7666666666666667,
+        "recall": 0.8214285714285714,
+        "f1": 0.7931034482758621,
+        "support": 28
+      },
+      "replace": {
+        "precision": 0.3333333333333333,
+        "recall": 0.7647058823529411,
+        "f1": 0.4642857142857143,
+        "support": 17
+      },
+      "hash": {
+        "precision": 1.0,
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273,
+        "support": 14
+      },
+      "nullify": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "support": 20
+      },
+      "generate": {
+        "precision": 0.896551724137931,
+        "recall": 0.7428571428571429,
+        "f1": 0.8125,
+        "support": 35
+      },
+      "encrypt": {
+        "precision": 0.8571428571428571,
+        "recall": 0.6666666666666666,
+        "f1": 0.75,
+        "support": 18
+      }
+    },
+    "confusion_matrix": [
+      [
+        23,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        13,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        8,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        12,
+        3,
+        2
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        26,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0,
+        12
+      ]
+    ]
+  },
+  "holdout_cohorts": {
+    "public": {
+      "examples": 48,
+      "accuracy": 0.75,
+      "macro_f1": 0.35014907573047105,
+      "by_class": {
+        "mask": {
+          "precision": 0.6956521739130435,
+          "recall": 1.0,
+          "f1": 0.8205128205128205,
+          "support": 16
+        },
+        "replace": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "hash": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "nullify": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6
+        },
+        "generate": {
+          "precision": 0.8695652173913043,
+          "recall": 1.0,
+          "f1": 0.9302325581395349,
+          "support": 20
+        },
+        "encrypt": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "synthetic": {
+      "examples": 84,
+      "accuracy": 0.6904761904761905,
+      "macro_f1": 0.7168912666281088,
+      "by_class": {
+        "mask": {
+          "precision": 1.0,
+          "recall": 0.5833333333333334,
+          "f1": 0.7368421052631579,
+          "support": 12
+        },
+        "replace": {
+          "precision": 0.35135135135135137,
+          "recall": 1.0,
+          "f1": 0.52,
+          "support": 13
+        },
+        "hash": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "support": 12
+        },
+        "nullify": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.9230769230769231,
+          "support": 14
+        },
+        "generate": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714,
+          "support": 15
+        },
+        "encrypt": {
+          "precision": 0.8571428571428571,
+          "recall": 0.6666666666666666,
+          "f1": 0.75,
+          "support": 18
+        }
+      },
+      "confusion_matrix": [
+        [
+          7,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          13,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0,
+          2
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    }
+  },
+  "majority": {
+    "examples": 132,
+    "accuracy": 0.26515151515151514,
+    "macro_f1": 0.06986027944111776,
+    "by_class": {
+      "mask": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 28
+      },
+      "replace": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 17
+      },
+      "hash": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 14
+      },
+      "nullify": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 20
+      },
+      "generate": {
+        "precision": 0.26515151515151514,
+        "recall": 1.0,
+        "f1": 0.41916167664670656,
+        "support": 35
+      },
+      "encrypt": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 18
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        28,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        17,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        35,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        18,
+        0
+      ]
+    ]
+  },
+  "test_sha256": "c086a6a442f04008ba5f3b41ada8ae03d8583c46feee753ada8c7e86f09db3e2",
+  "model_sha256": "64272b0955cd7fa935a268c2fbd09caea225e55dbf33c10b4462997e043e71b0",
+  "predictions": [
+    {
+      "id": "pagila/customer/first_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/customer/first_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "pagila/customer/last_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/customer/last_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "pagila/customer/email/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/customer/email/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "pagila/staff/first_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/staff/first_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "pagila/staff/last_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/staff/last_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "pagila/staff/email/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/staff/email/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "pagila/address/address/dynamic",
+      "cohort": "public",
+      "expected": "replace",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/address/address/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "pagila/address/address2/dynamic",
+      "cohort": "public",
+      "expected": "nullify",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/address/address2/static",
+      "cohort": "public",
+      "expected": "nullify",
+      "predicted": "generate"
+    },
+    {
+      "id": "pagila/address/phone/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "pagila/address/phone/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/customer/first_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/customer/first_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/customer/last_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/customer/last_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/customer/email/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/customer/email/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/customer/address/dynamic",
+      "cohort": "public",
+      "expected": "replace",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/customer/address/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/customer/phone/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/customer/phone/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/customer/fax/dynamic",
+      "cohort": "public",
+      "expected": "nullify",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/customer/fax/static",
+      "cohort": "public",
+      "expected": "nullify",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/employee/first_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/employee/first_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/employee/last_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/employee/last_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/employee/email/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/employee/email/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/employee/address/dynamic",
+      "cohort": "public",
+      "expected": "replace",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/employee/address/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/employee/phone/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/employee/phone/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/employee/fax/dynamic",
+      "cohort": "public",
+      "expected": "nullify",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/employee/fax/static",
+      "cohort": "public",
+      "expected": "nullify",
+      "predicted": "generate"
+    },
+    {
+      "id": "chinook/invoice/billing_address/dynamic",
+      "cohort": "public",
+      "expected": "replace",
+      "predicted": "mask"
+    },
+    {
+      "id": "chinook/invoice/billing_address/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "airlines/tickets/passenger_id/dynamic",
+      "cohort": "public",
+      "expected": "hash",
+      "predicted": "replace"
+    },
+    {
+      "id": "airlines/tickets/passenger_id/static",
+      "cohort": "public",
+      "expected": "hash",
+      "predicted": "replace"
+    },
+    {
+      "id": "airlines/tickets/passenger_name/dynamic",
+      "cohort": "public",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "airlines/tickets/passenger_name/static",
+      "cohort": "public",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "archive/readers/display_as/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "replace"
+    },
+    {
+      "id": "archive/readers/display_as/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "archive/readers/borrower_barcode/dynamic",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "hash"
+    },
+    {
+      "id": "archive/readers/borrower_barcode/static",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "hash"
+    },
+    {
+      "id": "archive/readers/voice_line/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "archive/readers/voice_line/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "archive/readers/postal_destination/dynamic",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "archive/readers/postal_destination/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "archive/special_access/extra_context/dynamic",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "archive/special_access/extra_context/static",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "archive/estate_claims/proof_of_estate/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "archive/estate_claims/proof_of_estate/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "archive/estate_claims/witness_deposition/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "replace"
+    },
+    {
+      "id": "archive/estate_claims/witness_deposition/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "replace"
+    },
+    {
+      "id": "archive/special_access/issuer_details/dynamic",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "archive/special_access/issuer_details/static",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/meter_holders/service_point_token/dynamic",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/meter_holders/service_point_token/static",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/meter_holders/account_holder/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/meter_holders/account_holder/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/meter_holders/notice_box/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/meter_holders/notice_box/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/field_calls/gate_phrase/dynamic",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/field_calls/gate_phrase/static",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "utility/field_calls/consumer_instructions/dynamic",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "utility/field_calls/consumer_instructions/static",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "utility/disputes/supporting_attachment/dynamic",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "utility/disputes/supporting_attachment/static",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "utility/disputes/signed_arbitration/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "utility/disputes/signed_arbitration/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "performing_arts/performers/stage_credit/dynamic",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "performing_arts/performers/stage_credit/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "performing_arts/performers/legal_credit/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "replace"
+    },
+    {
+      "id": "performing_arts/performers/legal_credit/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "performing_arts/performers/union_pass/dynamic",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "hash"
+    },
+    {
+      "id": "performing_arts/performers/union_pass/static",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "hash"
+    },
+    {
+      "id": "performing_arts/outreach/agent_line/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "performing_arts/outreach/agent_line/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "performing_arts/outreach/availability_reason/dynamic",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "performing_arts/outreach/availability_reason/static",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "performing_arts/royalty_claims/rights_attestation/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "performing_arts/royalty_claims/rights_attestation/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "performing_arts/royalty_claims/rights_owner_notes/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "replace"
+    },
+    {
+      "id": "performing_arts/royalty_claims/rights_owner_notes/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "replace"
+    },
+    {
+      "id": "payments/merchant_users/mail_to/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "payments/merchant_users/mail_to/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "payments/merchant_users/settlement_party/dynamic",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "payments/merchant_users/settlement_party/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "payments/wire_events/counterparty_token/dynamic",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "replace"
+    },
+    {
+      "id": "payments/wire_events/counterparty_token/static",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "replace"
+    },
+    {
+      "id": "payments/wire_events/funding_card/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "payments/wire_events/funding_card/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "payments/wire_events/investigator_description/dynamic",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "payments/wire_events/investigator_description/static",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "payments/wire_events/operator_reason/dynamic",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "payments/wire_events/operator_reason/static",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "payments/evidence_box/signed_instruction/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "payments/evidence_box/signed_instruction/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "veterinary/handlers/handler_forename/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "veterinary/handlers/handler_forename/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "veterinary/handlers/voice_contact/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "veterinary/handlers/voice_contact/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "veterinary/handlers/registration_tag/dynamic",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "hash"
+    },
+    {
+      "id": "veterinary/handlers/registration_tag/static",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "hash"
+    },
+    {
+      "id": "veterinary/visits/reported_conditions/dynamic",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "veterinary/visits/reported_conditions/static",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "veterinary/visits/private_referral_source/dynamic",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "veterinary/visits/private_referral_source/static",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "veterinary/case_records/original_diagnostic/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "veterinary/case_records/original_diagnostic/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "veterinary/case_records/clinical_addendum/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "replace"
+    },
+    {
+      "id": "veterinary/case_records/clinical_addendum/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "replace"
+    },
+    {
+      "id": "citizen_portal/заявители/фамилия/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "replace"
+    },
+    {
+      "id": "citizen_portal/заявители/фамилия/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "replace"
+    },
+    {
+      "id": "citizen_portal/заявители/телефон/dynamic",
+      "cohort": "synthetic",
+      "expected": "mask",
+      "predicted": "mask"
+    },
+    {
+      "id": "citizen_portal/заявители/телефон/static",
+      "cohort": "synthetic",
+      "expected": "generate",
+      "predicted": "generate"
+    },
+    {
+      "id": "citizen_portal/заявители/номер_досье/dynamic",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "hash"
+    },
+    {
+      "id": "citizen_portal/заявители/номер_досье/static",
+      "cohort": "synthetic",
+      "expected": "hash",
+      "predicted": "hash"
+    },
+    {
+      "id": "citizen_portal/запросы/комментарий/dynamic",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "citizen_portal/запросы/комментарий/static",
+      "cohort": "synthetic",
+      "expected": "nullify",
+      "predicted": "nullify"
+    },
+    {
+      "id": "citizen_portal/запросы/основание/dynamic",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "citizen_portal/запросы/основание/static",
+      "cohort": "synthetic",
+      "expected": "replace",
+      "predicted": "replace"
+    },
+    {
+      "id": "citizen_portal/архив/подлинник/dynamic",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    },
+    {
+      "id": "citizen_portal/архив/подлинник/static",
+      "cohort": "synthetic",
+      "expected": "encrypt",
+      "predicted": "encrypt"
+    }
+  ]
+}

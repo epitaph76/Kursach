@@ -1,0 +1,48 @@
+{
+  "sha256": "350e5ada50e7840f93c19d61ec8f94975e8153f2f1c073fd6abaabf15fc8a2a3",
+  "development_sha256": "dc83724b70d55165aab70c27638da500939ebb72377aa70e374944fc3d80934f",
+  "development": {
+    "public": 131,
+    "synthetic": 272,
+    "authored_development": 80
+  },
+  "validation_groups": 69,
+  "extracted_author_policies": 87,
+  "removed_development_ids": [
+    "greenmask/bookings.flights/flights/post_code/static/generate",
+    "greenmask/bookings.flights/flights/scheduled_departure/static/generate",
+    "greenmask/humanresources.employee/employee/address/static/generate",
+    "pg_anon/demo/hr.employee/ssn/static",
+    "pgstream/public.customers/customers/email/static/generate",
+    "pgstream/public.employees/employees/first_name/static/generate",
+    "pgstream/public.users/users/email/static/generate",
+    "pgstream/public.users/users/email/static/mask"
+  ],
+  "test": {
+    "external": 37,
+    "challenge": 42
+  },
+  "test_providers": {
+    "dalibo": 19,
+    "pgedge": 18,
+    "challenge": 42
+  },
+  "removed_test_ids": [
+    "dalibo/destruction/employee/firstname/static/replace",
+    "dalibo/destruction/employee/lastname/static/replace",
+    "dalibo/destruction/employee/phone/static/nullify",
+    "dalibo/static/Users/Email/static/generate",
+    "dalibo/static/employee/firstname/static/nullify",
+    "dalibo/static/employee/lastname/static/generate",
+    "dalibo/static/employee/phone/static/hash",
+    "pgedge/ecommerce/customers/email/static/generate",
+    "pgedge/ecommerce/customers/first_name/static/generate",
+    "pgedge/ecommerce/customers/last_name/static/generate",
+    "pgedge/ecommerce/customers/phone/static/generate",
+    "pgedge/ecommerce/employees/email/static/generate",
+    "pgedge/ecommerce/employees/first_name/static/generate",
+    "pgedge/ecommerce/employees/last_name/static/generate",
+    "pgedge/ecommerce/employees/phone/static/generate",
+    "pgedge/ecommerce/employees/ssn/static/generate"
+  ]
+}
