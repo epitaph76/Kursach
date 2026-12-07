@@ -1,0 +1,53 @@
+{
+  "columns": [
+    {
+      "column_metadata": {
+        "table": "app.users",
+        "column": "email",
+        "sql_type": "varchar(254)",
+        "nullable": "0",
+        "unique": "0",
+        "key": "none",
+        "mode": "dynamic"
+      },
+      "requirements": {
+        "value_used": true,
+        "show_original_fragment": true
+      }
+    },
+    {
+      "column_metadata": {
+        "table": "hr.зарплатный_реестр",
+        "column": "инн_сотрудника",
+        "sql_type": "varchar(64)",
+        "nullable": "0",
+        "unique": "1",
+        "key": "none",
+        "mode": "static"
+      },
+      "requirements": {
+        "value_used": true,
+        "cross_row_matching": true,
+        "shared_key_domain": true
+      }
+    },
+    {
+      "column_metadata": {
+        "table": "kyc.submissions",
+        "column": "taxpayer_ref",
+        "sql_type": "text",
+        "nullable": "0",
+        "unique": "0",
+        "key": "none",
+        "mode": "static"
+      },
+      "requirements": {
+        "value_used": true,
+        "cross_row_matching": true,
+        "recover_original": true,
+        "shared_key_domain": true,
+        "ciphertext_destination": true
+      }
+    }
+  ]
+}

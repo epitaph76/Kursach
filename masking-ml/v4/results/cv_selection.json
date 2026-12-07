@@ -1,0 +1,175 @@
+{
+  "development_sha256": "dc83724b70d55165aab70c27638da500939ebb72377aa70e374944fc3d80934f",
+  "development_examples": 483,
+  "authored_examples": 80,
+  "winner": {
+    "label": "V4 Logistic C=0.8",
+    "family": "logistic",
+    "param": 0.8,
+    "author_oof_f1": 0.3895003301782963,
+    "all_oof_f1": 0.8822084980691004,
+    "selection_score": 0.5373127805455374,
+    "training_f1": 0.9848556388571226,
+    "fold_f1": [
+      0.9033835082854691,
+      0.8591347275789938,
+      0.8862071230492283,
+      0.8484300919613751,
+      0.9169828165184202
+    ],
+    "temperature": 0.775,
+    "oof_nll_raw": 0.3528,
+    "oof_nll_calibrated": 0.3337,
+    "seconds": 2.034
+  },
+  "candidates": [
+    {
+      "label": "V4 Logistic C=0.5",
+      "family": "logistic",
+      "param": 0.5,
+      "author_oof_f1": 0.3895003301782963,
+      "all_oof_f1": 0.87750253174407,
+      "selection_score": 0.5359009906480283,
+      "training_f1": 0.9755117969953918,
+      "fold_f1": [
+        0.8949851583616955,
+        0.8591347275789938,
+        0.8843553349905438,
+        0.8348690153568202,
+        0.9169828165184202
+      ],
+      "temperature": 0.7,
+      "oof_nll_raw": 0.375,
+      "oof_nll_calibrated": 0.3375,
+      "seconds": 1.803
+    },
+    {
+      "label": "V4 Logistic C=0.8",
+      "family": "logistic",
+      "param": 0.8,
+      "author_oof_f1": 0.3895003301782963,
+      "all_oof_f1": 0.8822084980691004,
+      "selection_score": 0.5373127805455374,
+      "training_f1": 0.9848556388571226,
+      "fold_f1": [
+        0.9033835082854691,
+        0.8591347275789938,
+        0.8862071230492283,
+        0.8484300919613751,
+        0.9169828165184202
+      ],
+      "temperature": 0.775,
+      "oof_nll_raw": 0.3528,
+      "oof_nll_calibrated": 0.3337,
+      "seconds": 2.034
+    },
+    {
+      "label": "V4 Logistic C=1.0",
+      "family": "logistic",
+      "param": 1.0,
+      "author_oof_f1": 0.3895003301782963,
+      "all_oof_f1": 0.8820186846640058,
+      "selection_score": 0.5372558365240091,
+      "training_f1": 0.9865994668496825,
+      "fold_f1": [
+        0.9033835082854691,
+        0.8718978265489893,
+        0.8716829998294529,
+        0.8484300919613751,
+        0.9169828165184202
+      ],
+      "temperature": 0.825,
+      "oof_nll_raw": 0.3454,
+      "oof_nll_calibrated": 0.3327,
+      "seconds": 2.078
+    },
+    {
+      "label": "V4 LightGBM depth=3",
+      "family": "lightgbm",
+      "param": 3,
+      "author_oof_f1": 0.3273763273763274,
+      "all_oof_f1": 0.8352071491848851,
+      "selection_score": 0.4797255739188947,
+      "training_f1": 0.970672074293339,
+      "fold_f1": [
+        0.8129474011826953,
+        0.8286808666156115,
+        0.8136492887266882,
+        0.8104264736966441,
+        0.9019628691455317
+      ],
+      "temperature": 0.975,
+      "oof_nll_raw": 0.4857,
+      "oof_nll_calibrated": 0.4855,
+      "seconds": 0.752
+    },
+    {
+      "label": "V4 XGBoost depth=4",
+      "family": "xgboost",
+      "param": 4,
+      "author_oof_f1": 0.3213832312192968,
+      "all_oof_f1": 0.8375204879691209,
+      "selection_score": 0.47622440824424406,
+      "training_f1": 0.9643656086494502,
+      "fold_f1": [
+        0.8447746399359303,
+        0.8066810966810967,
+        0.8175242210002618,
+        0.8166580667354661,
+        0.9001760938293446
+      ],
+      "temperature": 0.875,
+      "oof_nll_raw": 0.4761,
+      "oof_nll_calibrated": 0.4678,
+      "seconds": 1.859
+    },
+    {
+      "label": "V4 CatBoost depth=4",
+      "family": "catboost",
+      "param": 4,
+      "author_oof_f1": 0.30179847253017983,
+      "all_oof_f1": 0.8417288815031336,
+      "selection_score": 0.46377759522206596,
+      "training_f1": 0.9055852989687676,
+      "fold_f1": [
+        0.869204592629688,
+        0.8393602353157459,
+        0.8045038485541918,
+        0.8166580667354661,
+        0.8790120726653234
+      ],
+      "temperature": 0.5,
+      "oof_nll_raw": 0.6308,
+      "oof_nll_calibrated": 0.44,
+      "seconds": 3.338
+    },
+    {
+      "label": "V4 SoftEnsemble (0.7*V4 Logistic C=0.8 + 0.3*V4 LightGBM depth=3)",
+      "family": "ensemble",
+      "param": 0.7,
+      "components": [
+        {
+          "family": "logistic",
+          "param": 0.8,
+          "weight": 0.7
+        },
+        {
+          "family": "lightgbm",
+          "param": 3,
+          "weight": 0.3
+        }
+      ],
+      "author_oof_f1": 0.38137788137788137,
+      "all_oof_f1": 0.8641100644104676,
+      "selection_score": 0.5261975362876572,
+      "training_f1": 0.9806005694879874,
+      "fold_f1": [],
+      "temperature": 0.775,
+      "oof_nll_raw": 0.3668,
+      "oof_nll_calibrated": 0.3468,
+      "seconds": 0.0
+    }
+  ],
+  "v4_metadata_model_sha256": "8cb08b7ee9339ff5bbc7588e88274f0229eb859730006e59351104abfa75e7f7",
+  "v4_ensemble_model_sha256": "53ac7a04608c214ea2db16d8ac8c87fff9e10e94e1c6b1b5e3d1d1cb33b4858e"
+}
