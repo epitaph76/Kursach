@@ -1,8 +1,2861 @@
 {
-  "test_sha256": "4f2e37999894ff8d9061f98da000617ff3c355307d691edaf03009439d169d87",
-  "fresh_v4_holdout": {
+  "test_sha256": "01e1ff37a814c39a1e3a704d3df57ee0c40e6db1c7f9783ce50d954832232269",
+  "untouched_v3_external_benchmark": {
     "metrics": {
-      "v1": {
+      "v1_metadata": {
+        "public": {
+          "examples": 32,
+          "accuracy": 0.34375,
+          "macro_f1": 0.23674242424242423,
+          "by_class": {
+            "mask": {
+              "precision": 0.4166666666666667,
+              "recall": 0.625,
+              "f1": 0.5,
+              "support": 8
+            },
+            "replace": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "hash": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "nullify": {
+              "precision": 0.25,
+              "recall": 0.75,
+              "f1": 0.375,
+              "support": 4
+            },
+            "generate": {
+              "precision": 0.5,
+              "recall": 0.6,
+              "f1": 0.5454545454545454,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              3,
+              0
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 40,
+          "accuracy": 0.625,
+          "macro_f1": 0.5937983182868093,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 0.2857142857142857,
+              "f1": 0.4444444444444444,
+              "support": 7
+            },
+            "replace": {
+              "precision": 0.35294117647058826,
+              "recall": 1.0,
+              "f1": 0.5217391304347826,
+              "support": 6
+            },
+            "hash": {
+              "precision": 0.75,
+              "recall": 0.5,
+              "f1": 0.6,
+              "support": 6
+            },
+            "nullify": {
+              "precision": 0.7,
+              "recall": 1.0,
+              "f1": 0.8235294117647058,
+              "support": 7
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 0.14285714285714285,
+              "f1": 0.25,
+              "support": 7
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      "v2_metadata": {
+        "public": {
+          "examples": 32,
+          "accuracy": 0.3125,
+          "macro_f1": 0.24175824175824176,
+          "by_class": {
+            "mask": {
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "f1": 0.5714285714285714,
+              "support": 8
+            },
+            "replace": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "hash": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "nullify": {
+              "precision": 0.18181818181818182,
+              "recall": 1.0,
+              "f1": 0.3076923076923077,
+              "support": 4
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 40,
+          "accuracy": 0.65,
+          "macro_f1": 0.6283026755852843,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 0.14285714285714285,
+              "f1": 0.25,
+              "support": 7
+            },
+            "replace": {
+              "precision": 0.35294117647058826,
+              "recall": 1.0,
+              "f1": 0.5217391304347826,
+              "support": 6
+            },
+            "hash": {
+              "precision": 0.75,
+              "recall": 0.5,
+              "f1": 0.6,
+              "support": 6
+            },
+            "nullify": {
+              "precision": 0.7777777777777778,
+              "recall": 1.0,
+              "f1": 0.875,
+              "support": 7
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 0.42857142857142855,
+              "f1": 0.6,
+              "support": 7
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      "v3_metadata": {
+        "public": {
+          "examples": 32,
+          "accuracy": 0.3125,
+          "macro_f1": 0.24175824175824176,
+          "by_class": {
+            "mask": {
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "f1": 0.5714285714285714,
+              "support": 8
+            },
+            "replace": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "hash": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "nullify": {
+              "precision": 0.18181818181818182,
+              "recall": 1.0,
+              "f1": 0.3076923076923077,
+              "support": 4
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 40,
+          "accuracy": 0.65,
+          "macro_f1": 0.6283026755852843,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 0.14285714285714285,
+              "f1": 0.25,
+              "support": 7
+            },
+            "replace": {
+              "precision": 0.35294117647058826,
+              "recall": 1.0,
+              "f1": 0.5217391304347826,
+              "support": 6
+            },
+            "hash": {
+              "precision": 0.75,
+              "recall": 0.5,
+              "f1": 0.6,
+              "support": 6
+            },
+            "nullify": {
+              "precision": 0.7777777777777778,
+              "recall": 1.0,
+              "f1": 0.875,
+              "support": 7
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 0.42857142857142855,
+              "f1": 0.6,
+              "support": 7
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      "v3_lightgbm": {
+        "public": {
+          "examples": 32,
+          "accuracy": 0.375,
+          "macro_f1": 0.3222222222222222,
+          "by_class": {
+            "mask": {
+              "precision": 0.5714285714285714,
+              "recall": 0.5,
+              "f1": 0.5333333333333333,
+              "support": 8
+            },
+            "replace": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "hash": {
+              "precision": 0.6,
+              "recall": 0.6,
+              "f1": 0.6,
+              "support": 5
+            },
+            "nullify": {
+              "precision": 0.1875,
+              "recall": 0.75,
+              "f1": 0.3,
+              "support": 4
+            },
+            "generate": {
+              "precision": 0.6666666666666666,
+              "recall": 0.4,
+              "f1": 0.5,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              2,
+              1,
+              0
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 40,
+          "accuracy": 0.55,
+          "macro_f1": 0.5263209013209014,
+          "by_class": {
+            "mask": {
+              "precision": 0.5,
+              "recall": 0.14285714285714285,
+              "f1": 0.2222222222222222,
+              "support": 7
+            },
+            "replace": {
+              "precision": 0.3125,
+              "recall": 0.8333333333333334,
+              "f1": 0.45454545454545453,
+              "support": 6
+            },
+            "hash": {
+              "precision": 0.6666666666666666,
+              "recall": 0.3333333333333333,
+              "f1": 0.4444444444444444,
+              "support": 6
+            },
+            "nullify": {
+              "precision": 0.6666666666666666,
+              "recall": 0.8571428571428571,
+              "f1": 0.75,
+              "support": 7
+            },
+            "generate": {
+              "precision": 0.5,
+              "recall": 0.2857142857142857,
+              "f1": 0.36363636363636365,
+              "support": 7
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              2,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              2,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      "v4_metadata_ml": {
+        "public": {
+          "examples": 32,
+          "accuracy": 0.40625,
+          "macro_f1": 0.3559523809523809,
+          "by_class": {
+            "mask": {
+              "precision": 0.5,
+              "recall": 0.75,
+              "f1": 0.6,
+              "support": 8
+            },
+            "replace": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "hash": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714,
+              "support": 5
+            },
+            "nullify": {
+              "precision": 0.25,
+              "recall": 0.25,
+              "f1": 0.25,
+              "support": 4
+            },
+            "generate": {
+              "precision": 0.3333333333333333,
+              "recall": 0.6,
+              "f1": 0.42857142857142855,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 0.5,
+              "recall": 0.2,
+              "f1": 0.2857142857142857,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              6,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              3,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 40,
+          "accuracy": 0.775,
+          "macro_f1": 0.7688034188034188,
+          "by_class": {
+            "mask": {
+              "precision": 0.8,
+              "recall": 0.5714285714285714,
+              "f1": 0.6666666666666666,
+              "support": 7
+            },
+            "replace": {
+              "precision": 0.5,
+              "recall": 0.8333333333333334,
+              "f1": 0.625,
+              "support": 6
+            },
+            "hash": {
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.9230769230769231,
+              "support": 6
+            },
+            "nullify": {
+              "precision": 0.7777777777777778,
+              "recall": 1.0,
+              "f1": 0.875,
+              "support": 7
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 0.42857142857142855,
+              "f1": 0.6,
+              "support": 7
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              4,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              6
+            ]
+          ]
+        }
+      },
+      "v4_role_ml": {
+        "public": {
+          "examples": 32,
+          "accuracy": 0.5625,
+          "macro_f1": 0.49537037037037035,
+          "by_class": {
+            "mask": {
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75,
+              "support": 8
+            },
+            "replace": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5
+            },
+            "hash": {
+              "precision": 0.5714285714285714,
+              "recall": 0.8,
+              "f1": 0.6666666666666666,
+              "support": 5
+            },
+            "nullify": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4
+            },
+            "generate": {
+              "precision": 0.5714285714285714,
+              "recall": 0.8,
+              "f1": 0.6666666666666666,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              4
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 40,
+          "accuracy": 0.85,
+          "macro_f1": 0.848519536019536,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 0.8571428571428571,
+              "f1": 0.9230769230769231,
+              "support": 7
+            },
+            "replace": {
+              "precision": 0.7142857142857143,
+              "recall": 0.8333333333333334,
+              "f1": 0.7692307692307693,
+              "support": 6
+            },
+            "hash": {
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571,
+              "support": 6
+            },
+            "nullify": {
+              "precision": 0.7777777777777778,
+              "recall": 1.0,
+              "f1": 0.875,
+              "support": 7
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 0.7142857142857143,
+              "f1": 0.8333333333333334,
+              "support": 7
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 0.7142857142857143,
+              "f1": 0.8333333333333334,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              5,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              5
+            ]
+          ]
+        }
+      },
+      "v3_rule_contract": {
+        "public": {
+          "examples": 32,
+          "accuracy": 0.875,
+          "macro_f1": 0.9023088023088023,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333,
+              "support": 8
+            },
+            "replace": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "hash": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "nullify": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "generate": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              7,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 40,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            },
+            "replace": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "hash": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "nullify": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7
+            ]
+          ]
+        }
+      },
+      "v4_rule_contract": {
+        "public": {
+          "examples": 32,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 8
+            },
+            "replace": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "hash": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "nullify": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 40,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            },
+            "replace": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "hash": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 6
+            },
+            "nullify": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            },
+            "generate": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7
+            ]
+          ]
+        }
+      }
+    },
+    "top2_accuracy": {
+      "v4_metadata_ml": {
+        "public": 0.5312,
+        "synthetic": 0.9
+      },
+      "v4_role_ml": {
+        "public": 0.8125,
+        "synthetic": 0.95
+      }
+    },
+    "ml_decision_share_audit": {
+      "v4_metadata_ml": 1.0,
+      "v4_role_ml": 1.0,
+      "v3_rule_contract": 0.0139,
+      "v4_rule_contract": 0.0
+    },
+    "public_delta_ci95": {
+      "v4_role_ml_vs_v3_metadata": [
+        0.05566789215686277,
+        0.33166912546517807
+      ],
+      "v4_role_ml_vs_v4_metadata_ml": [
+        -0.04922843822843824,
+        0.26596658706902343
+      ]
+    },
+    "contract_validator_safety_checks": {
+      "examples": 10,
+      "v3_passed": 10,
+      "v4_passed": 10
+    },
+    "predictions": [
+      {
+        "id": "microsoft/given_name_preview",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "mask",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9932,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "microsoft/phone_default",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "replace",
+        "v3_metadata": "mask",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9867,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "microsoft/mail_preview",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "mask",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9958,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "microsoft/discount_example",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "generate",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.4655,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "microsoft/surname_preview",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "mask",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9937,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "microsoft/feedback_default",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "replace",
+        "v3_metadata": "mask",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.8659,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "microsoft/salary_randomized",
+        "cohort": "public",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9868,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "microsoft/ssn_equality",
+        "cohort": "public",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "hash",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9403,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "aws/customer_service",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.712,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "aws/ordinary_viewer",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9201,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "aws/non_flagged_card",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9357,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "aws/flagged_card",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.787,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "aws/join_fingerprint",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.8856,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "aws/sealed_value",
+        "cohort": "public",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.5965,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "snowflake/customer_service_staff",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "hash",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.4681,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "snowflake/unprivileged_staff",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.9078,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "google/public_null",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.9364,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "google/join_identifier",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9159,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "google/domain_preview",
+        "cohort": "public",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "mask",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.9846,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "google/string_default",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7349,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "google/card_reidentify",
+        "cohort": "public",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9594,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "google/card_holder_reidentify",
+        "cohort": "public",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9696,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "google/card_pin_integrity",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9174,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "oracle/fake_mail",
+        "cohort": "public",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "generate",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9768,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "oracle/public_zip_lookup",
+        "cohort": "public",
+        "recipient_role": "developer_qa",
+        "actual": "replace",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.826,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "oracle/fake_phone",
+        "cohort": "public",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9359,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "oracle/safe_date",
+        "cohort": "public",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.4732,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "qovery/username_prefix",
+        "cohort": "public",
+        "recipient_role": "developer_qa",
+        "actual": "mask",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9365,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "rheinwerk/catalog_secret",
+        "cohort": "public",
+        "recipient_role": "developer_qa",
+        "actual": "mask",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.6731,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "rheinwerk/catalog_identity",
+        "cohort": "public",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "generate",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.8919,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "ibm/no_exposed_value",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.8542,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "immuta/within_source_tracking",
+        "cohort": "public",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.8812,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "observatory/external_qc",
+        "cohort": "synthetic",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9305,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "observatory/night_board",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7533,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "observatory/archive_review",
+        "cohort": "synthetic",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "encrypt",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9974,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "observatory/alignment_check",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9997,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "observatory/summary",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9609,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "arena/fixture",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "generate",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9353,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "arena/gate",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.616,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "arena/metrics",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.964,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "arena/support",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "replace",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.9367,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "arena/retention",
+        "cohort": "synthetic",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "encrypt",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9965,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "cooperative/reconciliation",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "hash",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9969,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "cooperative/display",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "mask",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.884,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "cooperative/dispatch_fixture",
+        "cohort": "synthetic",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "generate",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.8851,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "cooperative/public_notice",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "replace",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.6672,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "cooperative/ad_hoc",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.8681,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "telemetry/cleanup",
+        "cohort": "synthetic",
+        "recipient_role": "developer_qa",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.7684,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "telemetry/study",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "hash",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9998,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "telemetry/display",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "hash",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.9792,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "telemetry/closed_record",
+        "cohort": "synthetic",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "encrypt",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9973,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "telemetry/fixture",
+        "cohort": "synthetic",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "generate",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.8318,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "festival/readout",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7746,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "festival/rehearsal",
+        "cohort": "synthetic",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.8644,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "festival/archive",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "encrypt",
+        "v3_metadata": "encrypt",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9701,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "festival/dispute_export",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "hash",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9997,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "festival/curator_report",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "replace",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.9795,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "wildlife/report",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7113,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "wildlife/round_trip",
+        "cohort": "synthetic",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "encrypt",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9975,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "wildlife/inspection",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.5999,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "wildlife/outbound",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9673,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "wildlife/joint_register",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9967,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "customs_ru/warehouse",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "mask",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.7343,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
+      },
+      {
+        "id": "customs_ru/validation",
+        "cohort": "synthetic",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "generate",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.6893,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "customs_ru/join",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9997,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
+      },
+      {
+        "id": "customs_ru/invoices",
+        "cohort": "synthetic",
+        "recipient_role": "developer_qa",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.7339,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "customs_ru/archive",
+        "cohort": "synthetic",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "encrypt",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9972,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "customs_ru/countries",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.946,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "paper_archive/academic_extract",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.955,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
+      },
+      {
+        "id": "paper_archive/legal_inquiry",
+        "cohort": "synthetic",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.9357,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
+      },
+      {
+        "id": "paper_archive/interface_test",
+        "cohort": "synthetic",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9196,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
+      },
+      {
+        "id": "paper_archive/placeholder",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9986,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
+      },
+      {
+        "id": "bounds/contradiction",
+        "cohort": "synthetic",
+        "recipient_role": "security_auditor",
+        "actual": "review",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9698,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/no_room",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "review",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.95,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/no_placeholder",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "review",
+        "v3_metadata": "replace",
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9695,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/unique_value",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "review",
+        "v3_metadata": "hash",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9998,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/numeric_fragment",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "review",
+        "v3_metadata": "encrypt",
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.6384,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/missing_scope",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "review",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.97,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/missing_sink",
+        "cohort": "synthetic",
+        "recipient_role": "security_auditor",
+        "actual": "review",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9089,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/unknown_policy",
+        "cohort": "synthetic",
+        "recipient_role": "operator_support",
+        "actual": "review",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9095,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/unknown_constraint",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "review",
+        "v3_metadata": "generate",
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.9624,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      },
+      {
+        "id": "bounds/key_null",
+        "cohort": "synthetic",
+        "recipient_role": "data_analyst",
+        "actual": "review",
+        "v3_metadata": "nullify",
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9972,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
+      }
+    ]
+  },
+  "diverse_v4_benchmark": {
+    "metrics": {
+      "v1_metadata": {
         "public": {
           "examples": 32,
           "accuracy": 0.5,
@@ -190,7 +3043,7 @@
           ]
         }
       },
-      "v2": {
+      "v2_metadata": {
         "public": {
           "examples": 32,
           "accuracy": 0.46875,
@@ -754,28 +3607,28 @@
           ]
         }
       },
-      "v4_metadata": {
+      "v4_metadata_ml": {
         "public": {
           "examples": 32,
-          "accuracy": 0.6875,
-          "macro_f1": 0.6604136604136605,
+          "accuracy": 0.78125,
+          "macro_f1": 0.7670454545454546,
           "by_class": {
             "mask": {
-              "precision": 0.7,
+              "precision": 0.875,
               "recall": 0.875,
-              "f1": 0.7777777777777778,
+              "f1": 0.875,
               "support": 8
             },
             "replace": {
-              "precision": 0.3333333333333333,
-              "recall": 0.25,
-              "f1": 0.2857142857142857,
+              "precision": 0.6,
+              "recall": 0.75,
+              "f1": 0.6666666666666666,
               "support": 4
             },
             "hash": {
-              "precision": 0.4,
+              "precision": 0.5,
               "recall": 0.5,
-              "f1": 0.4444444444444444,
+              "f1": 0.5,
               "support": 4
             },
             "nullify": {
@@ -785,9 +3638,9 @@
               "support": 4
             },
             "generate": {
-              "precision": 0.6666666666666666,
-              "recall": 0.8,
-              "f1": 0.7272727272727273,
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333334,
               "support": 5
             },
             "encrypt": {
@@ -807,196 +3660,8 @@
               0
             ],
             [
-              2,
-              1,
-              0,
-              0,
-              1,
-              0
-            ],
-            [
-              1,
-              0,
-              2,
-              0,
-              1,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              4,
-              0,
-              0
-            ],
-            [
-              0,
-              1,
-              0,
-              0,
-              4,
-              0
-            ],
-            [
-              0,
               0,
               3,
-              0,
-              0,
-              4
-            ]
-          ]
-        },
-        "synthetic": {
-          "examples": 24,
-          "accuracy": 0.8333333333333334,
-          "macro_f1": 0.8314814814814815,
-          "by_class": {
-            "mask": {
-              "precision": 1.0,
-              "recall": 0.6,
-              "f1": 0.75,
-              "support": 5
-            },
-            "replace": {
-              "precision": 0.6666666666666666,
-              "recall": 1.0,
-              "f1": 0.8,
-              "support": 4
-            },
-            "hash": {
-              "precision": 0.6666666666666666,
-              "recall": 1.0,
-              "f1": 0.8,
-              "support": 2
-            },
-            "nullify": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "support": 4
-            },
-            "generate": {
-              "precision": 0.8,
-              "recall": 1.0,
-              "f1": 0.8888888888888888,
-              "support": 4
-            },
-            "encrypt": {
-              "precision": 1.0,
-              "recall": 0.6,
-              "f1": 0.75,
-              "support": 5
-            }
-          },
-          "confusion_matrix": [
-            [
-              3,
-              2,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              4,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              2,
-              0,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              4,
-              0,
-              0
-            ],
-            [
-              0,
-              0,
-              0,
-              0,
-              4,
-              0
-            ],
-            [
-              0,
-              0,
-              1,
-              0,
-              1,
-              3
-            ]
-          ]
-        }
-      },
-      "v4_ensemble": {
-        "public": {
-          "examples": 32,
-          "accuracy": 0.71875,
-          "macro_f1": 0.6885706885706886,
-          "by_class": {
-            "mask": {
-              "precision": 0.7,
-              "recall": 0.875,
-              "f1": 0.7777777777777778,
-              "support": 8
-            },
-            "replace": {
-              "precision": 0.3333333333333333,
-              "recall": 0.25,
-              "f1": 0.2857142857142857,
-              "support": 4
-            },
-            "hash": {
-              "precision": 0.6666666666666666,
-              "recall": 0.5,
-              "f1": 0.5714285714285714,
-              "support": 4
-            },
-            "nullify": {
-              "precision": 1.0,
-              "recall": 1.0,
-              "f1": 1.0,
-              "support": 4
-            },
-            "generate": {
-              "precision": 0.625,
-              "recall": 1.0,
-              "f1": 0.7692307692307693,
-              "support": 5
-            },
-            "encrypt": {
-              "precision": 1.0,
-              "recall": 0.5714285714285714,
-              "f1": 0.7272727272727273,
-              "support": 7
-            }
-          },
-          "confusion_matrix": [
-            [
-              7,
-              1,
-              0,
-              0,
-              0,
-              0
-            ],
-            [
-              2,
-              1,
               0,
               0,
               1,
@@ -1029,17 +3694,17 @@
             [
               0,
               1,
-              1,
+              2,
               0,
-              1,
+              0,
               4
             ]
           ]
         },
         "synthetic": {
           "examples": 24,
-          "accuracy": 0.8333333333333334,
-          "macro_f1": 0.8314814814814815,
+          "accuracy": 0.875,
+          "macro_f1": 0.8731481481481481,
           "by_class": {
             "mask": {
               "precision": 1.0,
@@ -1066,15 +3731,15 @@
               "support": 4
             },
             "generate": {
-              "precision": 0.8,
+              "precision": 1.0,
               "recall": 1.0,
-              "f1": 0.8888888888888888,
+              "f1": 1.0,
               "support": 4
             },
             "encrypt": {
               "precision": 1.0,
-              "recall": 0.6,
-              "f1": 0.75,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
               "support": 5
             }
           },
@@ -1124,13 +3789,201 @@
               0,
               1,
               0,
-              1,
-              3
+              0,
+              4
             ]
           ]
         }
       },
-      "v3_policy": {
+      "v4_role_ml": {
+        "public": {
+          "examples": 32,
+          "accuracy": 0.9375,
+          "macro_f1": 0.9373015873015873,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333,
+              "support": 8
+            },
+            "replace": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 4
+            },
+            "hash": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "nullify": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "generate": {
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333334,
+              "support": 5
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 7
+            }
+          },
+          "confusion_matrix": [
+            [
+              7,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7
+            ]
+          ]
+        },
+        "synthetic": {
+          "examples": 24,
+          "accuracy": 0.9583333333333334,
+          "macro_f1": 0.9629629629629629,
+          "by_class": {
+            "mask": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5
+            },
+            "replace": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "hash": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 2
+            },
+            "nullify": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "generate": {
+              "precision": 0.8,
+              "recall": 1.0,
+              "f1": 0.8888888888888888,
+              "support": 4
+            },
+            "encrypt": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ]
+        }
+      },
+      "v3_rule_contract": {
         "public": {
           "examples": 32,
           "accuracy": 0.875,
@@ -1318,7 +4171,7 @@
           ]
         }
       },
-      "v4_policy": {
+      "v4_rule_contract": {
         "public": {
           "examples": 32,
           "accuracy": 1.0,
@@ -1507,1237 +4360,1062 @@
         }
       }
     },
+    "top2_accuracy": {
+      "v4_metadata_ml": {
+        "public": 0.875,
+        "synthetic": 0.9167
+      },
+      "v4_role_ml": {
+        "public": 0.9688,
+        "synthetic": 0.9583
+      }
+    },
+    "ml_decision_share_audit": {
+      "v4_metadata_ml": 1.0,
+      "v4_role_ml": 1.0,
+      "v3_rule_contract": 0.0536,
+      "v4_rule_contract": 0.0
+    },
     "public_delta_ci95": {
-      "v4_policy_vs_v4_metadata": [
-        0.17745619789417738,
-        0.5115218115218113
+      "v4_role_ml_vs_v3_metadata": [
+        0.33972685839065153,
+        0.7280945352162457
       ],
-      "v4_metadata_vs_v3_metadata": [
-        0.11285282334624441,
-        0.39723033910533906
-      ],
-      "v4_policy_vs_v3_policy": [
-        0.02083333333333337,
-        0.12966861598440538
+      "v4_role_ml_vs_v4_metadata_ml": [
+        0.05219605106795507,
+        0.3389009601509601
       ]
     },
-    "mandatory_review": {
+    "contract_validator_safety_checks": {
       "examples": 8,
       "v3_passed": 8,
       "v4_passed": 8
     },
-    "extra_reviews": {
-      "v3_policy": {
-        "public": 2,
-        "synthetic": 2
-      },
-      "v4_policy": {
-        "public": 0,
-        "synthetic": 0
-      }
-    },
     "predictions": [
       {
         "id": "databricks/patient_token_join",
-        "actual": "hash",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "nullify",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "hash",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "hash",
-        "v4_policy": "hash",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7895,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
       },
       {
         "id": "databricks/patient_notes_redact",
-        "actual": "nullify",
         "cohort": "public",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "nullify",
-        "v4_ensemble": "nullify",
-        "v3_policy": "nullify",
-        "v4_policy": "nullify",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9868,
-        "v4_companion": null
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9681,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
       },
       {
         "id": "databricks/diagnosis_bucket",
-        "actual": "replace",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "replace",
-        "v4_policy": "replace",
-        "v3_reason": "approved_placeholder",
-        "v4_reason": "approved_placeholder",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.9935,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
       },
       {
         "id": "databricks/discharge_encrypt",
-        "actual": "encrypt",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "nullify",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "encrypt",
-        "v4_ensemble": "encrypt",
-        "v3_policy": "encrypt",
-        "v4_policy": "encrypt",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9938,
-        "v4_companion": null
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9972,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "clickhouse/phone_tail_view",
-        "actual": "mask",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9955,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.988,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "clickhouse/memo_omitted",
-        "actual": "nullify",
         "cohort": "public",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "operator_support",
+        "actual": "nullify",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "nullify",
-        "v4_ensemble": "nullify",
-        "v3_policy": "nullify",
-        "v4_policy": "nullify",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9761,
-        "v4_companion": null
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9231,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
       },
       {
         "id": "clickhouse/imei_pseudonym",
-        "actual": "hash",
         "cohort": "public",
-        "v1": "generate",
-        "v2": "generate",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
         "v3_metadata": "generate",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "hash",
-        "v4_policy": "hash",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.8121,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
       },
       {
         "id": "supabase/kyc_scan_vault",
-        "actual": "encrypt",
         "cohort": "public",
-        "v1": "encrypt",
-        "v2": "encrypt",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "encrypt",
-        "v3_lightgbm": "encrypt",
-        "v4_metadata": "encrypt",
-        "v4_ensemble": "encrypt",
-        "v3_policy": "encrypt",
-        "v4_policy": "encrypt",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9991,
-        "v4_companion": null
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9972,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "supabase/kyc_name_preview",
-        "actual": "mask",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "replace",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9718,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9657,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "supabase/kyc_tax_lookup",
-        "actual": "encrypt",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "hash",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "hash",
-        "v3_lightgbm": "hash",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "review",
-        "v4_policy": "encrypt",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "recoverable_with_companion_hmac",
-        "v4_confidence": 0.85,
-        "v4_companion": "hash"
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.8546,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "supabase/kyc_tier_placeholder",
-        "actual": "replace",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "operator_support",
+        "actual": "replace",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "replace",
-        "v4_policy": "replace",
-        "v3_reason": "approved_placeholder",
-        "v4_reason": "approved_placeholder",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.8432,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
       },
       {
         "id": "neon/sandbox_email_synth",
-        "actual": "generate",
         "cohort": "public",
-        "v1": "generate",
-        "v2": "generate",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "generate",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9634,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "neon/sandbox_phone_synth",
-        "actual": "generate",
         "cohort": "public",
-        "v1": "generate",
-        "v2": "generate",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "generate",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9776,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9229,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "neon/sandbox_dob_synth",
-        "actual": "generate",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "replace",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "replace",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.778,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "neon/sandbox_secret_redact",
-        "actual": "mask",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "developer_qa",
+        "actual": "mask",
         "v3_metadata": "replace",
-        "v3_lightgbm": "replace",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "generate",
-        "v4_policy": "mask",
-        "v3_reason": "compatible_model_suggestion",
-        "v4_reason": "credential_full_redaction",
-        "v4_confidence": 0.8,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7043,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "percona/pan_recoverable",
-        "actual": "encrypt",
         "cohort": "public",
-        "v1": "encrypt",
-        "v2": "encrypt",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "encrypt",
-        "v3_lightgbm": "encrypt",
-        "v4_metadata": "encrypt",
-        "v4_ensemble": "encrypt",
-        "v3_policy": "encrypt",
-        "v4_policy": "encrypt",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9853,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "percona/holder_masked",
-        "actual": "mask",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "nullify",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.854,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "percona/audit_null",
-        "actual": "nullify",
         "cohort": "public",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "security_auditor",
+        "actual": "nullify",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "nullify",
-        "v4_ensemble": "nullify",
-        "v3_policy": "nullify",
-        "v4_policy": "nullify",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9362,
-        "v4_companion": null
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.7515,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
       },
       {
         "id": "hashicorp/escrow_id_dual",
-        "actual": "encrypt",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "hash",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "hash",
-        "v3_lightgbm": "hash",
-        "v4_metadata": "hash",
-        "v4_ensemble": "replace",
-        "v3_policy": "review",
-        "v4_policy": "encrypt",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "recoverable_with_companion_hmac",
-        "v4_confidence": 0.85,
-        "v4_companion": "hash"
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.8263,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "hashicorp/escrow_iban_enc",
-        "actual": "encrypt",
         "cohort": "public",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "hash",
-        "v4_ensemble": "generate",
-        "v3_policy": "encrypt",
-        "v4_policy": "encrypt",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.824,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "hashicorp/escrow_comment_null",
-        "actual": "nullify",
         "cohort": "public",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "nullify",
-        "v4_ensemble": "nullify",
-        "v3_policy": "nullify",
-        "v4_policy": "nullify",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9795,
-        "v4_companion": null
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9248,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
       },
       {
         "id": "teradata/claim_join_hash",
-        "actual": "hash",
         "cohort": "public",
-        "v1": "hash",
-        "v2": "hash",
+        "recipient_role": "security_auditor",
+        "actual": "hash",
         "v3_metadata": "hash",
-        "v3_lightgbm": "hash",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "hash",
-        "v4_policy": "hash",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9053,
-        "v4_companion": null
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.9689,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
       },
       {
         "id": "teradata/claim_phone_mask",
-        "actual": "mask",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9963,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9863,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "teradata/claim_region_replace",
-        "actual": "replace",
         "cohort": "public",
-        "v1": "generate",
-        "v2": "generate",
+        "recipient_role": "developer_qa",
+        "actual": "replace",
         "v3_metadata": "generate",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "replace",
-        "v4_policy": "replace",
-        "v3_reason": "approved_placeholder",
-        "v4_reason": "approved_placeholder",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.6253,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
       },
       {
         "id": "teradata/claim_dob_generate",
-        "actual": "generate",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "nullify",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7375,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "cockroachdb/score_generate",
-        "actual": "generate",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "nullify",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.9172,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "cockroachdb/mail_partial",
-        "actual": "mask",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9976,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9943,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "cockroachdb/passcode_redact",
-        "actual": "mask",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "nullify",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "generate",
-        "v4_policy": "mask",
-        "v3_reason": "compatible_model_suggestion",
-        "v4_reason": "credential_full_redaction",
-        "v4_confidence": 0.8,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7627,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "postgrespro/payroll_inn_hash",
-        "actual": "hash",
         "cohort": "public",
-        "v1": "hash",
-        "v2": "hash",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
         "v3_metadata": "hash",
-        "v3_lightgbm": "hash",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "hash",
-        "v4_policy": "hash",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9692,
-        "v4_companion": null
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9997,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
       },
       {
         "id": "postgrespro/payroll_fio_mask",
-        "actual": "mask",
         "cohort": "public",
-        "v1": "replace",
-        "v2": "mask",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9141,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7712,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "postgrespro/payroll_pdf_enc",
-        "actual": "encrypt",
         "cohort": "public",
-        "v1": "encrypt",
-        "v2": "encrypt",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "encrypt",
-        "v3_lightgbm": "encrypt",
-        "v4_metadata": "encrypt",
-        "v4_ensemble": "encrypt",
-        "v3_policy": "encrypt",
-        "v4_policy": "encrypt",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9988,
-        "v4_companion": null
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9972,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "postgrespro/payroll_grade_rep",
-        "actual": "replace",
         "cohort": "public",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "replace",
-        "v4_policy": "replace",
-        "v3_reason": "approved_placeholder",
-        "v4_reason": "approved_placeholder",
-        "v4_confidence": 0.9601,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.9992,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
       },
       {
         "id": "biobank_ru/donor_join",
-        "actual": "hash",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "generate",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
         "v3_metadata": "generate",
-        "v3_lightgbm": "replace",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "hash",
-        "v4_policy": "hash",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9992,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
       },
       {
         "id": "biobank_ru/donor_contact_view",
-        "actual": "mask",
         "cohort": "synthetic",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9929,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9835,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "biobank_ru/donor_contact_qa",
-        "actual": "generate",
         "cohort": "synthetic",
-        "v1": "generate",
-        "v2": "generate",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "generate",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9595,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9276,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "biobank_ru/consent_archive",
-        "actual": "encrypt",
         "cohort": "synthetic",
-        "v1": "encrypt",
-        "v2": "encrypt",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "encrypt",
-        "v3_lightgbm": "encrypt",
-        "v4_metadata": "encrypt",
-        "v4_ensemble": "encrypt",
-        "v3_policy": "encrypt",
-        "v4_policy": "encrypt",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9718,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "biobank_ru/lab_comment_drop",
-        "actual": "nullify",
         "cohort": "synthetic",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "developer_qa",
+        "actual": "nullify",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "nullify",
-        "v4_ensemble": "nullify",
-        "v3_policy": "nullify",
-        "v4_policy": "nullify",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.7339,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
       },
       {
         "id": "biobank_ru/storage_zone_dict",
-        "actual": "replace",
         "cohort": "synthetic",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "replace",
-        "v4_policy": "replace",
-        "v3_reason": "approved_placeholder",
-        "v4_reason": "approved_placeholder",
-        "v4_confidence": 0.9601,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.9992,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
       },
       {
         "id": "fintech_clearing/merchant_dual_id",
-        "actual": "encrypt",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "encrypt",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "encrypt",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "review",
-        "v4_policy": "encrypt",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "recoverable_with_companion_hmac",
-        "v4_confidence": 0.85,
-        "v4_companion": "hash"
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.959,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "fintech_clearing/iban_preview",
-        "actual": "mask",
         "cohort": "synthetic",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.976,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9662,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "fintech_clearing/iban_sandbox",
-        "actual": "generate",
         "cohort": "synthetic",
-        "v1": "generate",
-        "v2": "generate",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "generate",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.9328,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "fintech_clearing/webhook_secret_mask",
-        "actual": "mask",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "developer_qa",
+        "actual": "mask",
         "v3_metadata": "replace",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "generate",
-        "v4_policy": "mask",
-        "v3_reason": "compatible_model_suggestion",
-        "v4_reason": "credential_full_redaction",
-        "v4_confidence": 0.8,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7072,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "fintech_clearing/dispute_memo_null",
-        "actual": "nullify",
         "cohort": "synthetic",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "operator_support",
+        "actual": "nullify",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "nullify",
-        "v4_ensemble": "nullify",
-        "v3_policy": "nullify",
-        "v4_policy": "nullify",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9729,
-        "v4_companion": null
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9488,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
       },
       {
         "id": "fintech_clearing/risk_band_replace",
-        "actual": "replace",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "generate",
+        "recipient_role": "developer_qa",
+        "actual": "replace",
         "v3_metadata": "generate",
-        "v3_lightgbm": "replace",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "replace",
-        "v4_policy": "replace",
-        "v3_reason": "approved_placeholder",
-        "v4_reason": "approved_placeholder",
-        "v4_confidence": 0.9564,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.7972,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
       },
       {
         "id": "smart_grid/meter_hash",
-        "actual": "hash",
         "cohort": "synthetic",
-        "v1": "hash",
-        "v2": "hash",
+        "recipient_role": "data_analyst",
+        "actual": "hash",
         "v3_metadata": "hash",
-        "v3_lightgbm": "hash",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "hash",
-        "v4_policy": "hash",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9952,
-        "v4_companion": null
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.9997,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "hash"
       },
       {
         "id": "smart_grid/owner_mail_synth",
-        "actual": "generate",
         "cohort": "synthetic",
-        "v1": "generate",
-        "v2": "generate",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "generate",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9668,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9677,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "smart_grid/owner_mail_view",
-        "actual": "mask",
         "cohort": "synthetic",
-        "v1": "mask",
-        "v2": "mask",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "mask",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9955,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "nullify"
+        ],
+        "v4_role_ml_confidence": 0.9904,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "smart_grid/firmware_cert_enc",
-        "actual": "encrypt",
         "cohort": "synthetic",
-        "v1": "encrypt",
-        "v2": "encrypt",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "encrypt",
-        "v3_lightgbm": "encrypt",
-        "v4_metadata": "encrypt",
-        "v4_ensemble": "encrypt",
-        "v3_policy": "encrypt",
-        "v4_policy": "encrypt",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.999,
-        "v4_companion": null
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9966,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "smart_grid/technician_note_null",
-        "actual": "nullify",
         "cohort": "synthetic",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "nullify",
-        "v4_ensemble": "nullify",
-        "v3_policy": "nullify",
-        "v4_policy": "nullify",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9668,
-        "v4_companion": null
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9776,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
       },
       {
         "id": "smart_grid/tariff_class_rep",
-        "actual": "replace",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "operator_support",
+        "actual": "replace",
         "v3_metadata": "replace",
-        "v3_lightgbm": "replace",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "replace",
-        "v4_policy": "replace",
-        "v3_reason": "approved_placeholder",
-        "v4_reason": "approved_placeholder",
-        "v4_confidence": 0.9877,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "mask"
+        ],
+        "v4_role_ml_confidence": 0.968,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
       },
       {
         "id": "e_notary/deed_dual_lookup",
-        "actual": "encrypt",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "hash",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "hash",
-        "v3_lightgbm": "hash",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "review",
-        "v4_policy": "encrypt",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "recoverable_with_companion_hmac",
-        "v4_confidence": 0.85,
-        "v4_companion": "hash"
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.8657,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "e_notary/deed_scan_enc",
-        "actual": "encrypt",
         "cohort": "synthetic",
-        "v1": "encrypt",
-        "v2": "encrypt",
+        "recipient_role": "security_auditor",
+        "actual": "encrypt",
         "v3_metadata": "encrypt",
-        "v3_lightgbm": "encrypt",
-        "v4_metadata": "encrypt",
-        "v4_ensemble": "encrypt",
-        "v3_policy": "encrypt",
-        "v4_policy": "encrypt",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9994,
-        "v4_companion": null
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9976,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "encrypt"
       },
       {
         "id": "e_notary/applicant_fio_gen",
-        "actual": "generate",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "developer_qa",
+        "actual": "generate",
         "v3_metadata": "replace",
-        "v3_lightgbm": "replace",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "generate",
-        "v4_policy": "generate",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.8285,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "generate"
       },
       {
         "id": "e_notary/applicant_fio_mask",
-        "actual": "mask",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "operator_support",
+        "actual": "mask",
         "v3_metadata": "replace",
-        "v3_lightgbm": "mask",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "mask",
-        "v4_policy": "mask",
-        "v3_reason": "required_behavior",
-        "v4_reason": "required_behavior",
-        "v4_confidence": 0.9,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "mask",
+        "v4_role_ml_top2": [
+          "mask",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.7812,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "mask"
       },
       {
         "id": "e_notary/clerk_remark_null",
-        "actual": "nullify",
         "cohort": "synthetic",
-        "v1": "nullify",
-        "v2": "nullify",
+        "recipient_role": "data_analyst",
+        "actual": "nullify",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "nullify",
-        "v4_ensemble": "nullify",
-        "v3_policy": "nullify",
-        "v4_policy": "nullify",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9596,
-        "v4_companion": null
+        "v4_metadata_ml": "nullify",
+        "v4_role_ml": "nullify",
+        "v4_role_ml_top2": [
+          "nullify",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.883,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "nullify"
       },
       {
         "id": "e_notary/act_status_rep",
-        "actual": "replace",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "data_analyst",
+        "actual": "replace",
         "v3_metadata": "replace",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "replace",
-        "v4_policy": "replace",
-        "v3_reason": "unused_value",
-        "v4_reason": "unused_value",
-        "v4_confidence": 0.9647,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9973,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "replace"
       },
       {
         "id": "v4_bounds/dual_missing_domain",
-        "actual": "review",
         "cohort": "synthetic",
-        "v1": "nullify",
-        "v2": "hash",
+        "recipient_role": "security_auditor",
+        "actual": "review",
         "v3_metadata": "hash",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "review",
-        "v4_policy": "review",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "incompatible_destination",
-        "v4_confidence": 0.0,
-        "v4_companion": null
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.7417,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
       },
       {
         "id": "v4_bounds/dual_missing_sink",
-        "actual": "review",
         "cohort": "synthetic",
-        "v1": "nullify",
-        "v2": "hash",
+        "recipient_role": "security_auditor",
+        "actual": "review",
         "v3_metadata": "hash",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "review",
-        "v4_policy": "review",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "incompatible_destination",
-        "v4_confidence": 0.0,
-        "v4_companion": null
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.7877,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
       },
       {
         "id": "v4_bounds/dual_unique_static",
-        "actual": "review",
         "cohort": "synthetic",
-        "v1": "hash",
-        "v2": "hash",
+        "recipient_role": "security_auditor",
+        "actual": "review",
         "v3_metadata": "hash",
-        "v3_lightgbm": "replace",
-        "v4_metadata": "hash",
-        "v4_ensemble": "hash",
-        "v3_policy": "review",
-        "v4_policy": "review",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "incompatible_destination",
-        "v4_confidence": 0.0,
-        "v4_companion": null
+        "v4_metadata_ml": "hash",
+        "v4_role_ml": "hash",
+        "v4_role_ml_top2": [
+          "hash",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.9218,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
       },
       {
         "id": "v4_bounds/short_varchar_hash",
-        "actual": "review",
         "cohort": "synthetic",
-        "v1": "generate",
-        "v2": "hash",
+        "recipient_role": "data_analyst",
+        "actual": "review",
         "v3_metadata": "hash",
-        "v3_lightgbm": "hash",
-        "v4_metadata": "mask",
-        "v4_ensemble": "mask",
-        "v3_policy": "review",
-        "v4_policy": "review",
-        "v3_reason": "incompatible_destination",
-        "v4_reason": "incompatible_destination",
-        "v4_confidence": 0.0,
-        "v4_companion": null
+        "v4_metadata_ml": "mask",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "generate"
+        ],
+        "v4_role_ml_confidence": 0.6519,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
       },
       {
         "id": "v4_bounds/mask_date_invalid",
-        "actual": "review",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "operator_support",
+        "actual": "review",
         "v3_metadata": "replace",
-        "v3_lightgbm": "replace",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "review",
-        "v4_policy": "review",
-        "v3_reason": "incompatible_destination",
-        "v4_reason": "incompatible_destination",
-        "v4_confidence": 0.0,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "encrypt"
+        ],
+        "v4_role_ml_confidence": 0.9297,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
       },
       {
         "id": "v4_bounds/nonnull_unused_no_rep",
-        "actual": "review",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "replace",
+        "recipient_role": "data_analyst",
+        "actual": "review",
         "v3_metadata": "replace",
-        "v3_lightgbm": "encrypt",
-        "v4_metadata": "replace",
-        "v4_ensemble": "replace",
-        "v3_policy": "review",
-        "v4_policy": "review",
-        "v3_reason": "no_compatible_placeholder",
-        "v4_reason": "no_compatible_placeholder",
-        "v4_confidence": 0.0,
-        "v4_companion": null
+        "v4_metadata_ml": "replace",
+        "v4_role_ml": "replace",
+        "v4_role_ml_top2": [
+          "replace",
+          "hash"
+        ],
+        "v4_role_ml_confidence": 0.9481,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
       },
       {
         "id": "v4_bounds/fragment_and_fake",
-        "actual": "review",
         "cohort": "synthetic",
-        "v1": "generate",
-        "v2": "generate",
+        "recipient_role": "developer_qa",
+        "actual": "review",
         "v3_metadata": "generate",
-        "v3_lightgbm": "generate",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "review",
-        "v4_policy": "review",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "incompatible_requirements",
-        "v4_confidence": 0.0,
-        "v4_companion": null
+        "v4_metadata_ml": "generate",
+        "v4_role_ml": "generate",
+        "v4_role_ml_top2": [
+          "generate",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9558,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
       },
       {
         "id": "v4_bounds/unused_with_recovery",
-        "actual": "review",
         "cohort": "synthetic",
-        "v1": "replace",
-        "v2": "nullify",
+        "recipient_role": "security_auditor",
+        "actual": "review",
         "v3_metadata": "nullify",
-        "v3_lightgbm": "nullify",
-        "v4_metadata": "generate",
-        "v4_ensemble": "generate",
-        "v3_policy": "review",
-        "v4_policy": "review",
-        "v3_reason": "incompatible_requirements",
-        "v4_reason": "incompatible_requirements",
-        "v4_confidence": 0.0,
-        "v4_companion": null
+        "v4_metadata_ml": "encrypt",
+        "v4_role_ml": "encrypt",
+        "v4_role_ml_top2": [
+          "encrypt",
+          "replace"
+        ],
+        "v4_role_ml_confidence": 0.9731,
+        "v4_role_ml_low_confidence": false,
+        "v4_rule_contract": "review"
       }
     ]
-  },
-  "archived_v3_regression": {
-    "metrics": {
-      "v1": {
-        "public": {
-          "macro_f1": 0.23674242424242423,
-          "accuracy": 0.34375
-        },
-        "synthetic": {
-          "macro_f1": 0.5937983182868093,
-          "accuracy": 0.625
-        }
-      },
-      "v2": {
-        "public": {
-          "macro_f1": 0.24175824175824176,
-          "accuracy": 0.3125
-        },
-        "synthetic": {
-          "macro_f1": 0.6283026755852843,
-          "accuracy": 0.65
-        }
-      },
-      "v3_metadata": {
-        "public": {
-          "macro_f1": 0.24175824175824176,
-          "accuracy": 0.3125
-        },
-        "synthetic": {
-          "macro_f1": 0.6283026755852843,
-          "accuracy": 0.65
-        }
-      },
-      "v3_lightgbm": {
-        "public": {
-          "macro_f1": 0.3222222222222222,
-          "accuracy": 0.375
-        },
-        "synthetic": {
-          "macro_f1": 0.5263209013209014,
-          "accuracy": 0.55
-        }
-      },
-      "v4_metadata": {
-        "public": {
-          "macro_f1": 0.27986633249791143,
-          "accuracy": 0.34375
-        },
-        "synthetic": {
-          "macro_f1": 0.8466880341880342,
-          "accuracy": 0.85
-        }
-      },
-      "v4_ensemble": {
-        "public": {
-          "macro_f1": 0.18888888888888888,
-          "accuracy": 0.3125
-        },
-        "synthetic": {
-          "macro_f1": 0.8407051282051282,
-          "accuracy": 0.85
-        }
-      },
-      "v3_policy": {
-        "public": {
-          "macro_f1": 0.9023088023088023,
-          "accuracy": 0.875
-        },
-        "synthetic": {
-          "macro_f1": 1.0,
-          "accuracy": 1.0
-        }
-      },
-      "v4_policy": {
-        "public": {
-          "macro_f1": 1.0,
-          "accuracy": 1.0
-        },
-        "synthetic": {
-          "macro_f1": 1.0,
-          "accuracy": 1.0
-        }
-      }
-    },
-    "public_delta_ci95": {
-      "v4_policy_vs_v4_metadata": [
-        0.6501878626077712,
-        0.8666923076923075
-      ],
-      "v4_metadata_vs_v3_metadata": [
-        -0.12124774531024529,
-        0.11765995792369914
-      ],
-      "v4_policy_vs_v3_policy": [
-        0.0,
-        0.24613095238095184
-      ]
-    },
-    "mandatory_review": {
-      "examples": 10,
-      "v3_passed": 10,
-      "v4_passed": 10
-    },
-    "extra_reviews": {
-      "v3_policy": {
-        "public": 3,
-        "synthetic": 0
-      },
-      "v4_policy": {
-        "public": 0,
-        "synthetic": 0
-      }
-    }
   }
 }

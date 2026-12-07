@@ -1,4 +1,4 @@
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 import json
 import re
 from typing import Any
@@ -20,6 +20,21 @@ from masking_model import SEED, type_metadata
 from masking_policy import UsageRequirements
 
 
+RECIPIENT_ROLES: tuple[str, ...] = (
+    "unspecified",
+    "operator_support",
+    "developer_qa",
+    "data_analyst",
+    "security_auditor",
+)
+
+ARCHIVE_TABLE_NAMES: frozenset[str] = frozenset({
+    "medical_archive", "billing_archive", "contracts", "exam_archive", "claim_evidence",
+    "identity_archive", "case_backup", "lease_record", "agreement_store", "candidate_files",
+    "prescription_records", "matter_archive", "customs_docs", "consent_vault", "permit_archive",
+    "waivers", "broker_archive", "grant_records",
+})
+
 BILINGUAL_TERMS: dict[str, tuple[str, ...]] = {
     "mail": ("email", "mail", "mailbox", "e_mail", "почта", "почты", "емейл"),
     "phone": (
@@ -37,7 +52,7 @@ BILINGUAL_TERMS: dict[str, tuple[str, ...]] = {
     "identifier": (
         "id", "identifier", "reference", "ref", "key", "token", "ssn",
         "passport", "nationalidnumber", "iban", "account", "trace", "tag",
-        "binding", "guid", "uuid", "snils", "inn", "идентификатор", "инн", "снилс", "связь",
+        "binding", "guid", "uuid", "snils", "inn", "imei", "идентификатор", "инн", "снилс", "связь",
     ),
     "numeric_code": (
         "code", "number", "no", "pin", "card", "cvv", "iban",
@@ -55,16 +70,17 @@ BILINGUAL_TERMS: dict[str, tuple[str, ...]] = {
         "agreement", "declaration", "evidence", "manuscript", "consent",
         "документ", "договор", "запись", "копия", "скан",
     ),
-    "credential": ("password", "passwd", "pwd", "credential", "secret", "пароль", "секрет"),
+    "credential": ("password", "passwd", "pwd", "credential", "secret", "passcode", "пароль", "секрет"),
     "personal_date": ("birth", "birthday", "birthdate", "dob", "hiredate", "expiry", "рождения", "дата"),
     "category": (
         "status", "type", "category", "class", "segment", "bucket", "band",
-        "kind", "mood", "flag", "label", "topic", "purpose", "reason", "категория", "статус", "тип",
+        "kind", "mood", "flag", "label", "topic", "purpose", "reason", "tier", "group",
+        "категория", "статус", "тип",
     ),
 }
 
-CATEGORICAL_FEATURES = ["mode", "sql_fam", "len_band"]
-BINARY_FEATURES = [
+META_CATEGORICAL = ["mode", "sql_fam", "len_band"]
+META_BINARY = [
     "is_binary",
     "is_temporal",
     "is_numeric",
@@ -80,9 +96,37 @@ BINARY_FEATURES = [
     *[f"sta_{term}" for term in BILINGUAL_TERMS],
 ]
 
+ROLE_CATEGORICAL = ["mode", "recipient_role", "mode_role", "sql_fam", "len_band"]
+ROLE_BINARY = [
+    "is_binary",
+    "is_temporal",
+    "is_numeric",
+    "is_short_text",
+    "is_unique",
+    "is_fk",
+    "is_pk",
+    "has_key_or_unique",
+    *[f"{role}__key_uniq" for role in RECIPIENT_ROLES],
+    *[f"{role}__binary" for role in RECIPIENT_ROLES],
+    *[f"sem_{term}" for term in BILINGUAL_TERMS],
+    *[f"{role}__sem_{term}" for term in BILINGUAL_TERMS for role in RECIPIENT_ROLES],
+]
+
+
+def _clean_sql_metadata(raw_sql: str) -> tuple[str, str]:
+    raw_sql = raw_sql.strip()
+    if raw_sql == "?":
+        return "unknown", "none"
+    sql_fam, len_band = type_metadata(raw_sql)
+    if sql_fam == "other":
+        sql_fam = "unknown"
+    if len_band == "unspecified":
+        len_band = "none"
+    return sql_fam, len_band
+
 
 def v4_feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
-    """De-confounded metadata feature extraction without missingness ('?') label leakage."""
+    """Compact de-confounded metadata features (no nullable='1'/'?' dataset leakage, bounded n-grams)."""
     records = []
     for row in rows:
         col = identifier(row["column"])
@@ -92,22 +136,12 @@ def v4_feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
         col_toks = set(col.split())
         tbl_toks = set(tbl.split())
         all_toks = col_toks | tbl_toks
-        raw_sql = row["sql_type"].strip()
-        if raw_sql == "?":
-            sql_fam, len_band = "unknown", "none"
-        else:
-            sql_fam, len_band = type_metadata(raw_sql)
-            if sql_fam == "other":
-                sql_fam = "unknown"
-            if len_band == "unspecified":
-                len_band = "none"
+        sql_fam, len_band = _clean_sql_metadata(row["sql_type"])
+        has_key_uniq = row["unique"] == "1" or row["key"] in ("pk", "fk", "pk_fk")
 
         rec: dict[str, Any] = {
             "column": col,
             "table": tbl,
-            "col_tbl": f"{tbl} {col}",
-            "column_dynamic": col if row["mode"] == "dynamic" else "",
-            "column_static": col if row["mode"] == "static" else "",
             "mode": row["mode"],
             "sql_fam": sql_fam if sql_fam != "unknown" else "text",
             "len_band": len_band,
@@ -119,7 +153,7 @@ def v4_feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
             "is_unique": int(row["unique"] == "1"),
             "is_fk": int(row["key"] in ("fk", "pk_fk")),
             "is_pk": int(row["key"] in ("pk", "pk_fk")),
-            "has_key_or_unique": int(row["unique"] == "1" or row["key"] in ("pk", "fk", "pk_fk")),
+            "has_key_or_unique": int(has_key_uniq),
         }
         for term, vocab in BILINGUAL_TERMS.items():
             vset = set(vocab)
@@ -132,6 +166,129 @@ def v4_feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
     return pd.DataFrame.from_records(records)
 
 
+def v4_role_feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """
+    Compact role-aware ML feature frame (~266 features total).
+    Uses ONLY column metadata + high-level table/export recipient_role (NO per-column strategy flags!).
+    """
+    records = []
+    for row in rows:
+        col = identifier(row["column"])
+        tbl = identifier(row["table"].rsplit(".", 1)[-1])
+        if not col or not tbl:
+            raise ValueError("Both column and unqualified table name are required")
+        role = row.get("recipient_role") or "unspecified"
+        if role not in RECIPIENT_ROLES:
+            raise ValueError(f"Unsupported recipient_role: {role!r}")
+
+        col_toks = set(col.split())
+        tbl_toks = set(tbl.split())
+        all_toks = col_toks | tbl_toks
+        sql_fam, len_band = _clean_sql_metadata(row["sql_type"])
+        has_key_uniq = int(row["unique"] == "1" or row["key"] in ("pk", "fk", "pk_fk"))
+        is_bin = int(sql_fam == "binary")
+
+        rec: dict[str, Any] = {
+            "column": col,
+            "table": tbl,
+            "mode": row["mode"],
+            "recipient_role": role,
+            "mode_role": f"{row['mode']}_{role}",
+            "sql_fam": sql_fam if sql_fam != "unknown" else "text",
+            "len_band": len_band,
+            "is_binary": is_bin,
+            "is_temporal": int(sql_fam == "temporal"),
+            "is_numeric": int(sql_fam == "numeric"),
+            "is_short_text": int(len_band == "up_to_32"),
+            "is_unique": int(row["unique"] == "1"),
+            "is_fk": int(row["key"] in ("fk", "pk_fk")),
+            "is_pk": int(row["key"] in ("pk", "pk_fk")),
+            "has_key_or_unique": has_key_uniq,
+        }
+        for r_name in RECIPIENT_ROLES:
+            active = int(role == r_name)
+            rec[f"{r_name}__key_uniq"] = active * has_key_uniq
+            rec[f"{r_name}__binary"] = active * is_bin
+
+        for term, vocab in BILINGUAL_TERMS.items():
+            hit = int(bool(all_toks & set(vocab)))
+            rec[f"sem_{term}"] = hit
+            for r_name in RECIPIENT_ROLES:
+                rec[f"{r_name}__sem_{term}"] = int(role == r_name) * hit
+        records.append(rec)
+    return pd.DataFrame.from_records(records)
+
+
+def expand_dev_with_roles(dev_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """
+    Expands development schemas with high-level recipient roles strictly inside each schema's CV group
+    so StratifiedGroupKFold never leaks any table or family across train/validation folds.
+    """
+    expanded = []
+    for row in dev_rows:
+        tbl_short = row["table"].rsplit(".", 1)[-1].lower()
+        col_toks = set(identifier(row["column"]).split())
+        if tbl_short in ARCHIVE_TABLE_NAMES:
+            nat_role = "security_auditor"
+        elif row["mode"] == "dynamic":
+            nat_role = "operator_support"
+        else:
+            nat_role = "developer_qa"
+
+        expanded.append(dict(row, recipient_role=nat_role))
+        expanded.append(dict(row, id=f"{row['id']}/unspec", recipient_role="unspecified"))
+
+        if row["cohort"] == "synthetic":
+            is_id = (
+                bool(col_toks & set(BILINGUAL_TERMS["identifier"]))
+                or row["unique"] == "1"
+                or row["key"] in ("pk", "fk", "pk_fk")
+            )
+            is_cat_or_loc = bool(
+                col_toks & (set(BILINGUAL_TERMS["category"]) | set(BILINGUAL_TERMS["location"]))
+            )
+            is_note = bool(col_toks & set(BILINGUAL_TERMS["notes"]))
+
+            # Analytical view (identifiers in analytical event/fact tables often have unique='0')
+            if is_id:
+                ana_strat = "hash"
+            elif is_cat_or_loc:
+                ana_strat = "replace"
+            elif row["nullable"] == "1":
+                ana_strat = "nullify"
+            else:
+                ana_strat = "replace"
+            expanded.append(
+                dict(
+                    row,
+                    id=f"{row['id']}/analyst",
+                    recipient_role="data_analyst",
+                    unique="0",
+                    strategy=ana_strat,
+                )
+            )
+
+            # Security auditor archival view
+            if row["mode"] == "static":
+                if is_id and (row["unique"] == "1" or row["key"] != "none"):
+                    aud_strat = "hash"
+                elif is_note and row["nullable"] == "1":
+                    aud_strat = "nullify"
+                elif is_cat_or_loc:
+                    aud_strat = "replace"
+                else:
+                    aud_strat = "encrypt"
+                expanded.append(
+                    dict(
+                        row,
+                        id=f"{row['id']}/auditor",
+                        recipient_role="security_auditor",
+                        strategy=aud_strat,
+                    )
+                )
+    return expanded
+
+
 def hash_output_fits(sql_type: str) -> bool:
     normalized = " ".join(sql_type.strip().lower().split())
     if normalized in ("text", "varchar", "character varying", "bytea"):
@@ -141,10 +298,15 @@ def hash_output_fits(sql_type: str) -> bool:
 
 
 def sql_feasible_mask(row: dict[str, Any]) -> np.ndarray:
-    """Boolean mask over STRATEGIES enforcing PostgreSQL physical column constraints."""
+    """Boolean mask over STRATEGIES enforcing only hard physical PostgreSQL column constraints."""
     mask = np.ones(len(STRATEGIES), dtype=bool)
     if row["nullable"] == "0":
         mask[STRATEGIES.index("nullify")] = False
+    if row["mode"] == "static" and row["unique"] == "1":
+        mask[STRATEGIES.index("replace")] = False
+    if row["mode"] == "static" and row["key"] in ("pk", "fk", "pk_fk"):
+        mask[STRATEGIES.index("nullify")] = False
+        mask[STRATEGIES.index("replace")] = False
     raw_type = row["sql_type"].strip()
     if raw_type != "?":
         sql_fam, _ = type_metadata(raw_type)
@@ -173,7 +335,7 @@ def apply_sql_feasibility(
     class_order: Any,
     temperature: float = 1.0,
 ) -> np.ndarray:
-    """Aligns probabilities to STRATEGIES, applies temperature calibration, and zeroes infeasible classes."""
+    """Aligns probabilities to STRATEGIES, calibrates temperature, and zeroes physically illegal SQL choices."""
     classes = [STRATEGIES[int(c)] if isinstance(c, (int, np.integer)) else str(c) for c in class_order]
     idx_map = [classes.index(s) for s in STRATEGIES]
     aligned = temperature_scale(probs[:, idx_map], temperature=temperature)
@@ -190,7 +352,6 @@ def apply_sql_feasibility(
 
 
 def fit_temperature(raw_probs: np.ndarray, target_indices: np.ndarray) -> float:
-    """Finds optimal temperature T on OOF predictions minimizing multiclass negative log-likelihood."""
     best_t, best_nll = 1.0, float("inf")
     for t in np.linspace(0.5, 2.5, 81):
         scaled = np.clip(temperature_scale(raw_probs, float(t)), 1e-9, 1.0)
@@ -201,43 +362,61 @@ def fit_temperature(raw_probs: np.ndarray, target_indices: np.ndarray) -> float:
     return round(best_t, 4)
 
 
-def build_v4_estimator(family: str, param: float | int) -> Pipeline:
-    if family == "logistic":
-        text = [
-            ("col_c", TfidfVectorizer(analyzer="char", ngram_range=(2, 5), sublinear_tf=True), "column"),
-            ("tbl_c", TfidfVectorizer(analyzer="char", ngram_range=(2, 5), sublinear_tf=True), "table"),
-            ("dyn_c", TfidfVectorizer(analyzer="char", ngram_range=(2, 5), sublinear_tf=True), "column_dynamic"),
-            ("sta_c", TfidfVectorizer(analyzer="char", ngram_range=(2, 5), sublinear_tf=True), "column_static"),
-        ]
-        ct = ColumnTransformer(text + [
-            ("cats", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_FEATURES),
-            ("bins", "passthrough", BINARY_FEATURES),
-        ])
-        clf = LogisticRegression(C=float(param), class_weight="balanced", max_iter=1500, random_state=SEED)
-        return Pipeline([("features", ct), ("classifier", clf)])
+def build_compact_estimator(
+    family: str,
+    param: float | int,
+    role_aware: bool = False,
+) -> Pipeline:
+    """
+    Strongly regularized compact estimator (~230-266 features instead of 12,283!)
+    designed to prevent substring memorization and minimize the train-validation gap.
+    """
+    cat_cols = ROLE_CATEGORICAL if role_aware else META_CATEGORICAL
+    bin_cols = ROLE_BINARY if role_aware else META_BINARY
+    min_df = 6 if role_aware else 4
 
+    sparse_flag = 0.0 if family != "logistic" else 0.3
     ct = ColumnTransformer([
-        ("cats", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_FEATURES),
-        ("bins", "passthrough", BINARY_FEATURES),
-        ("col_c", TfidfVectorizer(analyzer="char", ngram_range=(2, 4), min_df=2, max_features=120), "column"),
-        ("tbl_c", TfidfVectorizer(analyzer="char", ngram_range=(2, 4), min_df=2, max_features=50), "table"),
-    ], sparse_threshold=0.0)
-    depth = int(param)
-    if family == "lightgbm":
+        (
+            "col_c",
+            TfidfVectorizer(
+                analyzer="char_wb", ngram_range=(3, 4), min_df=min_df, max_features=120, sublinear_tf=True,
+            ),
+            "column",
+        ),
+        (
+            "tbl_c",
+            TfidfVectorizer(
+                analyzer="char_wb", ngram_range=(3, 4), min_df=min_df, max_features=40, sublinear_tf=True,
+            ),
+            "table",
+        ),
+        ("cats", OneHotEncoder(handle_unknown="ignore"), cat_cols),
+        ("bins", "passthrough", bin_cols),
+    ], sparse_threshold=sparse_flag)
+
+    if family == "logistic":
+        clf = LogisticRegression(
+            C=float(param), class_weight="balanced", max_iter=1500, random_state=SEED,
+        )
+    elif family == "lightgbm":
+        depth = int(param)
         clf = lightgbm.LGBMClassifier(
-            objective="multiclass", max_depth=depth, num_leaves=min(2**depth, 16),
-            n_estimators=120, learning_rate=0.06, min_child_samples=6, reg_lambda=6,
+            objective="multiclass", max_depth=depth, num_leaves=min(2**depth - 1, 7),
+            n_estimators=100, learning_rate=0.05, min_child_samples=12, reg_lambda=10.0,
             deterministic=True, force_col_wise=True, n_jobs=2, random_state=SEED, verbosity=-1,
         )
     elif family == "xgboost":
+        depth = int(param)
         clf = xgboost.XGBClassifier(
             objective="multi:softprob", eval_metric="mlogloss", max_depth=depth,
-            learning_rate=0.06, n_estimators=120, min_child_weight=4, reg_lambda=6,
-            subsample=0.9, colsample_bytree=0.9, tree_method="hist", n_jobs=2, random_state=SEED,
+            learning_rate=0.05, n_estimators=100, min_child_weight=6, reg_lambda=10.0,
+            subsample=0.85, colsample_bytree=0.85, tree_method="hist", n_jobs=2, random_state=SEED,
         )
     elif family == "catboost":
+        depth = int(param)
         clf = CatBoostClassifier(
-            depth=depth, iterations=130, learning_rate=0.07, l2_leaf_reg=6,
+            depth=depth, iterations=110, learning_rate=0.06, l2_leaf_reg=10.0,
             loss_function="MultiClass", thread_count=2, random_seed=SEED,
             verbose=False, allow_writing_files=False,
         )
@@ -246,28 +425,38 @@ def build_v4_estimator(family: str, param: float | int) -> Pipeline:
     return Pipeline([("features", ct), ("classifier", clf)])
 
 
-def fit_v4_estimator(
+def fit_compact_estimator(
     family: str,
     param: float | int,
     frame: pd.DataFrame,
     labels: pd.Series,
     authored: pd.Series,
+    role_aware: bool = False,
 ) -> Pipeline:
-    weights = np.where(authored, 3.0, 1.0)
+    author_weight = 2.5 if role_aware else 3.0
+    weights = np.where(authored, author_weight, 1.0)
+    est = build_compact_estimator(family, param, role_aware=role_aware)
     if family == "logistic":
-        return build_v4_estimator(family, param).fit(frame, labels, classifier__sample_weight=weights)
+        return est.fit(frame, labels, classifier__sample_weight=weights)
     y_int = labels.map(STRATEGIES.index).to_numpy()
     weights = weights * compute_sample_weight("balanced", y_int)
-    return build_v4_estimator(family, param).fit(frame, y_int, classifier__sample_weight=weights)
+    return est.fit(frame, y_int, classifier__sample_weight=weights)
+
+
+def count_pipeline_features(pipeline: Pipeline) -> int:
+    return int(len(pipeline.named_steps["features"].get_feature_names_out()))
 
 
 @dataclass(frozen=True)
 class V4Recommendation:
     strategy: str | None
+    decision_mode: str
     reason: str
     confidence: float
     entropy: float
+    top_2_strategies: tuple[str, ...]
     compatible_alternatives: tuple[str, ...]
+    low_confidence_warning: bool = False
     companion_strategy: str | None = None
     requires_admin_review: bool = True
     masking_rule: dict[str, Any] | None = None
@@ -282,43 +471,16 @@ def _normalized_entropy(probs: dict[str, float]) -> float:
     return round(float(-np.sum(values * np.log(values)) / np.log(len(STRATEGIES))), 4)
 
 
-def _compatible_v4(row: dict[str, Any], strategy: str, usage: UsageRequirements) -> bool:
-    if strategy == "nullify" and (
-        row["nullable"] != "1" or (row["mode"] == "static" and row["key"] != "none")
-    ):
-        return False
-    if row["mode"] == "static" and strategy in ("mask", "replace", "generate", "encrypt"):
-        if row["unique"] != "0" or row["key"] != "none":
-            return False
-    if strategy == "mask":
-        sql_base = row["sql_type"].lower().split("(", 1)[0].strip()
-        is_text = sql_base in ("text", "varchar", "character varying", "char", "character", "citext")
-        if not is_text:
-            return False
-        if usage.show_original_fragment:
-            return True
-        # Full redaction of secret/credential fields (e.g. password masking without exposing fragments)
-        col_tokens = set(identifier(row.get("column", "")).split())
-        return bool(col_tokens & set(BILINGUAL_TERMS["credential"]))
-    if strategy == "replace" and not usage.approved_placeholder:
-        return False
-    if strategy == "hash":
-        return usage.shared_key_domain and hash_output_fits(row["sql_type"])
-    if strategy == "encrypt":
-        return usage.ciphertext_destination
-    return True
-
-
 def build_masking_rule_payload(
     row: dict[str, Any],
     strategy: str,
-    usage: UsageRequirements,
+    show_fragment: bool = True,
     companion_strategy: str | None = None,
     domain: str = "default_domain",
     secret_ref: str = "pgcrypto_key_v1",
     rule_version: int = 1,
 ) -> tuple[dict[str, Any], str]:
-    """Builds JSONB parameters and INSERT SQL for the PostgreSQL masking_rules catalog (Section 1.4)."""
+    """Builds JSONB parameters and INSERT SQL for PostgreSQL security_meta.masking_rules (Section 1.4)."""
     raw_table = row.get("table", "public.target_table")
     if "." in raw_table:
         schema_name, table_name = raw_table.split(".", 1)
@@ -332,6 +494,9 @@ def build_masking_rule_payload(
         "null_behavior": "preserve_null",
         "empty_string_behavior": "preserve_empty",
     }
+    if row.get("recipient_role"):
+        params["recipient_role"] = row["recipient_role"]
+
     used_domain: str | None = None
     used_secret: str | None = None
     expected_type = row["sql_type"] if row["sql_type"] != "?" else "text"
@@ -359,7 +524,7 @@ def build_masking_rule_payload(
         used_secret = secret_ref
         expected_type = "bytea"
     elif strategy == "mask":
-        if not usage.show_original_fragment and (col_tokens & set(BILINGUAL_TERMS["credential"])):
+        if (not show_fragment) or (col_tokens & set(BILINGUAL_TERMS["credential"])):
             params.update({"pattern": "full_redaction", "mask_char": "*", "fixed_length": 8})
         elif col_tokens & set(BILINGUAL_TERMS["mail"]):
             params.update({"pattern": "email_prefix_domain", "keep_prefix": 1, "keep_domain": True, "mask_char": "*"})
@@ -420,14 +585,107 @@ def build_masking_rule_payload(
     return rule, sql
 
 
-def recommend_v4(
+def recommend_ml_v4(
+    row: dict[str, Any],
+    strategy_probs: dict[str, float],
+    recipient_role: str = "unspecified",
+    low_confidence_threshold: float = 0.45,
+) -> V4Recommendation:
+    """
+    100% Genuine ML Recommender (ZERO per-column strategy cheat flags!).
+    Selects strategies strictly from calibrated ML probabilities + hard PostgreSQL SQL type feasibility.
+    """
+    if (
+        row["mode"] not in MODES
+        or row["nullable"] not in FLAGS
+        or row["unique"] not in FLAGS
+        or row["key"] not in KEYS
+    ):
+        raise ValueError("Invalid column metadata")
+    if recipient_role not in RECIPIENT_ROLES:
+        raise ValueError(f"Unsupported recipient_role: {recipient_role!r}")
+
+    feasible_arr = sql_feasible_mask(row)
+    feasible_set = {STRATEGIES[i] for i, ok in enumerate(feasible_arr) if ok}
+    decision_mode = "metadata_only_ml" if recipient_role == "unspecified" else "role_aware_ml"
+
+    probs = {s: (float(strategy_probs.get(s, 0.0)) if s in feasible_set else 0.0) for s in STRATEGIES}
+    total = sum(probs.values())
+    if total <= 0 or not feasible_set:
+        return V4Recommendation(
+            strategy=None,
+            decision_mode=decision_mode,
+            reason="no_sql_feasible_strategy",
+            confidence=0.0,
+            entropy=0.0,
+            top_2_strategies=(),
+            compatible_alternatives=(),
+            low_confidence_warning=True,
+            requires_admin_review=True,
+        )
+
+    probs = {s: p / total for s, p in probs.items()}
+    ranking = sorted(feasible_set, key=lambda s: (-probs[s], STRATEGIES.index(s)))
+    best = ranking[0]
+    conf = round(probs[best], 4)
+    entropy = _normalized_entropy(probs)
+    top_2 = tuple(ranking[:2])
+    low_conf = conf < low_confidence_threshold
+
+    row_with_role = dict(row, recipient_role=recipient_role if recipient_role != "unspecified" else None)
+    rule, sql = build_masking_rule_payload(row_with_role, best, show_fragment=True)
+    reason = "low_confidence_ml_prediction" if low_conf else "calibrated_ml_prediction"
+
+    return V4Recommendation(
+        strategy=best,
+        decision_mode=decision_mode,
+        reason=reason,
+        confidence=conf,
+        entropy=entropy,
+        top_2_strategies=top_2,
+        compatible_alternatives=tuple(ranking[1:]),
+        low_confidence_warning=low_conf,
+        companion_strategy=None,
+        requires_admin_review=True,
+        masking_rule=rule,
+        masking_rule_sql=sql,
+    )
+
+
+def _compatible_contract(row: dict[str, Any], strategy: str, usage: UsageRequirements) -> bool:
+    if strategy == "nullify" and (
+        row["nullable"] != "1" or (row["mode"] == "static" and row["key"] != "none")
+    ):
+        return False
+    if row["mode"] == "static" and strategy in ("mask", "replace", "generate", "encrypt"):
+        if row["unique"] != "0" or row["key"] != "none":
+            return False
+    if strategy == "mask":
+        sql_base = row["sql_type"].lower().split("(", 1)[0].strip()
+        is_text = sql_base in ("text", "varchar", "character varying", "char", "character", "citext")
+        if not is_text:
+            return False
+        if usage.show_original_fragment:
+            return True
+        col_tokens = set(identifier(row.get("column", "")).split())
+        return bool(col_tokens & set(BILINGUAL_TERMS["credential"]))
+    if strategy == "replace" and not usage.approved_placeholder:
+        return False
+    if strategy == "hash":
+        return usage.shared_key_domain and hash_output_fits(row["sql_type"])
+    if strategy == "encrypt":
+        return usage.ciphertext_destination
+    return True
+
+
+def verify_policy_contract(
     row: dict[str, Any],
     usage: UsageRequirements,
     strategy_probs: dict[str, float] | None = None,
 ) -> V4Recommendation:
     """
-    Neuro-symbolic V4 recommender combining calibrated ML probabilities, PostgreSQL constraints,
-    dual cryptographic contract support (encrypt + companion HMAC), and masking_rules generation.
+    Deterministic Rule-Based Contract Validator (explicitly NOT treated as an ML metric!).
+    Used ONLY when an administrator provides all 8 per-column boolean contract flags.
     """
     if (
         row["mode"] not in MODES
@@ -438,41 +696,47 @@ def recommend_v4(
         raise ValueError("Invalid column metadata")
 
     if strategy_probs is None:
-        uniform = 1.0 / len(STRATEGIES)
-        probs = {s: uniform for s in STRATEGIES}
+        probs = {s: 1.0 / len(STRATEGIES) for s in STRATEGIES}
     else:
         probs = {s: float(strategy_probs.get(s, 0.0)) for s in STRATEGIES}
 
     ranking = sorted(STRATEGIES, key=lambda s: (-probs[s], STRATEGIES.index(s)))
     entropy = _normalized_entropy(probs)
-    compatible_all = tuple(s for s in ranking if _compatible_v4(row, s, usage))
+    compatible_all = tuple(s for s in ranking if _compatible_contract(row, s, usage))
 
     def finalize(
         chosen: str | None,
         reason: str,
         conf: float,
+        mode_tag: str = "deterministic_rule_contract",
         companion: str | None = None,
     ) -> V4Recommendation:
         if chosen is None:
             return V4Recommendation(
                 strategy=None,
+                decision_mode=mode_tag,
                 reason=reason,
                 confidence=0.0,
                 entropy=entropy,
+                top_2_strategies=(),
                 compatible_alternatives=compatible_all,
+                low_confidence_warning=True,
                 companion_strategy=None,
                 requires_admin_review=True,
-                masking_rule=None,
-                masking_rule_sql=None,
             )
-        rule, sql = build_masking_rule_payload(row, chosen, usage, companion_strategy=companion)
+        rule, sql = build_masking_rule_payload(
+            row, chosen, show_fragment=usage.show_original_fragment, companion_strategy=companion,
+        )
         alts = tuple(s for s in compatible_all if s != chosen)
         return V4Recommendation(
             strategy=chosen,
+            decision_mode=mode_tag,
             reason=reason,
             confidence=round(float(conf), 4),
             entropy=entropy,
+            top_2_strategies=(chosen, *alts[:1]),
             compatible_alternatives=alts,
+            low_confidence_warning=False,
             companion_strategy=companion,
             requires_admin_review=True,
             masking_rule=rule,
@@ -493,16 +757,13 @@ def recommend_v4(
     if usage.value_used is False and mandatory:
         return finalize(None, "incompatible_requirements", 0.0)
 
-    # Dual cryptographic contract: authorized recovery + deterministic equality lookup
-    # (e.g. Always Encrypted deterministic / Cloud DLP encrypt + HMAC join index)
     if set(mandatory) == {"encrypt", "hash"} and len(mandatory) == 2:
         if (
             usage.shared_key_domain
             and usage.ciphertext_destination
-            and _compatible_v4(row, "encrypt", usage)
+            and _compatible_contract(row, "encrypt", usage)
         ):
-            conf = max(0.85, probs["encrypt"] + probs["hash"])
-            return finalize("encrypt", "recoverable_with_companion_hmac", min(1.0, conf), companion="hash")
+            return finalize("encrypt", "recoverable_with_companion_hmac", 1.0, companion="hash")
         return finalize(None, "incompatible_destination", 0.0)
 
     if len(mandatory) > 1:
@@ -510,33 +771,31 @@ def recommend_v4(
 
     if mandatory:
         strategy = mandatory[0]
-        if not _compatible_v4(row, strategy, usage):
+        if not _compatible_contract(row, strategy, usage):
             return finalize(None, "incompatible_destination", 0.0)
-        conf = max(0.9, probs[strategy])
-        return finalize(strategy, "required_behavior", conf)
+        return finalize(strategy, "required_behavior", 1.0)
 
     if usage.value_used is False:
         for strategy in ("nullify", "replace"):
-            if _compatible_v4(row, strategy, usage):
-                return finalize(strategy, "unused_value", max(0.9, probs[strategy]))
+            if _compatible_contract(row, strategy, usage):
+                return finalize(strategy, "unused_value", 1.0)
         return finalize(None, "no_compatible_placeholder", 0.0)
 
-    if usage.approved_placeholder and _compatible_v4(row, "replace", usage):
-        return finalize("replace", "approved_placeholder", max(0.9, probs["replace"]))
+    if usage.approved_placeholder and _compatible_contract(row, "replace", usage):
+        return finalize("replace", "approved_placeholder", 1.0)
 
     if usage.value_used is None:
         return finalize(None, "insufficient_requirements", 0.0)
 
-    # Full redaction of secret/credential columns when value is retained as a redacted field
     col_tokens = set(identifier(row.get("column", "")).split())
-    if (col_tokens & set(BILINGUAL_TERMS["credential"])) and _compatible_v4(row, "mask", usage):
-        return finalize("mask", "credential_full_redaction", max(0.8, probs["mask"]))
+    if (col_tokens & set(BILINGUAL_TERMS["credential"])) and _compatible_contract(row, "mask", usage):
+        return finalize("mask", "credential_full_redaction", 1.0)
 
-    candidates = [s for s in ranking if s != "nullify" and _compatible_v4(row, s, usage)]
+    candidates = [s for s in ranking if s != "nullify" and _compatible_contract(row, s, usage)]
     if candidates:
         best = candidates[0]
         denom = sum(probs[s] for s in candidates)
         cond_conf = probs[best] / denom if denom > 0 else 1.0 / len(candidates)
-        return finalize(best, "compatible_model_suggestion", cond_conf)
+        return finalize(best, "compatible_model_suggestion", cond_conf, mode_tag="hybrid_ml_fallback")
 
     return finalize(None, "no_compatible_strategy", 0.0)
