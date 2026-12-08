@@ -1,0 +1,213 @@
+{
+  "development_sha256": "dc83724b70d55165aab70c27638da500939ebb72377aa70e374944fc3d80934f",
+  "base_development_examples": 483,
+  "role_expanded_examples": 1374,
+  "prior_v3_feature_count_comparison": {
+    "bloated_ngram_features_before_regularization": 12283,
+    "v4_metadata_feature_count": 222,
+    "v4_role_ml_feature_count": 266
+  },
+  "metadata_only_selection": {
+    "winner": {
+      "label": "Compact Logistic C=0.30",
+      "family": "logistic",
+      "param": 0.3,
+      "feature_count": 222,
+      "author_oof_f1": 0.3559276980329612,
+      "all_oof_f1": 0.8529977430706515,
+      "training_f1": 0.92637154729108,
+      "overfit_gap": 0.0734,
+      "selection_score": 0.5050487115442682,
+      "temperature": 0.65,
+      "seconds": 0.434
+    },
+    "candidates": [
+      {
+        "label": "Compact Logistic C=0.15",
+        "family": "logistic",
+        "param": 0.15,
+        "feature_count": 222,
+        "author_oof_f1": 0.3544855332990926,
+        "all_oof_f1": 0.8562724941174944,
+        "training_f1": 0.9139840195875791,
+        "overfit_gap": 0.0577,
+        "selection_score": 0.505021621544613,
+        "temperature": 0.55,
+        "seconds": 0.47
+      },
+      {
+        "label": "Compact Logistic C=0.30",
+        "family": "logistic",
+        "param": 0.3,
+        "feature_count": 222,
+        "author_oof_f1": 0.3559276980329612,
+        "all_oof_f1": 0.8529977430706515,
+        "training_f1": 0.92637154729108,
+        "overfit_gap": 0.0734,
+        "selection_score": 0.5050487115442682,
+        "temperature": 0.65,
+        "seconds": 0.434
+      },
+      {
+        "label": "Compact LightGBM depth=3",
+        "family": "lightgbm",
+        "param": 3,
+        "feature_count": 222,
+        "author_oof_f1": 0.34263399017497376,
+        "all_oof_f1": 0.8314509779626058,
+        "training_f1": 0.9137373609660349,
+        "overfit_gap": 0.0823,
+        "selection_score": 0.48927908651126334,
+        "temperature": 0.775,
+        "seconds": 0.704
+      },
+      {
+        "label": "Compact XGBoost depth=3",
+        "family": "xgboost",
+        "param": 3,
+        "feature_count": 222,
+        "author_oof_f1": 0.34098561371288644,
+        "all_oof_f1": 0.8254687488142991,
+        "training_f1": 0.8899829452782472,
+        "overfit_gap": 0.0645,
+        "selection_score": 0.4863305542433102,
+        "temperature": 0.65,
+        "seconds": 1.581
+      },
+      {
+        "label": "Compact CatBoost depth=4",
+        "family": "catboost",
+        "param": 4,
+        "feature_count": 222,
+        "author_oof_f1": 0.30505050505050507,
+        "all_oof_f1": 0.8595143460204796,
+        "training_f1": 0.8727431534156851,
+        "overfit_gap": 0.0132,
+        "selection_score": 0.4713896573414974,
+        "temperature": 0.5,
+        "seconds": 2.468
+      }
+    ],
+    "model_sha256": "1f933390aab7aef706783b0146bd3e63b1a44c14e7aca8dc4c750bade4d25981"
+  },
+  "role_aware_ml_selection": {
+    "winner": {
+      "label": "Role SoftEnsemble (0.45*LR_C0.15 + 0.55*LGBM_d3)",
+      "family": "ensemble",
+      "param": 0.45,
+      "components": [
+        {
+          "family": "logistic",
+          "param": 0.15,
+          "weight": 0.45
+        },
+        {
+          "family": "lightgbm",
+          "param": 3,
+          "weight": 0.55
+        }
+      ],
+      "feature_count": 266,
+      "oof_f1": 0.8985035010446403,
+      "author_unspec_oof_f1": 0.34263399017497376,
+      "training_f1": 0.9291,
+      "overfit_gap": 0.0306,
+      "selection_score": 0.620568745609807,
+      "temperature": 0.675,
+      "seconds": 0.0
+    },
+    "candidates": [
+      {
+        "label": "Role Logistic C=0.15",
+        "family": "logistic",
+        "param": 0.15,
+        "feature_count": 266,
+        "oof_f1": 0.8901742096641554,
+        "author_unspec_oof_f1": 0.339036295974095,
+        "training_f1": 0.9309090466488588,
+        "overfit_gap": 0.0407,
+        "selection_score": 0.6146052528191253,
+        "temperature": 0.625,
+        "seconds": 0.869
+      },
+      {
+        "label": "Role Logistic C=0.25",
+        "family": "logistic",
+        "param": 0.25,
+        "feature_count": 266,
+        "oof_f1": 0.8917179674124025,
+        "author_unspec_oof_f1": 0.3001324722636198,
+        "training_f1": 0.9446077423526151,
+        "overfit_gap": 0.0529,
+        "selection_score": 0.5959252198380112,
+        "temperature": 0.7,
+        "seconds": 0.954
+      },
+      {
+        "label": "Role LightGBM depth=3",
+        "family": "lightgbm",
+        "param": 3,
+        "feature_count": 266,
+        "oof_f1": 0.8868295780057527,
+        "author_unspec_oof_f1": 0.34643421300523164,
+        "training_f1": 0.9275736677061968,
+        "overfit_gap": 0.0407,
+        "selection_score": 0.6166318955054921,
+        "temperature": 0.725,
+        "seconds": 1.182
+      },
+      {
+        "label": "Role XGBoost depth=3",
+        "family": "xgboost",
+        "param": 3,
+        "feature_count": 266,
+        "oof_f1": 0.8754749526636957,
+        "author_unspec_oof_f1": 0.34643421300523164,
+        "training_f1": 0.8998724318881937,
+        "overfit_gap": 0.0244,
+        "selection_score": 0.6109545828344637,
+        "temperature": 0.65,
+        "seconds": 2.496
+      },
+      {
+        "label": "Role CatBoost depth=4",
+        "family": "catboost",
+        "param": 4,
+        "feature_count": 266,
+        "oof_f1": 0.8572462522473078,
+        "author_unspec_oof_f1": 0.30505050505050507,
+        "training_f1": 0.8775586332183357,
+        "overfit_gap": 0.0203,
+        "selection_score": 0.5811483786489064,
+        "temperature": 0.525,
+        "seconds": 3.054
+      },
+      {
+        "label": "Role SoftEnsemble (0.45*LR_C0.15 + 0.55*LGBM_d3)",
+        "family": "ensemble",
+        "param": 0.45,
+        "components": [
+          {
+            "family": "logistic",
+            "param": 0.15,
+            "weight": 0.45
+          },
+          {
+            "family": "lightgbm",
+            "param": 3,
+            "weight": 0.55
+          }
+        ],
+        "feature_count": 266,
+        "oof_f1": 0.8985035010446403,
+        "author_unspec_oof_f1": 0.34263399017497376,
+        "training_f1": 0.9291,
+        "overfit_gap": 0.0306,
+        "selection_score": 0.620568745609807,
+        "temperature": 0.675,
+        "seconds": 0.0
+      }
+    ],
+    "model_sha256": "a5b61f7b10118cc8aff9f34873bc6f7d081b03ae24748e5d026d0e30a3847022"
+  }
+}

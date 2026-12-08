@@ -1,0 +1,43 @@
+{
+  "test_sha256": "01e1ff37a814c39a1e3a704d3df57ee0c40e6db1c7f9783ce50d954832232269",
+  "v3_public_roles_sha256": "640aaf6d188561ed080fcdf13a6e7f2f8c0aaa4e18b1c265b55b75767854b60a",
+  "model_sha256": {
+    "v1": "64272b0955cd7fa935a268c2fbd09caea225e55dbf33c10b4462997e043e71b0",
+    "v2": "79b2c73151f6012500344d0fbadd55e489848fab83658ff2606214d7aceb6f3e",
+    "v3_metadata": "87fd786ff393494d99ffc6a8c135c748e7e0e09b68f5711d2ee1f25f3119e8f4",
+    "v3_lightgbm": "2bac39400978de97d2a0dcf46b53ee2d5850614695dd5e8ef5369e3939ba51a6",
+    "v4_metadata": "1f933390aab7aef706783b0146bd3e63b1a44c14e7aca8dc4c750bade4d25981",
+    "v4_role_ml": "a5b61f7b10118cc8aff9f34873bc6f7d081b03ae24748e5d026d0e30a3847022"
+  },
+  "code_sha256": {
+    "v4_masking.py": "d25dc3c457f363a5ec6148b2b5b558e943c6285004807dc9581fd58559e7b55b",
+    "v4_benchmark.py": "56e559af927aa5bfafdba778def88096d4967b200fcbd170fd3f796e8af2e0fe"
+  },
+  "excluded_prior_matches": [],
+  "examples": {
+    "public": 32,
+    "synthetic": 32
+  },
+  "public_role_strategy_diversity": {
+    "operator_support": {
+      "mask": 7,
+      "nullify": 1,
+      "replace": 1
+    },
+    "developer_qa": {
+      "generate": 5,
+      "mask": 1,
+      "replace": 1
+    },
+    "data_analyst": {
+      "hash": 3,
+      "nullify": 2,
+      "replace": 2
+    },
+    "security_auditor": {
+      "encrypt": 7,
+      "nullify": 1,
+      "hash": 1
+    }
+  }
+}

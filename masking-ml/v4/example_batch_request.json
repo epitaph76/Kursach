@@ -1,0 +1,52 @@
+{
+  "recipient_role": "developer_qa",
+  "columns": [
+    {
+      "column_metadata": {
+        "table": "app.users",
+        "column": "email",
+        "sql_type": "varchar(254)",
+        "nullable": "0",
+        "unique": "0",
+        "key": "none",
+        "mode": "static"
+      }
+    },
+    {
+      "recipient_role": "operator_support",
+      "column_metadata": {
+        "table": "app.users",
+        "column": "email",
+        "sql_type": "varchar(254)",
+        "nullable": "0",
+        "unique": "0",
+        "key": "none",
+        "mode": "dynamic"
+      }
+    },
+    {
+      "recipient_role": "data_analyst",
+      "column_metadata": {
+        "table": "hr.зарплатный_реестр",
+        "column": "инн_сотрудника",
+        "sql_type": "varchar(64)",
+        "nullable": "0",
+        "unique": "1",
+        "key": "none",
+        "mode": "static"
+      }
+    },
+    {
+      "recipient_role": "security_auditor",
+      "column_metadata": {
+        "table": "hr.зарплатный_реестр",
+        "column": "скан_договора",
+        "sql_type": "bytea",
+        "nullable": "0",
+        "unique": "0",
+        "key": "none",
+        "mode": "static"
+      }
+    }
+  ]
+}
