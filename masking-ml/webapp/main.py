@@ -15,7 +15,13 @@ from pydantic import BaseModel, Field, field_validator
 import psycopg
 from psycopg import sql
 
-from postgres_bridge import apply_recommendations, publish, recommend_request, scan_table
+from postgres_bridge import (
+    apply_recommendations,
+    apply_strategy_overrides,
+    publish,
+    recommend_request,
+    scan_table,
+)
 from v4_masking import RECIPIENT_ROLES
 
 
@@ -49,8 +55,7 @@ class RecommendationBody(BaseModel):
 
 class ApplyBody(BaseModel):
     payload: dict[str, Any]
-    rule_version: int = Field(ge=1)
-    allow_low_confidence: bool = False
+    strategy_overrides: dict[str, str] = Field(default_factory=dict)
 
 
 class PublishBody(BaseModel):
@@ -99,6 +104,22 @@ def json_value(value: Any) -> Any:
     if isinstance(value, (datetime, date)):
         return value.isoformat()
     return value
+
+
+def next_rule_version(
+    connection: psycopg.Connection[Any],
+    source_table: str,
+) -> int:
+    schema_name, table_name = source_table.split(".", 1)
+    row = connection.execute(
+        """
+        SELECT COALESCE(max(rule_version), 0) + 1
+          FROM security_meta.masking_rules
+         WHERE source_schema = %s AND source_table = %s
+        """,
+        (schema_name, table_name),
+    ).fetchone()
+    return int(row[0])
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -295,13 +316,15 @@ def recommendations(body: RecommendationBody, _: AdminGuard) -> dict[str, Any]:
 def apply_rules(body: ApplyBody, _: AdminGuard) -> dict[str, Any]:
     try:
         with connect() as connection:
+            payload = apply_strategy_overrides(body.payload, body.strategy_overrides)
+            rule_version = next_rule_version(connection, payload["source_table"])
             count = apply_recommendations(
                 connection,
-                body.payload,
-                body.rule_version,
-                allow_low_confidence=body.allow_low_confidence,
+                payload,
+                rule_version,
+                allow_low_confidence=True,
             )
-        return {"status": "approved", "applied_rules": count, "rule_version": body.rule_version}
+        return {"status": "approved", "applied_rules": count, "rule_version": rule_version}
     except Exception as error:
         raise api_error(error, "Unable to apply approved rules") from error
 

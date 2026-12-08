@@ -6,12 +6,9 @@
   <meta name="theme-color" content="#f2f1ef">
   <meta name="masklab-token" content="{{ admin_token | e }}">
   <title>MaskLab — PostgreSQL Data Protection</title>
-  <link rel="stylesheet" href="/static/app.css?v=5">
+  <link rel="stylesheet" href="/static/app.css?v=6">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-
   <main class="app-shell">
     <header class="topbar">
       <a class="brand" href="#overview" aria-label="MaskLab — на главную">
@@ -65,7 +62,6 @@
             <span class="process-state">○</span>
           </li>
         </ol>
-        <span class="progress-pill" id="workflowProgress">25%</span>
       </aside>
     </section>
 
@@ -154,15 +150,10 @@
       </div>
       <div class="recommendation-list" id="recommendationList"></div>
       <div class="approval-bar">
-        <label class="field compact-field">
-          <span>Версия правил</span>
-          <input type="number" id="ruleVersion" value="1" min="1">
-        </label>
-        <label class="switch-field">
-          <input type="checkbox" id="allowLowConfidence">
-          <span class="switch"></span>
-          <span>Разрешить низкую уверенность после ручной проверки</span>
-        </label>
+        <div class="approval-copy">
+          <strong>Проверьте выбранные стратегии</strong>
+          <span>Тип маскирования можно изменить в каждой строке. Сервер проверит совместимость перед сохранением.</span>
+        </div>
         <button class="secondary-button" id="applyButton" type="button">Утвердить правила</button>
       </div>
     </section>
@@ -238,6 +229,6 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/static/app.js?v=5" defer></script>
+  <script src="/static/app.js?v=6" defer></script>
 </body>
 </html>
