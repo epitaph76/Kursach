@@ -44,8 +44,12 @@ ML не записывает правила автоматически. `postgre
 
 ## Запуск тестов
 
+Для визуальной демонстрации без командной строки дважды щёлкните `start-demo.cmd` в корне репозитория. Панель откроется по адресу `http://localhost:8501` и позволит выполнить сканирование, рекомендацию, утверждение, публикацию и безопасный просмотр данных.
+
+Для запуска интеграционного теста вручную:
+
 ```powershell
-docker compose -p kursach-finalize up -d --wait
+docker compose -p kursach-finalize up -d --build --wait
 docker compose -p kursach-finalize exec -T db `
   psql -U postgres -d coursework -v ON_ERROR_STOP=1 `
   -f /docker-entrypoint-initdb.d/tests/integration.sql

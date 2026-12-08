@@ -4,6 +4,47 @@ DROP VIEW IF EXISTS masked.customers_support;
 DROP TABLE IF EXISTS masked_copy.customers_static;
 DROP TABLE IF EXISTS app.validation_probe;
 
+-- The browser demo can legitimately change active recommendations.  Reset the
+-- fixture so this test remains repeatable after any interactive workflow.
+UPDATE security_meta.masking_rules
+   SET is_active = false
+ WHERE source_schema = 'app'
+   AND source_table = 'customers'
+   AND is_active;
+
+INSERT INTO security_meta.masking_rules (
+    source_schema, source_table, source_column, mode, strategy,
+    expected_type, domain_name, secret_ref, params, is_active, rule_version
+) VALUES
+    ('app', 'customers', 'email', 'dynamic', 'mask', 'text', NULL, NULL,
+        '{"pattern":"email_prefix_domain","keep_prefix":1,"keep_domain":true,"mask_char":"*"}', true, 1),
+    ('app', 'customers', 'full_name', 'dynamic', 'mask', 'text', NULL, NULL,
+        '{"pattern":"prefix","keep_prefix":1,"keep_suffix":0,"mask_char":"*"}', true, 1),
+    ('app', 'customers', 'inn', 'dynamic', 'mask', 'text', NULL, NULL,
+        '{"pattern":"tail_digits","keep_suffix":4,"mask_char":"*"}', true, 1),
+    ('app', 'customers', 'phone', 'dynamic', 'mask', 'text', NULL, NULL,
+        '{"pattern":"tail_digits","keep_suffix":4,"mask_char":"*"}', true, 1),
+    ('app', 'customers', 'address', 'dynamic', 'nullify', 'text', NULL, NULL,
+        '{"null_behavior":"always_null"}', true, 1),
+    ('app', 'customers', 'internal_note', 'dynamic', 'nullify', 'text', NULL, NULL,
+        '{"null_behavior":"always_null"}', true, 1),
+    ('app', 'customers', 'identity_document', 'dynamic', 'mask', 'text', NULL, NULL,
+        '{"pattern":"full_redaction","fixed_length":12,"mask_char":"*"}', true, 1),
+    ('app', 'customers', 'email', 'static', 'generate', 'text', NULL, NULL,
+        '{"generator":"synthetic_email_rfc2606"}', true, 1),
+    ('app', 'customers', 'full_name', 'static', 'generate', 'text', NULL, NULL,
+        '{"generator":"synthetic_person_name"}', true, 1),
+    ('app', 'customers', 'inn', 'static', 'hash', 'text', 'customer_identity', 'demo_hmac_v1',
+        '{"algorithm":"hmac-sha256","encoding":"hex"}', true, 1),
+    ('app', 'customers', 'phone', 'static', 'generate', 'text', NULL, NULL,
+        '{"generator":"synthetic_ru_phone"}', true, 1),
+    ('app', 'customers', 'address', 'static', 'replace', 'text', NULL, NULL,
+        '{"replacement":"REDACTED"}', true, 1),
+    ('app', 'customers', 'internal_note', 'static', 'nullify', 'text', NULL, NULL,
+        '{"null_behavior":"always_null"}', true, 1),
+    ('app', 'customers', 'identity_document', 'static', 'encrypt', 'bytea', NULL, 'demo_encrypt_v1',
+        '{"cipher":"pgp_sym_encrypt","cipher_options":"cipher-algo=aes256"}', true, 1);
+
 CREATE TABLE app.validation_probe (id bigint PRIMARY KEY, secret_text text);
 
 DO $fail_closed_test$
