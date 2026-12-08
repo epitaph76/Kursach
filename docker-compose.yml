@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: coursework
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coursework_dev_only}
+    ports:
+      - "55432:5432"
+    volumes:
+      - coursework_pgdata:/var/lib/postgresql
+      - ./postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # The official image briefly starts a temporary server while running
+      # init scripts. Requiring postmaster PID 1 prevents Compose from
+      # reporting that temporary server as the final healthy instance.
+      test: ["CMD-SHELL", "test \"$$(head -n 1 /var/lib/postgresql/18/docker/postmaster.pid 2>/dev/null)\" = \"1\" && pg_isready -U postgres -d coursework"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  coursework_pgdata:

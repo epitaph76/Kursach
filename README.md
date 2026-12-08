@@ -1,6 +1,61 @@
 # Маскирование данных в PostgreSQL
 
-Курсовой проект по выбору стратегии маскирования для чувствительных столбцов PostgreSQL.
+Законченный контур курсового проекта: ML-модуль рекомендует стратегию по метаданным и роли получателя, администратор явно утверждает правила, а PostgreSQL валидирует и применяет их при создании динамического представления или статической копии.
+
+## Архитектура ветки `finalize`
+
+```text
+pg_catalog -> postgres_bridge.py -> V4 Role-Aware ML -> проверка администратора
+                                                            |
+                                                            v
+                                             security_meta.masking_rules
+                                                            |
+                              +-----------------------------+-----------------------------+
+                              |                                                           |
+                              v                                                           v
+                 build_masked_view()                                          build_masked_copy()
+                              |                                                           |
+                              v                                                           v
+                     VIEW + RLS + GRANT                                      статическая таблица-копия
+                              \____________________________  _____________________________/
+                                                           \/
+                                                security_meta.masking_log
+```
+
+Модель не является автономным механизмом безопасности: она формирует рекомендацию, детерминированный валидатор блокирует недопустимые правила, а запись и публикация выполняются отдельными явными командами.
+
+## Быстрый запуск PostgreSQL-контура
+
+```powershell
+docker compose -p kursach-finalize up -d --wait
+docker compose -p kursach-finalize exec -T db `
+  psql -U postgres -d coursework -v ON_ERROR_STOP=1 `
+  -f /docker-entrypoint-initdb.d/tests/integration.sql
+```
+
+Стенд запускает PostgreSQL 18 с `pgcrypto`, синтетическими данными, RLS, служебной схемой, шестью стратегиями, аудитом и интеграционными тестами. Подробности и модель безопасности: [postgres/README.md](postgres/README.md).
+
+## Подключение ML к живой схеме
+
+Из папки `masking-ml` после установки `v3/requirements.txt`:
+
+```powershell
+$dsn = "postgresql://postgres:coursework_dev_only@127.0.0.1:55432/coursework"
+
+python postgres_bridge.py scan `
+  --dsn $dsn --table app.customers --mode dynamic --role operator_support `
+  --sensitive "email,full_name,inn,phone,address,internal_note,identity_document" `
+  --output request.json
+
+python postgres_bridge.py recommend request.json --output recommendations.json
+
+# После просмотра recommendations.json администратором:
+python postgres_bridge.py apply recommendations.json --dsn $dsn --rule-version 2
+python postgres_bridge.py publish --dsn $dsn --table app.customers `
+  --mode dynamic --target customers_support_v2 --rule-version 2
+```
+
+Команда `scan` читает только системный каталог PostgreSQL. Перечень чувствительных столбцов задается явно, чтобы ML не подменял классификацию данных.
 
 ## Результаты эксперимента
 
@@ -27,7 +82,7 @@
 1. Признаковое пространство сжато в **46–55 раз** (с `12 283` символьных n-грамм до **`222–266` признаков**) с L2-регуляризацией и устранением смещения `nullable='1'`, за счёт чего разрыв `Train − OOF` сократился с `+0,091` до **`+0,031`**.
 2. Показано, что поколоночные 8-флаговые контракты (`UsageRequirements` в `v3_policy`) решаются детерминированными правилами `if-else` (`94,6–100%` вызовов без участия ML). Вместо них в **V4 Role-Aware ML** подаётся только **одна общая роль получателя на всю выгрузку** (`operator_support`, `developer_qa`, `data_analyst`, `security_auditor`), где **100% решений принимает калиброванный ансамбль `LogisticRegression + LightGBM`** с проверкой физических ограничений типов PostgreSQL и генерацией `INSERT INTO security_meta.masking_rules`.
 
-| Модель (100% решения ML, без флагов-подсказок) | Внешний тест V3 Public (0% author bias), Macro-F1 | Внешний тест V3 Public, Top-2 Accuracy | Новый тест V4 Public (мультикласс в каждой роли), Macro-F1 | Новый тест V4 Public, Top-2 Accuracy |
+| Модель (100% решения ML, без флагов-подсказок) | Замороженный до V4 внешний тест V3 Public, Macro-F1 | Внешний тест V3 Public, Top-2 Accuracy | Новый тест V4 Public (мультикласс в каждой роли), Macro-F1 | Новый тест V4 Public, Top-2 Accuracy |
 |---|---:|---:|---:|---:|
 | Логистическая регрессия V2 / V3 (`v3_metadata`) | 0,242 | — | 0,435 | — |
 | LightGBM V3 (`v3_lightgbm`) | 0,322 | — | 0,501 | — |
