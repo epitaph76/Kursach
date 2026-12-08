@@ -7,6 +7,7 @@ and publishing a masked object remains a separate PostgreSQL operation.
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 from dataclasses import asdict
 import json
 import os
@@ -20,7 +21,13 @@ from psycopg.types.json import Jsonb
 from masking_data import FLAGS, KEYS, MODES, STRATEGIES
 from masking_policy import UsageRequirements
 from v4_benchmark import V4_DIR, predict_bundle_probs
-from v4_masking import RECIPIENT_ROLES, recommend_ml_v4, verify_policy_contract
+from v4_masking import (
+    RECIPIENT_ROLES,
+    build_masking_rule_payload,
+    recommend_ml_v4,
+    sql_feasible_mask,
+    verify_policy_contract,
+)
 
 
 def split_sensitive(raw: str) -> set[str]:
@@ -156,6 +163,7 @@ def recommend_request(request: dict[str, Any], run: Path = V4_DIR / "results") -
         result = asdict(decision)
         result["recipient_role"] = role
         result["calibrated_probabilities"] = probs
+        result["column_metadata"] = row_with_role
         outputs.append(result)
 
     return {
@@ -164,6 +172,61 @@ def recommend_request(request: dict[str, Any], run: Path = V4_DIR / "results") -
         "classification": request["classification"],
         "recommendations": outputs,
     }
+
+
+def apply_strategy_overrides(
+    payload: dict[str, Any],
+    overrides: dict[str, str],
+) -> dict[str, Any]:
+    """Rebuild administrator-selected rules from trusted source metadata."""
+    updated = deepcopy(payload)
+    recommendations = updated.get("recommendations", [])
+    known_columns = {
+        item.get("masking_rule", {}).get("source_column")
+        or item.get("column_metadata", {}).get("column")
+        for item in recommendations
+    }
+    unknown_columns = set(overrides) - known_columns
+    if unknown_columns:
+        raise ValueError(f"Unknown recommendation columns: {', '.join(sorted(unknown_columns))}")
+
+    for recommendation in recommendations:
+        metadata = recommendation.get("column_metadata")
+        rule = recommendation.get("masking_rule") or {}
+        column = rule.get("source_column") or (metadata or {}).get("column")
+        selected = overrides.get(column)
+        if selected is None:
+            continue
+        if selected not in STRATEGIES:
+            raise ValueError(f"Unsupported masking strategy: {selected}")
+        if not metadata:
+            raise ValueError(f"Source metadata is missing for {column}")
+
+        feasible = {
+            STRATEGIES[index]
+            for index, allowed in enumerate(sql_feasible_mask(metadata))
+            if allowed
+        }
+        if selected not in feasible:
+            raise ValueError(
+                f"Strategy {selected} is incompatible with PostgreSQL column {column}"
+            )
+
+        rebuilt_rule, rebuilt_sql = build_masking_rule_payload(
+            metadata,
+            selected,
+            show_fragment=True,
+        )
+        recommendation["strategy"] = selected
+        recommendation["masking_rule"] = rebuilt_rule
+        recommendation["masking_rule_sql"] = rebuilt_sql
+        recommendation["reason"] = "administrator_override"
+        recommendation["confidence"] = recommendation.get(
+            "calibrated_probabilities", {}
+        ).get(selected, 0.0)
+        recommendation["low_confidence_warning"] = False
+
+    return updated
 
 
 def apply_recommendations(

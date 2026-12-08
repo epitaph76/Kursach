@@ -3,8 +3,28 @@ const adminToken = document.querySelector('meta[name="masklab-token"]').content;
 const state = {
   catalog: null,
   recommendations: null,
+  strategyOverrides: {},
   applied: false,
+  appliedVersion: null,
   published: null,
+};
+
+const STRATEGY_LABELS = {
+  mask: "Маска",
+  hash: "Хеширование",
+  replace: "Замена",
+  nullify: "Удаление (NULL)",
+  generate: "Синтетические данные",
+  encrypt: "Шифрование",
+};
+
+const STRATEGY_DESCRIPTIONS = {
+  mask: "Скрывает часть исходного значения",
+  hash: "Необратимый HMAC-хеш для сопоставления",
+  replace: "Заменяет значение безопасной константой",
+  nullify: "Полностью удаляет значение",
+  generate: "Создаёт синтетическое значение того же формата",
+  encrypt: "Шифрует значение с возможностью восстановления",
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -67,7 +87,6 @@ function setWorkflow(stage) {
     item.querySelector(".process-state").textContent = index < stage - 1 ? "✓" : index === stage - 1 ? "•" : "○";
   });
   $("#stepNumber").textContent = Math.min(stage, 4);
-  $("#workflowProgress").textContent = `${stage * 25}%`;
 }
 
 function currentMode() {
@@ -142,7 +161,10 @@ async function loadCatalog() {
   state.catalog = await api(`/api/catalog?table=${encodeURIComponent(table)}`);
   renderColumns(state.catalog.columns);
   state.recommendations = null;
+  state.strategyOverrides = {};
   state.applied = false;
+  state.appliedVersion = null;
+  state.published = null;
   $("#recommendationPanel").classList.add("hidden");
   $("#publishButton").disabled = true;
   $("#approvalStatus").textContent = "Правила не утверждены";
@@ -200,6 +222,9 @@ async function requestRecommendations() {
         sensitive_columns: columns,
       }),
     });
+    state.strategyOverrides = {};
+    state.applied = false;
+    state.appliedVersion = null;
     renderRecommendations(state.recommendations.recommendations);
     $("#recommendationPanel").classList.remove("hidden");
     setWorkflow(2);
@@ -213,27 +238,58 @@ async function requestRecommendations() {
 }
 
 function renderRecommendations(recommendations) {
-  $("#recommendationList").innerHTML = recommendations.map((item) => {
+  $("#recommendationList").innerHTML = recommendations.map((item, index) => {
     const rule = item.masking_rule || {};
     const confidence = Math.round((item.confidence || 0) * 100);
+    const strategies = [item.strategy, ...(item.compatible_alternatives || [])]
+      .filter((strategy, strategyIndex, values) => strategy && values.indexOf(strategy) === strategyIndex);
+    const options = strategies.map((strategy) => `
+      <option value="${escapeHtml(strategy)}" ${strategy === item.strategy ? "selected" : ""}>
+        ${escapeHtml(STRATEGY_LABELS[strategy] || strategy)}
+      </option>
+    `).join("");
     return `
-      <div class="recommendation-row">
+      <div class="recommendation-row" data-recommendation-index="${index}">
         <div class="recommendation-column">
           <strong>${escapeHtml(rule.source_column || "Требуется проверка")}</strong>
           <small>${escapeHtml(rule.expected_type || item.reason)}</small>
         </div>
-        <span class="strategy-badge">${escapeHtml(item.strategy || "review")}</span>
+        <label class="strategy-control">
+          <span>Тип маскирования</span>
+          <select class="strategy-select" data-index="${index}" ${options ? "" : "disabled"}>
+            ${options || '<option value="">Нужна ручная проверка</option>'}
+          </select>
+          <small class="strategy-description">${escapeHtml(STRATEGY_DESCRIPTIONS[item.strategy] || item.reason)}</small>
+        </label>
         <div class="confidence-cell">
           <div class="confidence-track"><i style="width:${confidence}%"></i></div>
-          <strong>${confidence}%</strong>
+          <strong class="confidence-value">${confidence}%</strong>
         </div>
         <div class="top-two">
-          ${(item.top_2_strategies || []).map((strategy, index) => `<span>${index + 1}. ${escapeHtml(strategy)}</span>`).join("")}
+          ${(item.top_2_strategies || []).map((strategy, rank) => `<span>${rank + 1}. ${escapeHtml(STRATEGY_LABELS[strategy] || strategy)}</span>`).join("")}
           ${item.low_confidence_warning ? '<span class="warning">Нужна ручная проверка</span>' : ""}
         </div>
       </div>
     `;
   }).join("");
+
+  $$(".strategy-select").forEach((select) => {
+    select.addEventListener("change", () => {
+      const index = Number(select.dataset.index);
+      const item = recommendations[index];
+      const column = item.masking_rule?.source_column || item.column_metadata?.column;
+      const row = select.closest(".recommendation-row");
+      const changed = select.value !== item.strategy;
+      if (changed) state.strategyOverrides[column] = select.value;
+      else delete state.strategyOverrides[column];
+      row.classList.toggle("modified", changed);
+      row.querySelector(".strategy-description").textContent = STRATEGY_DESCRIPTIONS[select.value] || "Ручной выбор администратора";
+      const probability = item.calibrated_probabilities?.[select.value] || 0;
+      const confidence = Math.round(probability * 100);
+      row.querySelector(".confidence-track i").style.width = `${confidence}%`;
+      row.querySelector(".confidence-value").textContent = `${confidence}%`;
+    });
+  });
 }
 
 async function applyRules() {
@@ -241,18 +297,17 @@ async function applyRules() {
   const button = $("#applyButton");
   setLoading(button, true);
   try {
-    const version = Number($("#ruleVersion").value);
     const result = await api("/api/rules/apply", {
       method: "POST",
       body: JSON.stringify({
         payload: state.recommendations,
-        rule_version: version,
-        allow_low_confidence: $("#allowLowConfidence").checked,
+        strategy_overrides: state.strategyOverrides,
       }),
     });
     state.applied = true;
+    state.appliedVersion = result.rule_version;
     $("#publishButton").disabled = false;
-    $("#approvalStatus").textContent = `Утверждено: v${result.rule_version}`;
+    $("#approvalStatus").textContent = "Правила утверждены";
     $("#approvalStatus").className = "status-chip success";
     setWorkflow(3);
     toast(`Утверждено правил: ${result.applied_rules}`);
@@ -276,7 +331,7 @@ async function publishObject() {
         source_table: $("#tableSelect").value,
         mode: currentMode(),
         target: $("#targetName").value.trim(),
-        rule_version: Number($("#ruleVersion").value),
+        rule_version: state.appliedVersion,
       }),
     });
     $("#publishedObject").textContent = `${state.published.object} · операция ${state.published.operation_id.slice(0, 8)}`;
@@ -403,6 +458,8 @@ function setupEvents() {
   $("#targetName").addEventListener("input", updateTargetPreview);
   $$('input[name="mode"]').forEach((input) => input.addEventListener("change", () => {
     state.applied = false;
+    state.appliedVersion = null;
+    state.strategyOverrides = {};
     $("#publishButton").disabled = true;
     $("#approvalStatus").textContent = "Правила не утверждены";
     $("#approvalStatus").className = "status-chip neutral";
