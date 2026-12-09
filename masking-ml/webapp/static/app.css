@@ -76,49 +76,30 @@ button {
   min-width: 0;
 }
 
-/* Sidebar (hover-reveal drawer on desktop) */
+/* Sidebar (collapsed rail expanding on hover on desktop) */
 .sidebar {
   position: fixed;
   top: 0;
   left: 0;
   bottom: 0;
   z-index: 40;
-  width: 248px;
+  width: 56px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  padding: 20px 16px;
+  padding: 20px 8px;
   background-color: var(--bg-sidebar);
   border-right: 1px solid var(--hairline);
+  overflow-x: hidden;
   overflow-y: auto;
-  transform: translateX(calc(-100% + 14px));
-  transition: transform 220ms var(--ease);
-}
-
-.sidebar::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 4px;
-  width: 3px;
-  height: 40px;
-  border-radius: 2px;
-  background-color: var(--hairline-strong);
-  transform: translateY(-50%);
-  transition: opacity 150ms var(--ease);
-  pointer-events: none;
+  transition: width 220ms var(--ease);
 }
 
 .sidebar:hover,
 .sidebar:focus-within {
-  transform: translateX(0);
+  width: 248px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
-}
-
-.sidebar:hover::after,
-.sidebar:focus-within::after {
-  opacity: 0;
 }
 
 .sidebar-top {
@@ -131,9 +112,10 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 8px;
+  padding: 4px 10px;
   text-decoration: none;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .brand-mark {
@@ -148,6 +130,13 @@ button {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  opacity: 0;
+  transition: opacity 160ms var(--ease);
+}
+
+.sidebar:hover .brand-text,
+.sidebar:focus-within .brand-text {
+  opacity: 1;
 }
 
 .brand-text strong {
@@ -167,6 +156,24 @@ button {
   text-overflow: ellipsis;
 }
 
+.sidebar-rail-brand {
+  align-self: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  user-select: none;
+  transition: opacity 140ms var(--ease);
+}
+
+.sidebar:hover .sidebar-rail-brand,
+.sidebar:focus-within .sidebar-rail-brand {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Navigation / Process List */
 .process-list {
   list-style: none;
@@ -182,12 +189,13 @@ button {
   height: 36px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 8px;
+  gap: 10px;
+  padding: 0 10px;
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   background-color: transparent;
   text-align: left;
+  white-space: nowrap;
   transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
 }
 
@@ -234,6 +242,13 @@ li.done .process-marker {
   align-items: center;
   min-width: 0;
   flex: 1;
+  opacity: 0;
+  transition: opacity 160ms var(--ease);
+}
+
+.sidebar:hover .nav-text,
+.sidebar:focus-within .nav-text {
+  opacity: 1;
 }
 
 .nav-text strong {
@@ -261,6 +276,13 @@ li.done .process-marker {
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 160ms var(--ease);
+}
+
+.sidebar:hover .process-state,
+.sidebar:focus-within .process-state {
+  opacity: 1;
 }
 
 li.active .process-state {
@@ -272,14 +294,42 @@ li.done .process-state {
 }
 
 /* Sidebar Footer */
+.sidebar-footer {
+  padding: 0 4px;
+}
+
 .security-card {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 12px;
   border-radius: var(--radius-control);
+  background-color: transparent;
+  border: 1px solid transparent;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.sidebar:hover .security-card,
+.sidebar:focus-within .security-card {
   background-color: var(--surface);
-  border: 1px solid var(--hairline);
+  border-color: var(--hairline);
+}
+
+.security-card .panel-kicker,
+.security-card strong,
+.security-card #headerStatus {
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 160ms var(--ease);
+}
+
+.sidebar:hover .security-card .panel-kicker,
+.sidebar:hover .security-card strong,
+.sidebar:hover .security-card #headerStatus,
+.sidebar:focus-within .security-card .panel-kicker,
+.sidebar:focus-within .security-card strong,
+.sidebar:focus-within .security-card #headerStatus {
+  opacity: 1;
 }
 
 .security-card strong {
@@ -289,17 +339,30 @@ li.done .process-state {
   color: var(--text);
 }
 
+.security-card #headerStatus {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .system-status {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   padding-top: 8px;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid transparent;
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 16px;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
+  transition: border-color 160ms var(--ease);
+}
+
+.sidebar:hover .system-status,
+.sidebar:focus-within .system-status {
+  border-top-color: var(--hairline);
 }
 
 .status-pulse {
@@ -328,7 +391,7 @@ li.done .process-state {
 
 /* Main Content */
 .main {
-  padding: 32px 32px 48px 44px;
+  padding: 32px 32px 48px 88px;
   max-width: 1440px;
   width: 100%;
   margin: 0 auto;
@@ -1589,18 +1652,24 @@ button.loading .btn-label {
     gap: 12px;
     border-right: 0;
     border-bottom: 1px solid var(--hairline);
-    transform: none;
+    overflow: visible;
     box-shadow: none;
-  }
-
-  .sidebar::after {
-    display: none;
   }
 
   .sidebar:hover,
   .sidebar:focus-within {
-    transform: none;
+    width: auto;
     box-shadow: none;
+  }
+
+  .sidebar-rail-brand {
+    display: none;
+  }
+
+  .brand-text,
+  .nav-text,
+  .process-state {
+    opacity: 1;
   }
 
   .sidebar-top {
