@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coursework_dev_only}
     ports:
-      - "55432:5432"
+      - "55438:5432"
     volumes:
       - coursework_pgdata:/var/lib/postgresql
       - ./postgres:/docker-entrypoint-initdb.d:ro

@@ -27,7 +27,7 @@ from v4_masking import RECIPIENT_ROLES
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR.parent / "v4" / "results"
-DEFAULT_DSN = "postgresql://postgres:coursework_dev_only@127.0.0.1:55432/coursework"
+DEFAULT_DSN = "postgresql://postgres:coursework_dev_only@127.0.0.1:55438/coursework"
 ADMIN_TOKEN = secrets.token_urlsafe(32)
 
 app = FastAPI(

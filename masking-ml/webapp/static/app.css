@@ -505,38 +505,6 @@ li.done .process-state {
   color: var(--text-secondary);
 }
 
-/* KPI Grid */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.kpi-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  border-radius: var(--radius-panel);
-  background-color: var(--surface);
-  border: 1px solid var(--hairline);
-}
-
-.kpi-card span {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--text-secondary);
-}
-
-.kpi-card strong {
-  font-family: var(--font-mono);
-  font-size: 28px;
-  line-height: 1;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-
 /* Workspace Views */
 .workspace-view:not(.active) {
   display: none;
@@ -1624,10 +1592,6 @@ button.loading .btn-label {
     padding: 24px;
   }
 
-  .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .publication-grid,
   .lower-grid {
     grid-template-columns: 1fr;
@@ -1705,10 +1669,6 @@ button.loading .btn-label {
 }
 
 @media (max-width: 640px) {
-  .kpi-grid {
-    grid-template-columns: 1fr;
-  }
-
   .form-grid {
     grid-template-columns: 1fr;
   }

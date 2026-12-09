@@ -55,7 +55,7 @@ docker compose -p kursach-finalize exec -T db `
 Из папки `masking-ml` после установки `v3/requirements.txt`:
 
 ```powershell
-$dsn = "postgresql://postgres:coursework_dev_only@127.0.0.1:55432/coursework"
+$dsn = "postgresql://postgres:coursework_dev_only@127.0.0.1:55438/coursework"
 
 python postgres_bridge.py scan `
   --dsn $dsn --table app.customers --mode dynamic --role operator_support `

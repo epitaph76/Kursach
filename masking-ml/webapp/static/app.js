@@ -113,10 +113,6 @@ async function loadStatus() {
     $("#headerStatus").textContent = `PostgreSQL ${data.postgresql}`;
     statusElement.classList.add("online");
     statusElement.classList.remove("offline");
-    $("#kpiTables").textContent = data.tables ?? "—";
-    $("#kpiSensitive").textContent = data.sensitive_columns ?? "—";
-    $("#kpiRules").textContent = data.active_rules ?? "—";
-    $("#kpiOperations").textContent = data.operations ?? "—";
   } catch (error) {
     $("#headerStatus").textContent = "Стенд недоступен";
     statusElement.classList.add("offline");
