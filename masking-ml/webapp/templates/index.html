@@ -3,232 +3,283 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f1ef">
+  <meta name="theme-color" content="#141415">
   <meta name="masklab-token" content="{{ admin_token | e }}">
   <title>MaskLab — PostgreSQL Data Protection</title>
-  <link rel="stylesheet" href="/static/app.css?v=6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/app.css?v=9">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#overview" aria-label="MaskLab — на главную">
-        <span class="brand-mark" aria-hidden="true"><span></span></span>
-        <span>MaskLab</span>
-      </a>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#setup" data-goto="setup" aria-label="MaskLab — на главную">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>MaskLab</strong>
+            <small>PostgreSQL Data Protection</small>
+          </span>
+        </a>
 
-      <div class="header-actions">
-        <div class="system-status" title="Состояние локального стенда">
-          <span class="status-pulse"></span>
-          <span id="headerStatus">Проверяем стенд</span>
-        </div>
-        <button class="icon-button" id="refreshButton" aria-label="Обновить данные" title="Обновить данные">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
-        </button>
-        <div class="avatar" title="Локальный администратор">PA</div>
+        <nav class="sidebar-nav" role="tablist" aria-label="Разделы рабочего процесса">
+          <ol class="process-list" id="processList">
+            <li class="active">
+              <button class="view-tab active" role="tab" type="button" aria-selected="true" data-view="setup" data-title="Настройка рекомендации">
+                <span class="process-marker">1</span>
+                <span class="nav-text">
+                  <strong>Сканирование</strong>
+                  <small>Настройка</small>
+                </span>
+                <span class="process-state" aria-hidden="true">•</span>
+              </button>
+            </li>
+            <li>
+              <button class="view-tab" role="tab" type="button" aria-selected="false" data-view="recommendations" data-title="Рекомендации модели">
+                <span class="process-marker">2</span>
+                <span class="nav-text">
+                  <strong>ML-рекомендация</strong>
+                  <small>Рекомендации</small>
+                </span>
+                <span class="process-state" aria-hidden="true">○</span>
+              </button>
+            </li>
+            <li>
+              <button class="view-tab" role="tab" type="button" aria-selected="false" data-view="publication" data-title="Публикация">
+                <span class="process-marker">3</span>
+                <span class="nav-text">
+                  <strong>Утверждение</strong>
+                  <small>Публикация</small>
+                </span>
+                <span class="process-state" aria-hidden="true">○</span>
+              </button>
+            </li>
+            <li>
+              <button class="view-tab" role="tab" type="button" aria-selected="false" data-view="control" data-title="Контроль и аудит">
+                <span class="process-marker">4</span>
+                <span class="nav-text">
+                  <strong>Контроль</strong>
+                  <small>Аудит и правила</small>
+                </span>
+                <span class="process-state" aria-hidden="true">○</span>
+              </button>
+            </li>
+          </ol>
+        </nav>
       </div>
-    </header>
 
-    <section class="overview" id="overview">
-      <div class="section-heading">
-        <div>
-          <h1>Панель маскирования</h1>
-        </div>
-      </div>
-
-      <aside class="security-strip" aria-label="Контур безопасности">
-        <div class="security-strip-title">
-          <span class="panel-kicker light">Контур безопасности</span>
+      <div class="sidebar-footer">
+        <div class="security-card">
+          <span class="panel-kicker">Контур безопасности</span>
           <strong>Role-Aware V4 · 266 признаков</strong>
-        </div>
-        <ol class="process-list" id="processList">
-          <li class="active">
-            <span class="process-marker">1</span>
-            <strong>Сканирование</strong>
-            <span class="process-state">•</span>
-          </li>
-          <li>
-            <span class="process-marker">2</span>
-            <strong>ML-рекомендация</strong>
-            <span class="process-state">○</span>
-          </li>
-          <li>
-            <span class="process-marker">3</span>
-            <strong>Утверждение</strong>
-            <span class="process-state">○</span>
-          </li>
-          <li>
-            <span class="process-marker">4</span>
-            <strong>Публикация</strong>
-            <span class="process-state">○</span>
-          </li>
-        </ol>
-      </aside>
-    </section>
-
-    <div class="view-switcher" role="tablist" aria-label="Разделы рабочего процесса">
-      <button class="view-tab active" role="tab" aria-selected="true" data-view="setup">Настройка</button>
-      <button class="view-tab" role="tab" aria-selected="false" data-view="recommendations">Рекомендации</button>
-      <button class="view-tab" role="tab" aria-selected="false" data-view="publication">Публикация</button>
-      <button class="view-tab" role="tab" aria-selected="false" data-view="control">Контроль</button>
-    </div>
-
-    <div class="workspace-view active" data-view-panel="setup">
-    <section class="dashboard-grid" id="workspace">
-      <article class="panel workflow-panel">
-        <div class="panel-heading">
-          <div>
-            <span class="panel-kicker">Новый набор правил</span>
-            <h2>Настройка рекомендации</h2>
+          <div class="system-status" title="Состояние локального стенда">
+            <span class="status-pulse"></span>
+            <span id="headerStatus">Проверяем стенд</span>
           </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="breadcrumb">MaskLab / Панель маскирования</span>
+          <h1 id="pageTitle">Настройка рекомендации</h1>
+        </div>
+
+        <div class="header-actions">
           <span class="step-badge">Шаг <b id="stepNumber">1</b> из 4</span>
-        </div>
-
-        <div class="form-grid">
-          <label class="field field-wide">
-            <span>Исходная таблица</span>
-            <select id="tableSelect" aria-label="Исходная таблица">
-              <option value="">Загружаем каталог…</option>
-            </select>
-          </label>
-
-          <label class="field">
-            <span>Роль получателя</span>
-            <select id="roleSelect">
-              <option value="operator_support">Оператор поддержки</option>
-              <option value="developer_qa">Разработчик / QA</option>
-              <option value="data_analyst">Аналитик данных</option>
-              <option value="security_auditor">Аудитор безопасности</option>
-              <option value="unspecified">Без роли</option>
-            </select>
-          </label>
-
-          <fieldset class="field mode-field">
-            <legend>Режим обработки</legend>
-            <div class="segmented-control">
-              <label><input type="radio" name="mode" value="dynamic" checked><span>Dynamic view</span></label>
-              <label><input type="radio" name="mode" value="static"><span>Static copy</span></label>
-            </div>
-          </fieldset>
-        </div>
-
-        <div class="column-section">
-          <div class="subheading-row">
-            <div>
-              <h3>Классификация столбцов</h3>
-              <p>Отметьте только подтверждённые чувствительные поля. Системные ключи останутся открытыми.</p>
-            </div>
-            <button class="text-button" id="selectKnownButton" type="button">Выбрать классифицированные</button>
-          </div>
-          <div class="column-list skeleton-list" id="columnList">
-            <div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div>
-          </div>
-        </div>
-
-        <div class="workflow-actions">
-          <div class="safety-note">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.74 8 10 4.6-1.26 8-5 8-10V7l-8-4Z"/><path d="M12 8v5M12 16h.01"/></svg>
-            <span>Рекомендация не применяется без подтверждения администратора.</span>
-          </div>
-          <button class="primary-button" id="recommendButton" type="button">
-            Получить рекомендации
-            <span class="button-loader" aria-hidden="true"></span>
+          <button class="icon-button" id="refreshButton" type="button" aria-label="Обновить данные" title="Обновить данные">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
           </button>
+          <div class="avatar" title="Локальный администратор">PA</div>
         </div>
-      </article>
+      </header>
 
-    </section>
-    </div>
+      <section class="kpi-grid" aria-label="Сводка стенда">
+        <article class="kpi-card">
+          <span>Таблицы</span>
+          <strong id="kpiTables">—</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Чувствительные поля</span>
+          <strong id="kpiSensitive">—</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Активные правила</span>
+          <strong id="kpiRules">—</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Операции</span>
+          <strong id="kpiOperations">—</strong>
+        </article>
+      </section>
 
-    <div class="workspace-view" data-view-panel="recommendations">
-    <section class="panel recommendation-panel hidden" id="recommendationPanel">
-      <div class="panel-heading">
-        <div>
-          <span class="panel-kicker">Результат модели</span>
-          <h2>Рекомендации по столбцам</h2>
-        </div>
-        <div class="confidence-legend"><span></span> Калиброванная уверенность</div>
+      <div class="workspace-view active" id="setup" data-view-panel="setup">
+        <section class="dashboard-grid" id="workspace">
+          <article class="panel workflow-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">Новый набор правил</span>
+                <h2>Настройка рекомендации</h2>
+              </div>
+              <span class="status-chip neutral">Fail closed</span>
+            </div>
+
+            <div class="form-grid">
+              <label class="field field-wide">
+                <span>Исходная таблица</span>
+                <select id="tableSelect" aria-label="Исходная таблица">
+                  <option value="">Загружаем каталог…</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Роль получателя</span>
+                <select id="roleSelect">
+                  <option value="operator_support">Оператор поддержки</option>
+                  <option value="developer_qa">Разработчик / QA</option>
+                  <option value="data_analyst">Аналитик данных</option>
+                  <option value="security_auditor">Аудитор безопасности</option>
+                  <option value="unspecified">Без роли</option>
+                </select>
+              </label>
+
+              <fieldset class="field mode-field">
+                <legend>Режим обработки</legend>
+                <div class="segmented-control">
+                  <label><input type="radio" name="mode" value="dynamic" checked><span>Dynamic view</span></label>
+                  <label><input type="radio" name="mode" value="static"><span>Static copy</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="column-section">
+              <div class="subheading-row">
+                <div>
+                  <h3>Классификация столбцов</h3>
+                  <p>Отметьте подтверждённые чувствительные поля, системные ключи останутся открытыми</p>
+                </div>
+                <button class="text-button" id="selectKnownButton" type="button">Выбрать классифицированные</button>
+              </div>
+              <div class="column-list skeleton-list" id="columnList">
+                <div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div>
+              </div>
+            </div>
+
+            <div class="workflow-actions">
+              <div class="safety-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.74 8 10 4.6-1.26 8-5 8-10V7l-8-4Z"/><path d="M12 8v5M12 16h.01"/></svg>
+                <span>Правила применяются только после подтверждения администратора</span>
+              </div>
+              <button class="primary-button" id="recommendButton" type="button">
+                <span class="btn-label">Получить рекомендации</span>
+                <span class="button-loader" aria-hidden="true"></span>
+              </button>
+            </div>
+          </article>
+        </section>
       </div>
-      <div class="recommendation-list" id="recommendationList"></div>
-      <div class="approval-bar">
-        <div class="approval-copy">
-          <strong>Проверьте выбранные стратегии</strong>
-          <span>Тип маскирования можно изменить в каждой строке. Сервер проверит совместимость перед сохранением.</span>
-        </div>
-        <button class="secondary-button" id="applyButton" type="button">Утвердить правила</button>
-      </div>
-    </section>
-    </div>
 
-    <div class="workspace-view" data-view-panel="publication">
-    <section class="publication-grid" id="publication">
-      <article class="panel publication-panel">
-        <div class="panel-heading">
-          <div>
-            <span class="panel-kicker">Контролируемая публикация</span>
-            <h2>Создать защищённый объект</h2>
+      <div class="workspace-view" data-view-panel="recommendations">
+        <div class="panel empty-panel" id="recommendationEmpty">
+          <div class="empty-panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M4 12h16"/><path d="M4 17h12"/></svg>
           </div>
-          <span class="status-chip neutral" id="approvalStatus">Правила не утверждены</span>
+          <h2>Рекомендаций пока нет</h2>
+          <p>Отметьте чувствительные столбцы на шаге настройки и запустите модель</p>
+          <button class="secondary-button" type="button" data-goto="setup">Перейти к настройке</button>
         </div>
 
-        <div class="publish-form">
-          <label class="field">
-            <span>Имя объекта</span>
-            <input id="targetName" value="customers_web_view" pattern="[A-Za-z_][A-Za-z0-9_]*">
-          </label>
-          <div class="publish-summary">
-            <span>Будет создано</span>
-            <strong id="publishObjectPreview">masked.customers_web_view</strong>
+        <section class="panel recommendation-panel hidden" id="recommendationPanel">
+          <div class="panel-heading">
+            <div>
+              <span class="panel-kicker">Результат модели</span>
+              <h2>Рекомендации по столбцам</h2>
+            </div>
+            <div class="confidence-legend"><span></span> Калиброванная уверенность</div>
           </div>
-          <button class="primary-button" id="publishButton" type="button" disabled>Опубликовать</button>
-        </div>
-
-        <div class="result-banner hidden" id="publishResult">
-          <div class="result-icon">✓</div>
-          <div><strong>Объект опубликован</strong><span id="publishedObject"></span></div>
-          <button class="text-button light-text" id="previewButton" type="button">Показать данные</button>
-        </div>
-      </article>
-
-      <article class="panel strategy-panel">
-        <div class="panel-heading small-heading">
-          <div><span class="panel-kicker">Покрытие</span><h2>Активные стратегии</h2></div>
-        </div>
-        <div class="strategy-bars" id="strategyBars"></div>
-      </article>
-    </section>
-
-    <section class="panel data-panel hidden" id="previewPanel">
-      <div class="panel-heading">
-        <div><span class="panel-kicker">Безопасный просмотр</span><h2 id="previewTitle">Маскированные данные</h2></div>
-        <label class="field tenant-field"><span>Tenant ID</span><input id="tenantId" type="number" min="1" value="1"></label>
+          <div class="recommendation-list" id="recommendationList"></div>
+          <div class="approval-bar">
+            <div class="approval-copy">
+              <strong>Проверьте выбранные стратегии</strong>
+              <span>Тип маскирования можно изменить в каждой строке. Сервер проверит совместимость перед сохранением</span>
+            </div>
+            <button class="secondary-button" id="applyButton" type="button">
+              <span class="btn-label">Утвердить правила</span>
+              <span class="button-loader" aria-hidden="true"></span>
+            </button>
+          </div>
+        </section>
       </div>
-      <div class="table-scroll"><table id="previewTable"></table></div>
-    </section>
-    </div>
 
-    <div class="workspace-view" data-view-panel="control">
-    <section class="lower-grid" id="audit">
-      <article class="panel audit-panel">
-        <div class="panel-heading small-heading">
-          <div><span class="panel-kicker">Трассируемость</span><h2>Последние операции</h2></div>
-          <button class="text-button" id="auditRefreshButton">Обновить</button>
-        </div>
-        <div class="audit-list" id="auditList"><div class="empty-state">Загружаем журнал…</div></div>
-      </article>
+      <div class="workspace-view" data-view-panel="publication">
+        <section class="publication-grid" id="publication">
+          <article class="panel publication-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">Контролируемая публикация</span>
+                <h2>Создать защищённый объект</h2>
+              </div>
+              <span class="status-chip neutral" id="approvalStatus">Правила не утверждены</span>
+            </div>
 
-      <article class="panel rules-panel">
-        <div class="panel-heading small-heading">
-          <div><span class="panel-kicker">Политика</span><h2>Активные правила</h2></div>
-          <span class="status-chip success">Fail closed</span>
-        </div>
-        <div class="rules-list" id="rulesList"><div class="empty-state">Загружаем правила…</div></div>
-      </article>
-    </section>
-    </div>
+            <div class="publish-form">
+              <label class="field">
+                <span>Имя объекта</span>
+                <input id="targetName" value="customers_web_view" pattern="[A-Za-z_][A-Za-z0-9_]*">
+              </label>
+              <div class="publish-summary">
+                <span>Будет создано</span>
+                <strong id="publishObjectPreview">masked.customers_web_view</strong>
+              </div>
+              <button class="primary-button" id="publishButton" type="button" disabled>
+                <span class="btn-label">Опубликовать</span>
+                <span class="button-loader" aria-hidden="true"></span>
+              </button>
+            </div>
 
-  </main>
+            <div class="result-banner hidden" id="publishResult">
+              <div class="result-icon">✓</div>
+              <div class="result-text"><strong>Объект опубликован</strong><span id="publishedObject"></span></div>
+              <button class="text-button light-text" id="previewButton" type="button">Показать данные</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel data-panel hidden" id="previewPanel">
+          <div class="panel-heading">
+            <div><span class="panel-kicker">Безопасный просмотр</span><h2 id="previewTitle">Маскированные данные</h2></div>
+            <label class="field tenant-field"><span>Tenant ID</span><input id="tenantId" type="number" min="1" value="1"></label>
+          </div>
+          <div class="table-scroll"><table id="previewTable"></table></div>
+        </section>
+      </div>
+
+      <div class="workspace-view" data-view-panel="control">
+        <section class="lower-grid" id="audit">
+          <article class="panel audit-panel">
+            <div class="panel-heading small-heading">
+              <div><span class="panel-kicker">Трассируемость</span><h2>Последние операции</h2></div>
+              <button class="text-button" id="auditRefreshButton" type="button">Обновить</button>
+            </div>
+            <div class="audit-list" id="auditList"><div class="empty-state">Загружаем журнал…</div></div>
+          </article>
+
+          <article class="panel rules-panel">
+            <div class="panel-heading small-heading">
+              <div><span class="panel-kicker">Политика</span><h2>Активные правила</h2></div>
+              <span class="status-chip success">Fail closed</span>
+            </div>
+            <div class="rules-list" id="rulesList"><div class="empty-state">Загружаем правила…</div></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/static/app.js?v=6" defer></script>
+  <script src="/static/app.js?v=9" defer></script>
 </body>
 </html>

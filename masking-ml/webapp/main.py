@@ -157,7 +157,17 @@ def status() -> dict[str, Any]:
                 "SELECT count(*) FROM security_meta.column_classification WHERE is_active AND is_sensitive"
             ).fetchone()[0]
             rule_count = connection.execute(
-                "SELECT count(*) FROM security_meta.masking_rules WHERE is_active"
+                """
+                SELECT count(*)
+                FROM security_meta.masking_rules r
+                JOIN security_meta.column_classification cc
+                  ON cc.source_schema = r.source_schema
+                 AND cc.source_table = r.source_table
+                 AND cc.source_column = r.source_column
+                 AND cc.is_active
+                 AND cc.is_sensitive
+                WHERE r.is_active
+                """
             ).fetchone()[0]
             operation_count = connection.execute(
                 "SELECT count(*) FROM security_meta.masking_log"
@@ -390,29 +400,56 @@ def preview(
 
 
 @app.get("/api/rules")
-def rules(limit: int = Query(default=50, ge=1, le=200)) -> dict[str, Any]:
+def rules(
+    table: str | None = Query(default=None),
+    mode: Literal["dynamic", "static"] | None = Query(default=None),
+    rule_version: int | None = Query(default=None, ge=1),
+    limit: int = Query(default=50, ge=1, le=200),
+) -> dict[str, Any]:
     try:
+        conditions = ["r.is_active"]
+        params: list[Any] = []
+        if table and "." in table:
+            schema_name, table_name = table.split(".", 1)
+            conditions.append("r.source_schema = %s AND r.source_table = %s")
+            params.extend([schema_name, table_name])
+        if mode is not None:
+            conditions.append("r.mode = %s")
+            params.append(mode)
+        if rule_version is not None:
+            conditions.append("r.rule_version = %s")
+            params.append(rule_version)
+        where_clause = " AND ".join(conditions)
+        params.append(limit)
         with connect() as connection:
             rows = connection.execute(
-                """
-                SELECT source_schema, source_table, source_column, mode, strategy,
-                       rule_version, created_at
-                FROM security_meta.masking_rules WHERE is_active
-                ORDER BY source_schema, source_table, source_column, mode LIMIT %s
+                f"""
+                SELECT r.source_schema, r.source_table, r.source_column, r.mode, r.strategy,
+                       r.rule_version, r.created_at
+                FROM security_meta.masking_rules r
+                JOIN security_meta.column_classification cc
+                  ON cc.source_schema = r.source_schema
+                 AND cc.source_table = r.source_table
+                 AND cc.source_column = r.source_column
+                 AND cc.is_active
+                 AND cc.is_sensitive
+                WHERE {where_clause}
+                ORDER BY r.source_schema, r.source_table, r.source_column, r.mode
+                LIMIT %s
                 """,
-                (limit,),
+                tuple(params),
             ).fetchall()
         return {
             "rules": [
                 {
                     "table": f"{schema_name}.{table_name}",
                     "column": column,
-                    "mode": mode,
+                    "mode": mode_value,
                     "strategy": strategy,
                     "version": version,
                     "created_at": created_at.isoformat(),
                 }
-                for schema_name, table_name, column, mode, strategy, version, created_at in rows
+                for schema_name, table_name, column, mode_value, strategy, version, created_at in rows
             ]
         }
     except Exception as error:

@@ -68,6 +68,9 @@ function switchView(viewName) {
     const active = button.dataset.view === viewName;
     button.classList.toggle("active", active);
     button.setAttribute("aria-selected", String(active));
+    if (active && button.dataset.title) {
+      $("#pageTitle").textContent = button.dataset.title;
+    }
   });
   $$("[data-view-panel]").forEach((panel) => {
     panel.classList.toggle("active", panel.dataset.viewPanel === viewName);
@@ -110,30 +113,16 @@ async function loadStatus() {
     $("#headerStatus").textContent = `PostgreSQL ${data.postgresql}`;
     statusElement.classList.add("online");
     statusElement.classList.remove("offline");
-    renderStrategyBars(data.strategies);
+    $("#kpiTables").textContent = data.tables ?? "—";
+    $("#kpiSensitive").textContent = data.sensitive_columns ?? "—";
+    $("#kpiRules").textContent = data.active_rules ?? "—";
+    $("#kpiOperations").textContent = data.operations ?? "—";
   } catch (error) {
     $("#headerStatus").textContent = "Стенд недоступен";
     statusElement.classList.add("offline");
     statusElement.classList.remove("online");
     throw error;
   }
-}
-
-function renderStrategyBars(strategies) {
-  const container = $("#strategyBars");
-  const entries = Object.entries(strategies);
-  if (!entries.length) {
-    container.innerHTML = '<div class="empty-state">Активных правил пока нет</div>';
-    return;
-  }
-  const max = Math.max(...entries.map(([, count]) => count), 1);
-  container.innerHTML = entries.map(([name, count]) => `
-    <div class="strategy-row">
-      <span>${escapeHtml(name)}</span>
-      <div class="strategy-track"><i style="width:${Math.max(8, (count / max) * 100)}%"></i></div>
-      <b>${count}</b>
-    </div>
-  `).join("");
 }
 
 async function loadTables() {
@@ -166,10 +155,12 @@ async function loadCatalog() {
   state.appliedVersion = null;
   state.published = null;
   $("#recommendationPanel").classList.add("hidden");
+  $("#recommendationEmpty").classList.remove("hidden");
   $("#publishButton").disabled = true;
   $("#approvalStatus").textContent = "Правила не утверждены";
   $("#approvalStatus").className = "status-chip neutral";
   setWorkflow(1);
+  await loadRules();
 }
 
 function renderColumns(columns) {
@@ -226,6 +217,7 @@ async function requestRecommendations() {
     state.applied = false;
     state.appliedVersion = null;
     renderRecommendations(state.recommendations.recommendations);
+    $("#recommendationEmpty").classList.add("hidden");
     $("#recommendationPanel").classList.remove("hidden");
     setWorkflow(2);
     switchView("recommendations");
@@ -307,7 +299,7 @@ async function applyRules() {
     state.applied = true;
     state.appliedVersion = result.rule_version;
     $("#publishButton").disabled = false;
-    $("#approvalStatus").textContent = "Правила утверждены";
+    $("#approvalStatus").textContent = `Утверждено: v${result.rule_version}`;
     $("#approvalStatus").className = "status-chip success";
     setWorkflow(3);
     toast(`Утверждено правил: ${result.applied_rules}`);
@@ -361,12 +353,23 @@ async function previewPublished() {
   }
 }
 
+function previewCellHtml(value) {
+  if (value === null) {
+    return '<td class="null-cell">NULL</td>';
+  }
+  const text = String(value);
+  if (/\*{2,}/.test(text) || text === "REDACTED" || text.startsWith("encrypted:")) {
+    return `<td><span class="redacted">${escapeHtml(text)}</span></td>`;
+  }
+  return `<td>${escapeHtml(text)}</td>`;
+}
+
 function renderPreview(payload) {
   $("#previewTitle").textContent = payload.object;
   const table = $("#previewTable");
   const header = `<thead><tr>${payload.columns.map((column) => `<th>${escapeHtml(column)}</th>`).join("")}</tr></thead>`;
   const body = payload.rows.length
-    ? `<tbody>${payload.rows.map((row) => `<tr>${row.map((value) => `<td>${escapeHtml(value === null ? "NULL" : value)}</td>`).join("")}</tr>`).join("")}</tbody>`
+    ? `<tbody>${payload.rows.map((row) => `<tr>${row.map(previewCellHtml).join("")}</tr>`).join("")}</tbody>`
     : '<tbody><tr><td>Нет строк для выбранного tenant</td></tr></tbody>';
   table.innerHTML = header + body;
 }
@@ -399,10 +402,16 @@ async function loadAudit() {
 
 async function loadRules() {
   try {
-    const payload = await api("/api/rules?limit=12");
+    const params = new URLSearchParams({ limit: "50" });
+    const table = $("#tableSelect")?.value;
+    if (table) params.set("table", table);
+    const mode = currentMode();
+    if (mode) params.set("mode", mode);
+    if (state.appliedVersion) params.set("rule_version", String(state.appliedVersion));
+    const payload = await api(`/api/rules?${params.toString()}`);
     const container = $("#rulesList");
     if (!payload.rules.length) {
-      container.innerHTML = '<div class="empty-state">Правил пока нет</div>';
+      container.innerHTML = '<div class="empty-state">Для текущей таблицы и режима активных правил пока нет</div>';
       return;
     }
     container.innerHTML = payload.rules.map((rule) => `
@@ -411,7 +420,7 @@ async function loadRules() {
           <strong>${escapeHtml(rule.column)}</strong>
           <small>${escapeHtml(rule.table)} · версия ${rule.version}</small>
         </span>
-        <span class="strategy-badge">${escapeHtml(rule.strategy)}</span>
+        <span class="strategy-badge">${escapeHtml(STRATEGY_LABELS[rule.strategy] || rule.strategy)}</span>
         <span class="mode-badge">${escapeHtml(rule.mode)}</span>
       </div>
     `).join("");
@@ -436,6 +445,12 @@ async function refreshAll() {
 function setupEvents() {
   $$(".view-tab").forEach((button) => {
     button.addEventListener("click", () => switchView(button.dataset.view));
+  });
+  $$("[data-goto]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      switchView(button.dataset.goto);
+    });
   });
   $("#refreshButton").addEventListener("click", refreshAll);
   $("#auditRefreshButton").addEventListener("click", loadAudit);
@@ -465,6 +480,7 @@ function setupEvents() {
     $("#approvalStatus").className = "status-chip neutral";
     $("#targetName").value = currentMode() === "dynamic" ? "customers_web_view" : "customers_web_copy";
     updateTargetPreview();
+    loadRules();
   }));
 }
 
